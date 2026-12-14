@@ -1,0 +1,516 @@
+.ru-root[data-style="motorsport"] {
+  --display: italic 900 1em/1 "Barlow Condensed";
+  --small: 700 1em/1.08 "Barlow Semi Condensed";
+  --broadcast: color-mix(in srgb, var(--hud-plate) 94%, transparent);
+  --flag-red: var(--hud-alert);
+  --slant: polygon(0.38em 0, 100% 0, calc(100% - 0.38em) 100%, 0 100%);
+}
+[data-style="motorsport"].ru-root * { border-radius: 0 !important; }
+[data-style="motorsport"] .ru-icon { fill: currentColor; stroke: none; }
+[data-style="motorsport"] .ru-icon path + path { fill: var(--hud-plate); }
+[data-style="motorsport"] :is(.ru-i-rocket .layer-1, .ru-i-rocket .layer-2, .ru-i-brake .layer-1, .ru-i-shockwave path) {
+  fill: currentColor;
+}
+[data-style="motorsport"]
+  :is(
+    .ru-btn > span,
+    .ru-seat-name,
+    .ru-lap-chip,
+    .ru-teach > span:last-child,
+    .ru-tower-row > span,
+    .ru-readout small,
+    .ru-own-seat,
+    .ru-tag,
+    .ru-driver,
+    .ru-progress
+  ) {
+  font-family: "Barlow Semi Condensed";
+  font-weight: 700;
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.085em;
+}
+[data-style="motorsport"]
+  :is(.ru-plate, .ru-slot, .ru-btn, .ru-gauge-body, .ru-medal, .ru-ring, .ru-tag, .ru-position) {
+  --stripe: var(--hud-accent);
+  background: var(--broadcast);
+  clip-path: var(--slant);
+}
+[data-style="motorsport"] :is(.ru-btn, .ru-medal, .ru-gauge-body, .ru-position, .ru-teach, .ru-slot) {
+  background: linear-gradient(109deg, transparent 0 0.34em, var(--stripe) 0.34em 0.48em, transparent 0.48em),
+    var(--broadcast);
+}
+[data-style="motorsport"] .ru-btn {
+  padding: 0.38em 0.84em !important;
+  border: 0 !important;
+  transition: background-color 0.14s;
+  box-shadow: inset 0 -0.075em var(--edge);
+}
+[data-style="motorsport"] .ru-btn[data-primary="true"] {
+  background: var(--hud-ink);
+  color: var(--hud-plate);
+  --stripe: var(--flag-red);
+}
+[data-style="motorsport"] .ru-btn[data-starting="true"] { background: var(--hud-good); }
+[data-style="motorsport"] .ru-btn[data-joining="true"] {
+  background: repeating-linear-gradient(110deg, var(--hud-ink) 0 0.6em, var(--hud-accent) 0.6em 0.9em);
+  background-size: 2em 100%;
+}
+[data-style="motorsport"] .ru-back { min-width: 2.1em; }
+[data-style="motorsport"] .ru-menu[data-screen="title"] .ru-crest {
+  padding: 0;
+  max-width: 90%;
+  align-items: stretch;
+}
+[data-style="motorsport"] .ru-wings {
+  position: relative;
+  width: 42%;
+  height: 0.14em;
+  margin: 0 0 0.08em 0.25em;
+  transform: skewX(-20deg);
+  background: linear-gradient(
+    90deg,
+    var(--flag-red) 0 65%,
+    transparent 65% 68%,
+    var(--hud-ink) 68% 83%,
+    transparent 83% 87%,
+    var(--hud-accent) 87%
+  );
+}
+[data-style="motorsport"] .ru-wings svg { display: none; }
+.ru-root[data-style="motorsport"] h1.ru-title {
+  position: relative;
+  padding: 0.06em 0.36em 0.12em 0.44em;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  background: linear-gradient(105deg, var(--flag-red) 0 0.2em, var(--hud-ink) 0.2em 0.24em, transparent 0.24em),
+    linear-gradient(105deg, var(--hud-plate) 65%, color-mix(in srgb, var(--hud-accent) 38%, var(--hud-plate)));
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.32em) 100%, 0 100%);
+  border-bottom: 0.035em solid var(--hud-ink);
+}
+[data-style="motorsport"] .ru-menu[data-screen="title"] .ru-stage {
+  gap: calc(22 * var(--u));
+  transform: translateY(-6cqh);
+}
+[data-style="motorsport"] .ru-menu[data-screen="title"] .ru-actions { gap: calc(4 * var(--u)); }
+[data-style="motorsport"] .ru-menu[data-screen="title"] .ru-btn[data-command="play"] {
+  min-width: 5.2em;
+  min-height: 1.83em;
+}
+[data-style="motorsport"] .ru-menu[data-screen="title"] .ru-btn[data-command="localParty"] { min-width: 0; }
+[data-style="motorsport"] .ru-menu[data-screen="title"] .ru-btn-icon {
+  border-right: 1px solid currentColor;
+  padding-right: 0.35em;
+}
+[data-style="motorsport"] .ru-heading {
+  background: var(--broadcast);
+  clip-path: var(--slant);
+  padding: 0.13em 0.7em 0.14em 0.5em;
+  border-bottom: 0.055em solid var(--flag-red);
+  text-transform: uppercase;
+}
+[data-style="motorsport"] .ru-heading .ru-icon { color: var(--hud-ink); }
+[data-style="motorsport"] .ru-roster {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(80cqw, calc(1230 * var(--u)));
+  gap: calc(10 * var(--u));
+  align-items: stretch;
+  margin: calc(16 * var(--u)) 0;
+}
+[data-style="motorsport"] .ru-seat {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  justify-items: start;
+  align-content: center;
+  font-size: calc(47 * var(--u));
+  min-width: 0;
+  padding: 0.22em 0.72em 0.22em 0.48em;
+  gap: 0.22em;
+  background: linear-gradient(106deg, var(--seat) 0 0.62em, transparent 0.62em), var(--broadcast);
+  clip-path: var(--slant);
+  border-bottom: 0.055em solid var(--seat);
+}
+[data-style="motorsport"] .ru-seat .ru-seat-face {
+  width: 1.1em;
+  height: 1.12em;
+  border: 0;
+  box-shadow: none;
+  background: none;
+  color: var(--hud-ink);
+  font-size: 1em;
+}
+[data-style="motorsport"] .ru-seat-name {
+  background: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.46em;
+  max-width: 100%;
+}
+[data-style="motorsport"] .ru-seat-cpu {
+  background: none;
+  padding: 0;
+  color: var(--seat);
+}
+[data-style="motorsport"] .ru-seat:after {
+  content: "";
+  position: absolute;
+  right: 0.43em;
+  top: 0.18em;
+  width: 0.16em;
+  height: 0.16em;
+  background: var(--edge);
+}
+[data-style="motorsport"] .ru-seat:has(.ru-ready:not([hidden])):after {
+  background: var(--hud-good);
+  box-shadow: 0 0 0.13em var(--hud-good);
+}
+[data-style="motorsport"] .ru-ready { display: none; }
+[data-style="motorsport"] .ru-seat .ru-own-seat {
+  bottom: 0.23em;
+  left: auto;
+  right: 1.8em;
+  translate: 0;
+  font-size: 0.28em;
+}
+[data-style="motorsport"] .ru-progress { padding: 0.31em 0.72em; }
+[data-style="motorsport"] .ru-ranking { gap: calc(2 * var(--u)); width: calc(940 * var(--u)); }
+[data-style="motorsport"] .ru-row {
+  background: var(--broadcast);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.4em) 100%, 0 100%);
+  border-bottom: 1px solid var(--edge);
+  padding: 0.04em 0.8em 0.04em 0;
+  min-height: 1.55em;
+  grid-template-columns: 2em minmax(0, 1fr) 1em 4em 4.7em 2em;
+}
+[data-style="motorsport"] .ru-row[data-own="true"] { background: var(--hud-ink); color: var(--hud-plate); }
+[data-style="motorsport"] .ru-row[data-own="true"] :is(.ru-you, .ru-points, .ru-best) {
+  color: var(--hud-plate) !important;
+}
+[data-style="motorsport"] .ru-row .ru-rank {
+  background: var(--hud-shade);
+  color: var(--hud-ink);
+  border-right: 0.2em solid var(--seat);
+}
+[data-style="motorsport"] .ru-row .ru-driver {
+  font: var(--small);
+  letter-spacing: 0.18em;
+  font-size: 0.85em;
+}
+[data-style="motorsport"] .ru-result-time { text-align: right; padding-right: 0.25em; }
+[data-style="motorsport"] .ru-medal {
+  --stripe: var(--seat);
+  padding: 0.24em 0.76em;
+  border-bottom: 0.1em solid var(--seat);
+}
+[data-style="motorsport"] .ru-medal-rank { color: var(--medal); }
+[data-style="motorsport"] .ru-position {
+  font-size: calc(var(--pos) * 0.72 * var(--u));
+  padding: 0.08em 0.45em;
+  gap: 0.1em;
+}
+[data-style="motorsport"] .ru-pane[data-surface="desktop"] .ru-position { display: none; }
+[data-style="motorsport"] .ru-stats { gap: calc(3 * var(--u)); }
+[data-style="motorsport"] .ru-timing {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  color: var(--hud-ink);
+  background: var(--broadcast);
+  border-top: calc(3 * var(--u)) solid var(--flag-red);
+  padding: 0.2em 0.68em 0.22em 0.38em;
+  font-size: calc(var(--clock) * var(--u));
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.36em) 100%, 0 100%);
+}
+[data-style="motorsport"] .ru-timing :is(.ru-laps, .ru-clock) {
+  background: none;
+  clip-path: none;
+  padding: 0;
+}
+[data-style="motorsport"] .ru-timing .ru-clock { padding-left: 0.3em; border-left: 1px solid var(--edge); }
+[data-style="motorsport"] .ru-laps[data-final="true"] .ru-lap-chip { color: var(--hud-alert); }
+[data-style="motorsport"] .ru-split { order: 2; padding: 0.16em 0.65em; }
+[data-style="motorsport"] .ru-tower {
+  display: grid;
+  gap: calc(2 * var(--u));
+  width: 100%;
+  font-size: calc(28 * var(--u));
+}
+[data-style="motorsport"] .ru-tower-row {
+  display: grid;
+  grid-template-columns: 1.6em 1fr auto;
+  align-items: center;
+  gap: 0.5em;
+  padding-right: 0.64em;
+  line-height: 1.15;
+  background: var(--broadcast);
+  border-bottom: 1px solid var(--edge);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.22em) 100%, 0 100%);
+}
+[data-style="motorsport"] .ru-tower-row b {
+  text-align: center;
+  background: var(--hud-shade);
+  border-right: 0.2em solid var(--seat);
+}
+[data-style="motorsport"] .ru-tower-row span { font-size: 0.75em; }
+[data-style="motorsport"] .ru-tower-row small { font-size: 0.7em; }
+[data-style="motorsport"] .ru-tower-row[data-own="true"] {
+  background: var(--hud-accent);
+  color: var(--hud-shade);
+}
+[data-style="motorsport"] .ru-tower-row[data-own="true"] b { color: var(--hud-ink); }
+[data-style="motorsport"] .ru-pane:is([data-surface="landscape"],[data-surface="portrait"]) .ru-tower { font-size: calc(16 * var(--u)); }
+[data-style="motorsport"] .ru-pane[data-surface="portrait"] .ru-timing {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 0.2em;
+}
+[data-style="motorsport"] .ru-pane[data-surface="portrait"] .ru-clock { border: 0; }
+[data-style="motorsport"] .ru-pane[data-surface="landscape"] .ru-tower {
+  position: absolute;
+  top: 100%;
+  left: calc(73 * var(--u));
+  width: calc(85 * var(--u));
+}
+[data-style="motorsport"] .ru-slot {
+  font-size: calc(var(--slot) * 0.25 * var(--u));
+  border-block: 0.1em solid var(--edge);
+  transform: skewX(-4deg);
+}
+[data-style="motorsport"] .ru-reel { display: flex; animation: ru-ticker 0.65s steps(5) infinite; }
+[data-style="motorsport"] .ru-reel > .ru-icon {
+  width: 100%;
+  height: 100%;
+  flex: none;
+}
+@keyframes ru-ticker {
+  to {
+    transform: translateX(-500%);
+  }
+}
+[data-style="motorsport"] .ru-gauge { aspect-ratio: 2.15; width: calc(var(--dial) * 1.18 * var(--u)); }
+[data-style="motorsport"] .ru-gauge-body { border-bottom: calc(2 * var(--u)) solid var(--edge); }
+[data-style="motorsport"] .ru-readout {
+  inset: 9% 0 27%;
+  flex-direction: row;
+  gap: 0.28em;
+}
+[data-style="motorsport"] .ru-readout small { font-size: calc(var(--dial) * 0.085 * var(--u)); }
+[data-style="motorsport"] .ru-dial { height: 215%; top: -82%; }
+[data-style="motorsport"] .ru-dial path { stroke-linecap: butt; stroke-width: 3.5; }
+/* Leave the tach segments and nitro strip clear when boost lights up. */
+[data-style="motorsport"] .ru-boost { left: 17%; bottom: 54%; }
+[data-style="motorsport"] .ru-boost .ru-i-flame { display: none; }
+[data-style="motorsport"] .ru-boost .ru-i-chevrons { display: block; rotate: 180deg; }
+[data-style="motorsport"] .ru-tank {
+  left: 6%;
+  bottom: 7%;
+  height: 5%;
+  width: 86%;
+  border: 0;
+  background: var(--edge);
+}
+[data-style="motorsport"] .ru-tank i { background: var(--hud-boost); transform-origin: left; }
+[data-style="motorsport"] .ru-tank svg,
+[data-style="motorsport"] .ru-pips svg { display: none; }
+[data-style="motorsport"] .ru-pips {
+  bottom: -14%;
+  padding: 0;
+  background: none;
+  clip-path: none;
+  gap: 0.15em;
+}
+[data-style="motorsport"] .ru-pips i {
+  width: 0.7em;
+  height: 0.4em;
+  clip-path: polygon(0 0, 65% 0, 100% 50%, 65% 100%, 0 100%, 32% 50%);
+  background: currentColor;
+}
+[data-style="motorsport"] .ru-count {
+  width: auto;
+  height: auto;
+  display: grid;
+  justify-items: center;
+  font-size: calc(var(--banner) * var(--u));
+}
+[data-style="motorsport"] .ru-gantry {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.19em;
+  padding: 0.23em 0.48em;
+  background: var(--hud-shade);
+  border-top: 0.075em solid var(--hud-ink);
+  border-bottom: 0.075em solid var(--edge);
+  clip-path: var(--slant);
+}
+[data-style="motorsport"] .ru-gantry i {
+  width: 0.86em;
+  height: 0.86em;
+  background: repeating-linear-gradient(0deg, transparent 0 18%, #0003 19% 28%), var(--edge);
+  clip-path: polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%);
+}
+[data-style="motorsport"] .ru-gantry i[data-on="true"] {
+  background: repeating-linear-gradient(0deg, transparent 0 18%, #0002 19% 28%), var(--flag-red);
+}
+[data-style="motorsport"] .ru-gantry i:nth-child(even)[data-on="true"] { animation: ru-ignite 0.18s step-end; }
+@keyframes ru-ignite {
+  from {
+    background: var(--edge);
+  }
+}
+[data-style="motorsport"] .ru-count-text { display: none; }
+[data-style="motorsport"] .ru-count[data-step="GO!"] .ru-count-text {
+  display: block;
+  position: absolute;
+  top: 100%;
+  padding: 0 0.45em;
+  background: var(--hud-good);
+  color: var(--hud-shade);
+  animation: ru-wipe 0.23s linear;
+}
+@keyframes ru-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+[data-style="motorsport"] .ru-banner {
+  width: calc(100% - var(--sa-l) - var(--sa-r));
+  left: calc((100% + var(--sa-l) - var(--sa-r)) / 2);
+  top: 43%;
+  padding: 0.13em 0;
+  display: grid;
+  justify-content: center;
+  line-height: 1;
+  background: linear-gradient(
+    108deg,
+    var(--flag-red) 0 22%,
+    var(--hud-ink) 22% 22.3%,
+    var(--broadcast) 22.3% 77%,
+    var(--edge) 77% 78%,
+    var(--broadcast) 78%
+  );
+  border-block: calc(2 * var(--u)) solid var(--hud-ink);
+  animation: ru-wipe 0.32s linear;
+}
+[data-style="motorsport"] .ru-banner > svg { display: none; }
+[data-style="motorsport"] .ru-banner > span { font-size: 0.59em; gap: 0.35em; }
+[data-style="motorsport"] .ru-banner[data-finish="true"] { --flag-red: var(--hud-gold); top: 29%; }
+[data-style="motorsport"] .ru-finish-place {
+  top: 29%;
+  font-size: calc(var(--banner) * 0.92 * var(--u));
+  margin-top: 1.14em;
+  padding: 0.09em 0.5em;
+}
+[data-style="motorsport"] .ru-wrong {
+  padding: 0.18em 1.5em;
+  display: flex;
+  gap: 0.25em;
+  clip-path: var(--slant);
+  background: repeating-linear-gradient(-55deg, var(--hud-gold) 0 0.24em, var(--hud-shade) 0.24em 0.49em);
+}
+[data-style="motorsport"] .ru-wrong :is(i, b) {
+  background: var(--hud-shade);
+  color: var(--hud-gold);
+  clip-path: none;
+  border: 0;
+  box-shadow: none;
+  height: auto;
+  width: auto;
+  padding: 0.16em 0.27em;
+}
+[data-style="motorsport"] .ru-teach { padding: 0.26em 0.72em 0.26em 0.65em; }
+.ru-pane[data-style="motorsport"][data-surface="desktop"] .ru-teach {
+  left: 50%;
+  top: 23%;
+}
+[data-style="motorsport"] .ru-control .ru-ring {
+  clip-path: polygon(13% 0, 100% 0, 87% 100%, 0 100%);
+  background: var(--broadcast);
+  border: 0;
+  border-block: calc(3 * var(--u)) solid var(--edge);
+  box-shadow: none;
+}
+[data-style="motorsport"] .ru-control[data-teach="true"] .ru-ring { border-color: var(--hud-gold); }
+[data-style="motorsport"] .ru-finger { top: 0; left: 12%; }
+[data-style="motorsport"] .ru-pane:is([data-surface="landscape"],[data-surface="portrait"]) .ru-banner { top: 46%; }
+[data-style="motorsport"] .ru-pane:is([data-surface="landscape"],[data-surface="portrait"]) .ru-banner[data-finish="true"] { top: 31%; }
+[data-style="motorsport"] .ru-pane:is([data-surface="landscape"],[data-surface="portrait"]) .ru-finish-place {
+  top: 31%;
+  margin-top: 1.18em;
+}
+[data-style="motorsport"] .ru-pane[data-surface="landscape"]:has(.ru-banner:not([hidden])) .ru-map {
+  top: var(--left-h);
+  width: calc(90 * var(--u));
+  height: calc(90 * var(--u));
+}
+[data-style="motorsport"].ru-root[data-surface="portrait"] .ru-roster {
+  width: 93cqw;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(5 * var(--u));
+}
+[data-style="motorsport"].ru-root[data-surface="portrait"] .ru-seat { min-height: 1.78em; }
+[data-style="motorsport"].ru-root:not([data-surface="desktop"]) .ru-menu[data-screen="title"] .ru-actions {
+  gap: calc(7 * var(--u));
+}
+[data-style="motorsport"] .ru-gantry {
+  background: linear-gradient(165deg, var(--hud-plate), var(--hud-shade) 65%);
+}
+[data-style="motorsport"] .ru-tower-row small { font-variant-numeric: tabular-nums; }
+[data-style="motorsport"] .ru-pane[data-surface="desktop"] .ru-banner[data-finish="true"],
+[data-style="motorsport"] .ru-pane[data-surface="desktop"] .ru-finish-place { top: 40%; }
+[data-style="motorsport"] .ru-pane[data-surface="landscape"]:has(.ru-finish-place:not([hidden])) .ru-map {
+  left: auto;
+  right: calc(var(--right) + var(--right-w));
+  top: var(--top);
+  width: calc(60 * var(--u));
+  height: calc(60 * var(--u));
+}
+[data-style="motorsport"] .ru-pane[data-surface="desktop"] .ru-finish-place {
+  font-size: calc(var(--banner) * 0.77 * var(--u));
+}
+[data-style="motorsport"] .ru-pane[data-surface="landscape"] .ru-split { left: calc(166 * var(--u)); }
+
+/* Keep the livery stripe parallel to both clipped ends, even on short phone plates. */
+[data-style="motorsport"] .ru-btn { position: relative; }
+[data-style="motorsport"] :is(.ru-btn, .ru-slot, .ru-medal, .ru-seat):before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(0.38em + max(2px, 5 * var(--u)));
+  clip-path: var(--slant);
+  background: var(--stripe, var(--seat));
+  pointer-events: none;
+}
+[data-style="motorsport"] .ru-medal { position: relative; }
+
+[data-style="motorsport"].ru-root[data-surface="landscape"] .ru-ranking .ru-row {
+  min-height: 1.45em;
+  padding-block: 0;
+}
+
+[data-style="motorsport"] .ru-pane[data-surface="portrait"] :is(.ru-banner[data-finish="true"], .ru-finish-place) {
+  top: 35%;
+}
+
+.ru-pane[data-style="motorsport"][data-surface="portrait"] :is(.ru-count, .ru-wrong) { top: 39%; }
+.ru-pane[data-style="motorsport"][data-surface="landscape"] .ru-count { font-size: calc(41 * var(--u)); }
+
+.ru-root[data-style="motorsport"] { --slot-ease: linear; }
+[data-style="motorsport"] .ru-map {
+  background: linear-gradient(115deg, color-mix(in srgb,var(--hud-plate) 72%,transparent), color-mix(in srgb,var(--hud-shade) 56%,transparent));
+  clip-path: polygon(7% 0,100% 0,93% 100%,0 100%);
+}
+[data-style="motorsport"] .ru-tower-row b { position: relative; }
+[data-style="motorsport"] .ru-tower-row .ru-flick { position:absolute; width:.52em; height:.52em; right:-.7em; top:22%; }
+[data-style="motorsport"] .ru-position .ru-flick { left:auto; right:.12em; top:32%; }
+
+@container (max-height:640px) {
+  .ru-pane[data-style=motorsport][data-surface=portrait] .ru-count {top:calc(var(--sa-t) + 39 * var(--u));font-size:min(calc(27 * var(--u)),6.7cqw)}
+  .ru-pane[data-style=motorsport][data-surface=portrait] .ru-tower {font-size:calc(13 * var(--u))}
+}
+@container (max-width:720px) {
+  .ru-pane[data-style=motorsport][data-surface=landscape] .ru-timing {align-items:flex-start;flex-direction:column}
+  .ru-pane[data-style=motorsport][data-surface=landscape] .ru-clock {border:0;padding-left:0}
+}

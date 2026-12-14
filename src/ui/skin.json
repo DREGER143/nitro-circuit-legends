@@ -1,0 +1,72 @@
+{
+  "palette": [
+    { "id": "hudPlate", "label": "Interface plates and buttons", "default": "#14213d" },
+    { "id": "hudInk", "label": "Interface lettering and icons", "default": "#ffffff" },
+    { "id": "hudShade", "label": "Interface outlines and shadows", "default": "#0a1128" },
+    { "id": "hudAccent", "label": "Your racer, selection and the speed gauge", "default": "#29b6f6" },
+    { "id": "hudGold", "label": "First place, best laps and the podium", "default": "#ffcc33" },
+    { "id": "hudAlert", "label": "Wrong way, final lap and hits", "default": "#ff4136" },
+    { "id": "hudBoost", "label": "Boost, nitro and drift charge", "default": "#ff8a1f" },
+    { "id": "hudGood", "label": "Ready, places gained and the start", "default": "#4cd964" }
+  ],
+  "styles": {
+    "default": "arcade",
+    "items": [
+      { "id": "arcade", "label": "Arcade", "summary": "Chunky outlined numerals, glossy capsules and toy buttons that bounce." },
+      { "id": "motorsport", "label": "Motorsport", "summary": "Slanted broadcast plates, a timing tower and start lights." },
+      { "id": "hover", "label": "Hover", "summary": "Glowing line instruments, hexagon slots and segmented gauges." }
+    ]
+  },
+  "palettes": {
+    "default": "daylight",
+    "items": [
+      {
+        "id": "daylight",
+        "label": "Daylight",
+        "summary": "Deep navy plates, white lettering, sky blue and sunny gold.",
+        "colors": { "hudPlate": "#14213d", "hudInk": "#ffffff", "hudShade": "#0a1128", "hudAccent": "#29b6f6", "hudGold": "#ffcc33", "hudAlert": "#ff4136", "hudBoost": "#ff8a1f", "hudGood": "#4cd964" }
+      },
+      {
+        "id": "sunset",
+        "label": "Sunset",
+        "summary": "Plum plates, warm cream lettering, orange and pink.",
+        "colors": { "hudPlate": "#2e1435", "hudInk": "#fff3e3", "hudShade": "#170a1c", "hudAccent": "#ff9248", "hudGold": "#ffd56b", "hudAlert": "#ff3f73", "hudBoost": "#ff5fc8", "hudGood": "#a3e36c" }
+      },
+      {
+        "id": "midnight",
+        "label": "Midnight",
+        "summary": "Near-black plates, cyan light, violet boost and a hot pink alert.",
+        "colors": { "hudPlate": "#070b24", "hudInk": "#e6f7ff", "hudShade": "#00030f", "hudAccent": "#2ef2ff", "hudGold": "#ffe45c", "hudAlert": "#ff2d6f", "hudBoost": "#b64dff", "hudGood": "#39ff9f" }
+      }
+    ]
+  },
+  "images": [
+    {
+      "id": "hero",
+      "label": "Opening picture",
+      "use": "The first screen's backdrop behind the title, Play and Party; it fades into the race on Play or Party.",
+      "width": 1600,
+      "height": 900,
+      "transparent": false,
+      "fallback": "The first screen opens on the track's own live scene."
+    },
+    {
+      "id": "logo",
+      "label": "Title art",
+      "use": "The game's title on the first screen and the lobby, in place of the listing name.",
+      "width": 1024,
+      "height": 512,
+      "transparent": true,
+      "fallback": "The listing name set in the style's display type, or no title when the game has none."
+    },
+    {
+      "id": "billboard",
+      "label": "Track-side boards",
+      "use": "Sponsor boards and banners beside the track, drawn by the world on the boards each track places.",
+      "width": 1024,
+      "height": 512,
+      "transparent": false,
+      "fallback": "Boards in the place's own colours."
+    }
+  ]
+}

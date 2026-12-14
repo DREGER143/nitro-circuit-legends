@@ -1,0 +1,63 @@
+/* The short dimension sets the instrument scale for half screens and quarters. */
+.ru-pane[data-surface=split] {
+  --u:min(calc(100cqw / 960),calc(100cqh / 540));
+  --margin:calc(18 * var(--u));--dial:132;--slot:78;--count-size:94;
+  --pos:81;--lap:27;--clock:18;--banner:48;--prompt:20;
+  --moment-y:28%;--teach-y:31%;
+  border:0 solid var(--hud-shade);
+}
+.ru-pane[data-surface=split][data-corner^=top] {border-bottom-width:var(--divider-y)}
+.ru-pane[data-surface=split][data-corner^=bottom] {border-top-width:var(--divider-y)}
+.ru-pane[data-surface=split][data-corner$=left] {border-right-width:var(--divider-x)}
+.ru-pane[data-surface=split][data-corner$=right] {border-left-width:var(--divider-x)}
+.ru-pane[data-surface=split]:after {
+  content:"";position:absolute;width:5.8cqh;height:5.8cqh;pointer-events:none;
+  border:0 solid var(--seat-edge);filter:drop-shadow(0 1px 1px var(--hud-shade));
+}
+.ru-pane[data-corner^=top]:after {top:0;border-top-width:4px}
+.ru-pane[data-corner^=bottom]:after {bottom:0;border-bottom-width:4px}
+.ru-pane[data-corner$=left]:after {left:0;border-left-width:4px}
+.ru-pane[data-corner$=right]:after {right:0;border-right-width:4px}
+.ru-pane[data-surface=split] .ru-stats {flex-direction:row;align-items:flex-start;gap:calc(13 * var(--u))}
+.ru-pane[data-surface=split] .ru-timing {display:flex;flex-direction:column;align-items:flex-start;gap:calc(5 * var(--u))}
+.ru-pane[data-surface=split] .ru-split {position:absolute;left:0;top:calc(100% + 5 * var(--u))}
+.ru-pane[data-surface=split] .ru-tower {display:none}
+.ru-pane[data-surface=split] .ru-gauge {bottom:calc(var(--bottom) + 10 * var(--u))}
+.ru-pane[data-surface=split] .ru-finish-place {font-size:calc(66 * var(--u));margin-top:calc(85 * var(--u))}
+.ru-pane[data-surface=split] .ru-banner[data-finish=true] {width:min(66cqw,calc(420 * var(--u)))}
+.ru-pane[data-surface=split][data-map=centre][data-corner=top-left] .ru-gauge {right:calc(var(--right) + 120 * var(--u))}
+.ru-pane[data-surface=split][data-map=centre][data-corner=bottom-right] .ru-stats {left:calc(var(--left) + 120 * var(--u))}
+.ru-pane[data-surface=split][data-map=side][data-corner=top-left] .ru-gauge {right:calc(var(--right) + min(11.5cqw,10.2cqh))}
+.ru-pane[data-surface=split][data-map=stack][data-corner=top-left] .ru-gauge {bottom:calc(var(--bottom) + min(10cqw,11cqh))}
+.ru-shared-map {
+  position:absolute;z-index:1;pointer-events:none;
+  width:calc(220 * var(--u));height:calc(220 * var(--u));left:50%;top:50%;translate:-50% -50%;
+  display:grid;place-items:center;font:var(--display);
+}
+.ru-shared-map[data-layout=side] {
+  width:min(11.5cqw,20.4cqh);height:auto;aspect-ratio:1;top:auto;bottom:var(--bottom);translate:-50% 0;
+}
+.ru-shared-map[data-layout=stack] {
+  width:min(20cqw,11cqh);height:auto;aspect-ratio:1;left:auto;right:var(--right);translate:0 -50%;
+}
+.ru-shared-map:before {
+  content:"";position:absolute;inset:0;
+  background:color-mix(in srgb,var(--hud-shade) 78%,transparent);
+  border:2px solid var(--edge);border-radius:24%;
+}
+.ru-shared-map .ru-map {position:relative;inset:auto;width:100%;height:auto;aspect-ratio:1}
+.ru-shared-map[data-layout=quarter] {
+  width:50%;height:50%;left:var(--map-x);top:var(--map-y);translate:0 0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  overflow:clip;gap:1cqh;
+  background:radial-gradient(ellipse at 50% 40%,var(--hud-plate),var(--hud-shade) 88%);
+}
+.ru-shared-map[data-layout=quarter]:before {display:none}
+.ru-shared-map[data-layout=quarter] .ru-map {order:-1;width:min(37cqh,39cqw);height:auto}
+.ru-map-legend {display:flex;gap:.6em;font-size:calc(24 * var(--u))}
+.ru-map-legend span {display:flex;align-items:center;gap:.32em;padding:.2em .56em}
+.ru-map-legend .ru-icon {color:var(--hud-gold)}
+[data-style=motorsport] .ru-shared-map:before {border-radius:0;clip-path:polygon(7% 0,100% 0,93% 100%,0 100%)}
+[data-style=hover] .ru-shared-map:before {border-radius:0;clip-path:var(--hex);background:color-mix(in srgb,var(--hud-plate) 89%,transparent)}
+
+.ru-pane[data-style=motorsport][data-surface=split] .ru-banner {top:var(--moment-y);width:min(62cqw,calc(620 * var(--u)))}

@@ -1,0 +1,107 @@
+{
+  "apps": [
+    {
+      "name": "nitro-circuit-legends",
+      "version": "1.2.0",
+      "displayName": "Nitro Circuit Legends",
+      "description": "Drift a generated circuit in a supercar, unleash nitro and set a time to beat.",
+      "type": "GAME",
+      "visibility": "PRIVATE",
+      "authMode": "OPTIONAL",
+      "types": [
+        "solo"
+      ],
+      "controller": {
+        "support": "optional",
+        "type": "standard"
+      },
+      "previewable": true,
+      "file": "dist/index.html",
+      "surfaceTargets": {
+        "desktop": true,
+        "mobileLandscape": true,
+        "mobilePortrait": true
+      },
+      "primarySurface": "DESKTOP",
+      "design": {
+        "genre": "game-genre/racing"
+      },
+      "subtitle": "Drift a generated circuit in a supercar, unleash nitro and set a time to beat.",
+      "instant": false,
+      "prefetch": {
+        "required": [
+          "assets/avatar/PROVENANCE.md",
+          "assets/avatar/actors.bin",
+          "assets/avatar/civ-casual-f.png",
+          "assets/avatar/civ-casual-m.png",
+          "assets/avatar/civ-jogger-f.png",
+          "assets/avatar/civ-jogger-m.png",
+          "assets/avatar/civ-worker-f.png",
+          "assets/avatar/civ-worker-m.png",
+          "assets/avatar/player-female.png",
+          "assets/avatar/player-male.png",
+          "assets/tracks/race-1.json",
+          "index.html",
+          "js/game.js",
+          "js/renderer.js",
+          "js/shared-3UXZNE74.js",
+          "js/shared-5D6MTGHW.js",
+          "js/shared-AVZMUEUP.js",
+          "js/shared-B4RNDWOV.js",
+          "js/shared-PSDNTD67.js",
+          "js/shared-V7Q7ESUD.js"
+        ],
+        "optional": []
+      },
+      "offlineSupported": true,
+      "leaderboards": [
+        {
+          "key": "race_c00f4ade13ec182002db376564e1a20a",
+          "displayName": "Race 1 time",
+          "description": "Fastest finish on this track.",
+          "scoreType": "TIME_MS",
+          "sort": "ASC",
+          "unitLabel": "ms"
+        },
+        {
+          "key": "race_146ab441640e06be4570cd943689274c",
+          "displayName": "Race 2 time",
+          "description": "Fastest finish on this track.",
+          "scoreType": "TIME_MS",
+          "sort": "ASC",
+          "unitLabel": "ms"
+        },
+        {
+          "key": "race_2392cec181a7053aca80e754a6d3ce83",
+          "displayName": "Race 3 time",
+          "description": "Fastest finish on this track.",
+          "scoreType": "TIME_MS",
+          "sort": "ASC",
+          "unitLabel": "ms"
+        },
+        {
+          "key": "race_8387d238e0ffd80b9ac1a09196190b1b",
+          "displayName": "Race 1 time",
+          "description": "Fastest finish on this track.",
+          "scoreType": "TIME_MS",
+          "sort": "ASC",
+          "unitLabel": "ms"
+        }
+      ],
+      "challenge": {
+        "leaderboard": "race_8387d238e0ffd80b9ac1a09196190b1b"
+      },
+      "listing": {
+        "icon": "listing/icon.png",
+        "heroPortrait": "listing/hero-portrait.png",
+        "heroLandscape": "listing/hero-landscape.png",
+        "screenshotsPortrait": [],
+        "screenshotsLandscape": [],
+        "videosPortrait": [],
+        "videosLandscape": []
+      },
+      "sourceLocale": "en",
+      "listingLocalizations": {}
+    }
+  ]
+}

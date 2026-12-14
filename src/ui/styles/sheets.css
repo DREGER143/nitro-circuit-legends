@@ -1,0 +1,179 @@
+/* Pause is a single race instrument. The safe-area margins belong to its full-screen parent. */
+.ru-root .ru-menu[data-screen=pause] {
+  --sheet-edge:color-mix(in srgb,var(--hud-accent) 62%,var(--hud-plate));
+  justify-items:start;background:linear-gradient(90deg,var(--glass),transparent 52%);
+  backdrop-filter:none;
+}
+.ru-menu[data-screen=pause] .ru-stage {
+  position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);
+  /* A small embed (480x270) still fits Resume, Restart and Quit side by side. */
+  width:max(min(30cqw,54cqh),min(232px,94cqw));gap:2cqmin;padding:3cqmin 2cqmin;
+}
+.ru-menu[data-screen=pause] .ru-stage::before,.ru-menu[data-screen=pause] .ru-stage::after {
+  content:"";position:absolute;pointer-events:none;z-index:-1;
+}
+.ru-menu[data-screen=pause] .ru-stage::before {inset:0;background:var(--hud-plate)}
+.ru-menu[data-screen=pause] .ru-menu-content {align-items:stretch;gap:1cqmin}
+.ru-pause-head {display:flex;align-items:center;gap:.38em;font-size:clamp(23px,4.8cqmin,70px);line-height:1;text-transform:uppercase}
+.ru-pause-head h1 {margin:0}
+.ru-pause-head>.ru-icon {color:var(--hud-accent);font-size:.59em}
+.ru-pause-plot {position:relative;display:grid;place-items:center;height:29cqmin}
+.ru-pause-plot .ru-map {position:static;height:29cqmin;width:29cqmin;clip-path:none;background:none}
+.ru-pause-key {position:absolute;bottom:0;left:0;display:flex;align-items:center;gap:.32em;background:var(--hud-shade);padding:.26em .55em;border-left:.29em solid var(--seat);font:var(--small);font-size:clamp(12px,1.7cqmin,24px)}
+.ru-pause-key .ru-icon {color:var(--seat)}
+.ru-pause-timing {display:flex;align-items:center;font-variant-numeric:tabular-nums;background:var(--hud-shade);font-size:clamp(16px,2.45cqmin,38px);white-space:nowrap}
+.ru-pause-timing>span {display:flex;align-items:center;gap:.28em;padding:.33em .55em}
+.ru-pause-timing>span+span {border-left:1px solid var(--edge)}
+.ru-pause-timing .ru-icon {color:var(--hud-accent);font-size:.72em}
+.ru-pause-timing>span:first-child .ru-icon {color:var(--hud-gold)}
+.ru-root .ru-menu[data-screen=pause] .ru-actions {flex-flow:row nowrap;justify-content:flex-start;gap:.7cqmin}
+.ru-menu[data-screen=pause] .ru-pause-timing {width:fit-content}
+.ru-root .ru-menu[data-screen=pause] .ru-btn {font-size:clamp(15px,2.1cqmin,32px)!important;min-width:0}
+.ru-root[data-style=arcade] .ru-menu[data-screen=pause] .ru-stage::before {
+  border:.45cqmin solid var(--hud-ink);inset-inline-start:-10cqw;border-radius:0 9cqmin 5cqmin 0;transform:skewY(-1.6deg);
+  background:linear-gradient(152deg,color-mix(in srgb,var(--hud-accent) 48%,var(--hud-plate)),var(--hud-plate) 40% 78%,color-mix(in srgb,var(--hud-accent) 24%,var(--hud-plate)));
+  box-shadow:0 0 0 .48cqmin var(--hud-shade),0 1.2cqmin 0 var(--hud-shade),inset 0 0 0 .55cqmin var(--sheet-edge);
+}
+.ru-root[data-style=arcade] .ru-menu[data-screen=pause] .ru-stage::after {
+  left:-10cqw;right:12%;top:.32cqmin;height:1.65cqmin;transform:rotate(-1.6deg);transform-origin:left;
+  background:repeating-conic-gradient(var(--hud-ink) 0 25%,var(--hud-shade) 0 50%) 0 0/1.65cqmin 1.65cqmin;border-bottom:.26cqmin solid var(--hud-gold);
+}
+.ru-root[data-style=arcade] .ru-pause-timing {border-radius:1em}
+.ru-root[data-style=motorsport] .ru-menu[data-screen=pause] .ru-stage::before {
+  transform:skewX(-6deg);border-block:.32cqmin solid var(--hud-ink);border-inline-start:.85cqmin solid var(--flag-red);
+  background:linear-gradient(90deg,var(--hud-plate),var(--hud-shade));box-shadow:1cqmin .7cqmin 0 var(--flag-red);
+}
+.ru-root[data-style=motorsport] .ru-pause-head {font-style:italic;letter-spacing:-.035em}
+.ru-root[data-style=motorsport] .ru-pause-timing {border-block:1px solid var(--hud-ink);border-inline-start:.22em solid var(--flag-red)}
+.ru-root[data-style=hover] .ru-menu[data-screen=pause] .ru-stage {
+  background:var(--hud-accent);clip-path:polygon(4% 0,100% 0,100% 91%,96% 100%,0 100%,0 9%);
+}
+.ru-root[data-style=hover] .ru-menu[data-screen=pause] .ru-stage::before {inset:2px;clip-path:inherit;background:linear-gradient(120deg,var(--hud-plate),var(--hud-shade))}
+.ru-root[data-style=hover] .ru-pause-plot {overflow:clip}
+.ru-root[data-style=hover] .ru-pause-plot::after {
+  content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,color-mix(in srgb,var(--hud-accent) 20%,transparent) 49%,transparent 50%);
+  animation:ru-scan 4.5s linear infinite;pointer-events:none;
+}
+.ru-root[data-style=hover] .ru-pause-timing {border-block:1px solid var(--trace)}
+.ru-root[data-surface=portrait] .ru-menu[data-screen=pause] {
+  align-items:start;justify-items:center;background:linear-gradient(180deg,var(--glass),transparent 58%);
+}
+.ru-root[data-surface=portrait] .ru-menu[data-screen=pause] .ru-stage {width:94%;padding:3cqw 4cqw;gap:2cqw}
+.ru-root[data-surface=portrait] .ru-pause-plot,.ru-root[data-surface=portrait] .ru-pause-plot .ru-map {height:min(40cqw,19cqh)}
+.ru-root[data-surface=portrait] .ru-pause-plot .ru-map {width:min(40cqw,19cqh)}
+.ru-root[data-surface=portrait] .ru-menu[data-screen=pause] .ru-actions {justify-content:space-between}
+.ru-root:not([data-surface=desktop]) .ru-menu[data-screen=pause] .ru-btn {min-height:40px;font-size:16px!important}
+.ru-root[data-surface=landscape] .ru-menu[data-screen=pause] .ru-stage {width:max(min(31cqw,70cqh),min(248px,94cqw));padding:2cqh 1.6cqw;gap:1.9cqh}
+.ru-root[data-surface=landscape] .ru-pause-plot,.ru-root[data-surface=landscape] .ru-pause-plot .ru-map {height:30cqh}
+.ru-root[data-surface=landscape] .ru-pause-plot .ru-map {width:30cqh}
+.ru-root[data-surface=landscape] .ru-menu[data-screen=pause] .ru-btn {font-size:14px!important;min-height:36px}
+
+.ru-root .ru-menu[data-screen=pause] .ru-actions:has([data-command=party]:not([hidden])) {
+  display:grid;grid-template-columns:1fr auto;align-self:stretch;
+}
+.ru-root[data-surface=landscape] .ru-menu[data-screen=pause] .ru-stage:has([data-command=party]:not([hidden])) {
+  width:max(31cqw,248px);
+}
+
+/* The route uses the actual kerb, tarmac and sky of the destination. */
+.ru-loading {
+  position:absolute;inset:0;z-index:8;display:grid;place-items:center;pointer-events:auto;overflow:clip;
+  padding:max(4cqmin,var(--sa-t),var(--rtl-h),var(--rtr-h)) max(5cqw,var(--sa-r)) max(4cqmin,var(--sa-b)) max(5cqw,var(--sa-l));
+  font:var(--display);color:var(--hud-ink);
+  background:linear-gradient(138deg,color-mix(in srgb,var(--sky) 22%,var(--hud-shade)),var(--hud-shade) 43%,color-mix(in srgb,var(--ground) 39%,var(--hud-shade)));
+}
+.ru-loading-plate {
+  --cut:3.4cqmin;position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);
+  align-items:center;gap:4cqw;width:100%;padding:5cqmin 1cqw;
+}
+.ru-destination {container-type:inline-size;min-width:0;display:grid;justify-items:start;align-content:center;row-gap:3cqmin;position:relative;z-index:1}
+.ru-loading-brand {display:flex;gap:.58em;align-items:center;max-width:100%;font:var(--small);font-size:clamp(15px,2.4cqmin,38px)}
+.ru-loading-brand>i {display:grid;place-items:center;color:var(--paint);font-size:1.65em}
+.ru-loading-brand>span {overflow-wrap:anywhere}
+.ru-loading-brand>img {max-width:18cqw;max-height:7cqh;object-fit:contain}
+.ru-root .ru-destination h1 {margin:0;font:var(--display);font-size:min(14cqh,calc(175cqw / var(--letters)));letter-spacing:-.04em;line-height:1;white-space:nowrap}
+.ru-course-facts {display:flex;gap:.35em;align-items:center;font-size:clamp(18px,3.7cqmin,52px);font-variant-numeric:tabular-nums}
+.ru-course-facts>span {display:flex;gap:.4em;align-items:center;padding:.24em .55em;background:var(--hud-shade);border-bottom:2px solid var(--kerb)}
+.ru-course-facts .ru-icon {font-size:.71em;color:var(--paint)}
+.ru-course-plot {height:62cqh;display:grid;place-items:center;position:relative;
+  background:radial-gradient(ellipse,color-mix(in srgb,var(--ground) 46%,transparent),transparent 70%)}
+.ru-course-plot>svg {display:block;position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.ru-start-flag {fill:var(--hud-ink);filter:drop-shadow(0 3px 2px var(--hud-shade))}
+.ru-start-flag .layer-1 {fill:var(--hud-shade)}
+.ru-route-edge {stroke:var(--hud-shade);stroke-width:54}
+.ru-route-kerb {stroke:var(--kerb);stroke-width:42}
+.ru-route-stripe {stroke:var(--kerb-alt);stroke-width:42;stroke-dasharray:15 15;stroke-linecap:butt}
+.ru-route-road {stroke:var(--road);stroke-width:26}
+.ru-route-line {stroke:var(--paint);stroke-width:2;stroke-dasharray:8 13;opacity:.7}
+.ru-load-motion {position:absolute;overflow:clip;left:0;right:0;bottom:0;height:1.4cqmin;pointer-events:none}
+.ru-root[data-style=arcade] .ru-destination {
+  padding:3cqmin 1cqw 3cqmin 2cqw;
+}
+.ru-root[data-style=arcade] .ru-loading::before {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(117deg,transparent 41%,color-mix(in srgb,var(--sky) 7%,transparent) 41% 47%,transparent 47% 48%,
+    color-mix(in srgb,var(--horizon) 10%,transparent) 48% 48.6%,transparent 48.6%);
+}
+.ru-root[data-style=arcade] .ru-loading-brand>i {
+  padding:.18em .40em;border-block:.065em solid var(--horizon);transform:skewX(-10deg);
+  background:linear-gradient(135deg,var(--ground),var(--hud-shade));font-size:clamp(26px,5.4cqmin,72px);
+}
+.ru-root[data-style=arcade] .ru-course-plot::before {
+  content:"";position:absolute;inset:0;mask-image:radial-gradient(ellipse,black 34%,transparent 72%);
+  background-image:linear-gradient(90deg,var(--edge) 1px,transparent 1px),linear-gradient(var(--edge) 1px,transparent 1px);
+  background-size:4.4cqmin 4.4cqmin;opacity:.43;
+}
+.ru-root[data-style=arcade] .ru-destination h1 {transform:skewX(-6deg);-webkit-text-stroke:.065em var(--hud-shade);paint-order:stroke fill;text-shadow:0 .07em var(--hud-shade)}
+.ru-root[data-style=arcade] .ru-course-facts>span {border-radius:1em;border-color:var(--horizon)}
+.ru-root[data-style=arcade] .ru-load-motion {height:2.8cqmin;border-top:.3cqmin solid var(--horizon);background:repeating-conic-gradient(var(--paint) 0 25%,var(--road) 0 50%) 0 0/2.8cqmin 2.8cqmin;animation:ru-check-strip .8s linear infinite}
+@keyframes ru-check-strip {to{background-position:2.8cqmin 0}}
+.ru-root[data-style=motorsport] .ru-destination {border-inline-start:.55cqmin solid var(--kerb);padding-inline-start:2cqw}
+.ru-root[data-style=motorsport] .ru-destination h1 {text-transform:uppercase;letter-spacing:.015em;font-size:min(14cqh,calc(184cqw / var(--letters)))}
+.ru-root[data-style=motorsport] .ru-route-edge {stroke-width:38}
+.ru-root[data-style=motorsport] :is(.ru-route-kerb,.ru-route-stripe) {stroke-width:30}
+.ru-root[data-style=motorsport] .ru-route-road {stroke-width:18}
+.ru-root[data-style=motorsport] .ru-load-motion {height:.8cqmin;background:var(--road)}
+.ru-root[data-style=motorsport] .ru-load-motion::after {content:"";display:block;width:25%;height:100%;background:var(--kerb);border-right:1.4cqmin solid var(--paint);animation:ru-load-timing 1.85s ease-in-out infinite}
+@keyframes ru-load-timing {from{translate:-100%}to{translate:405%}}
+.ru-root[data-style=hover] .ru-destination {padding:2cqmin 1.2cqw;border-block:1px solid var(--paint)}
+.ru-root[data-style=hover] .ru-destination h1 {font-size:min(12cqh,calc(142cqw / var(--letters)))}
+.ru-root[data-style=hover] .ru-course-plot {background:radial-gradient(ellipse,color-mix(in srgb,var(--ground) 46%,transparent),transparent 72%),repeating-linear-gradient(0deg,transparent 0 3.8cqmin,color-mix(in srgb,var(--horizon) 13%,transparent) 3.8cqmin calc(3.8cqmin + 1px))}
+.ru-root[data-style=hover] .ru-route-edge {stroke:var(--kerb);stroke-width:40;opacity:.6;filter:drop-shadow(0 0 6px var(--kerb))}
+.ru-root[data-style=hover] :is(.ru-route-kerb,.ru-route-stripe) {stroke-width:27}
+.ru-root[data-style=hover] .ru-route-road {stroke-width:20}
+.ru-root[data-style=hover] .ru-route-line {stroke:color-mix(in srgb,var(--paint) 55%,var(--hud-accent));stroke-width:6;stroke-dasharray:none}
+.ru-root[data-style=hover] .ru-load-motion {inset:0;z-index:-1;height:auto;background:linear-gradient(transparent 46%,color-mix(in srgb,var(--kerb) 28%,transparent) 52%,transparent 52.3%);animation:ru-scan 3s linear infinite}
+.ru-root[data-surface=portrait] .ru-loading-plate {grid-template-columns:minmax(0,1fr);width:100%;padding:4cqh 2cqw;gap:3cqh}
+.ru-root[data-surface=portrait] .ru-destination {row-gap:2cqh}
+.ru-root[data-surface=portrait] .ru-course-plot {height:40cqh}
+.ru-root[data-surface=landscape] .ru-loading-plate {width:100%;padding:5cqh 0}
+@media (prefers-reduced-motion:reduce) {.ru-root .ru-loading .ru-load-motion,.ru-root .ru-loading .ru-load-motion::after,.ru-root .ru-pause-plot::after {animation:none}}
+
+.ru-root .ru-pane .ru-clock .ru-split {position:static;order:0;align-self:center;font-size:.86em;padding:.05em .12em .05em .38em;border-left:1px solid var(--edge);background:none;box-shadow:none;clip-path:none;transform:none;line-height:1}
+.ru-root .ru-pane .ru-clock .ru-split[data-best=true] {color:var(--hud-gold)}
+.ru-menu[data-screen=cup] .ru-ranking {position:relative}
+.ru-root .ru-ranking>.ru-lead-crown {
+  position:absolute;left:46%;align-self:center;z-index:2;display:grid;place-items:center;
+  width:1.6em;height:1.35em;font-size:var(--row-type);line-height:1;color:var(--hud-gold);background:var(--hud-shade);border-radius:.3em;
+}
+.ru-root[data-style=motorsport] .ru-ranking>.ru-lead-crown {border-radius:0;clip-path:var(--slant)}
+.ru-root[data-style=hover] .ru-ranking>.ru-lead-crown {color:var(--hud-accent);clip-path:var(--hex)}
+.ru-root .ru-menu[data-screen=cup] .ru-row[data-lead-change=true] {animation:ru-take-lead 1.45s ease-out}
+@keyframes ru-take-lead {
+  0%,28% {box-shadow:inset .35em 0 var(--hud-gold),inset 0 0 0 .1em var(--hud-gold);filter:brightness(1.45)}
+  65% {box-shadow:inset .15em 0 var(--hud-gold),inset 0 0 0 .05em var(--hud-gold)}
+}
+.ru-root .ru-photo {display:flex;align-items:center;justify-content:center;gap:.35em;font-size:calc(var(--row-type) * .83);line-height:1;color:var(--hud-gold);font-variant-numeric:tabular-nums}
+.ru-photo::before,.ru-photo::after {content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--hud-gold))}
+.ru-photo::after {scale:-1 1}
+.ru-photo>b {padding:.12em .4em;background:var(--hud-shade)}
+.ru-photo>.ru-icon {color:var(--hud-ink);background:var(--hud-shade)}
+.ru-root[data-style=arcade] .ru-photo>b {border-radius:1em}
+.ru-root[data-style=motorsport] .ru-photo>b {border-left:.22em solid var(--flag-red);transform:skewX(-6deg)}
+.ru-root[data-style=hover] .ru-photo>b {border-inline:1px solid var(--trace)}
+@media (prefers-reduced-motion:reduce) {.ru-root .ru-menu[data-screen=cup] .ru-row[data-lead-change=true] {animation:none}}
+.ru-root .ru-finish-place>.ru-photo-places {display:flex;align-items:center;gap:.45em;font-size:.60em;padding:.2em .25em}
+.ru-photo-places>b:nth-child(2) {font-size:.64em;color:var(--hud-gold);padding:.25em .45em;background:var(--hud-shade);text-transform:none}
+
+.ru-loading-plate:not(:has(.ru-course-plot)) {grid-template-columns:minmax(0,1fr)}
+.ru-loading-plate:not(:has(.ru-course-plot)) .ru-destination {justify-items:center}

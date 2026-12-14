@@ -1,0 +1,483 @@
+{
+  "kit": "2.3.0",
+  "captureEngine": "local preview, PlayDrop CLI browser screencast",
+  "machine": "A-Mac-Studio.local",
+  "gameSeed": 173,
+  "seed": 1,
+  "audio": "game",
+  "videos": {
+    "landscape": {
+      "fps": 30,
+      "seconds": 30,
+      "containerSeconds": 30,
+      "audioSeconds": 30,
+      "width": 960,
+      "height": 540,
+      "codec": "h264",
+      "pixelFormat": "yuvj420p",
+      "colorRange": "pc",
+      "audio": "sound",
+      "frames": 900,
+      "identicalConsecutiveFrames": 1,
+      "identicalShare": 0.0011123470522803114,
+      "longestIdenticalRun": 1,
+      "uniqueFrames": 899,
+      "stillSeconds": 0,
+      "longestStillSeconds": 0,
+      "gameMeanDb": -16.1,
+      "renderSeconds": 53.868024082999995,
+      "elapsedOverLength": 1.7956008027666666,
+      "video": "listing/trailer-landscape.mp4",
+      "contactSheet": "listing/trailer-landscape-contact-sheet.png",
+      "sha256": "95af1933252a4f94bc31457826f1101a7f2bebde71d03f4d1854bb9a1bd32072",
+      "recorder": {
+        "source": "browser-screencast",
+        "framesReceived": 1754,
+        "framesWritten": 900,
+        "receivedFramesPerSecond": 58.5,
+        "recordedDurationSeconds": 30
+      },
+      "director": {
+        "active": true,
+        "completed": true,
+        "shotIndex": 2,
+        "shot": "finish",
+        "level": "race-3",
+        "levels": [
+          "race-1",
+          "race-1",
+          "race-2",
+          "race-2",
+          "race-2",
+          "race-3",
+          "race-3"
+        ],
+        "fallbacks": [],
+        "fingerprint": "sR2s.bR2m.cL3l.bR3l.bR3m.hL6m.hR5l.bR2l",
+        "elapsed": 4.500000000000013,
+        "speed": 20.89201909088314,
+        "phase": "finished",
+        "finished": true,
+        "grid": 8,
+        "beat": "podium",
+        "seen": [
+          "title",
+          "grid",
+          "overtake",
+          "driftStart",
+          "driftTier",
+          "slipstream",
+          "driftBurst",
+          "boostPad",
+          "overtaken",
+          "finish",
+          "podium"
+        ],
+        "cuts": [
+          {
+            "beat": "title",
+            "at": 0,
+            "index": 0,
+            "seconds": 2.3
+          },
+          {
+            "beat": "grid",
+            "at": 0,
+            "index": 0,
+            "seconds": 7.7
+          },
+          {
+            "beat": "driftBurst",
+            "at": 696,
+            "index": 1,
+            "seconds": 4.285714285714286
+          },
+          {
+            "beat": "overtake",
+            "at": 712,
+            "index": 1,
+            "seconds": 2.857142857142857
+          },
+          {
+            "beat": "boostPad",
+            "at": 1523,
+            "index": 1,
+            "seconds": 2.857142857142857
+          },
+          {
+            "beat": "finish",
+            "at": 24264,
+            "index": 2,
+            "seconds": 5.5
+          },
+          {
+            "beat": "podium",
+            "at": 24979,
+            "index": 2,
+            "seconds": 4.5
+          }
+        ],
+        "changes": [
+          {
+            "seconds": 0.00020000004768371582,
+            "level": "race-1",
+            "beat": "title",
+            "loading": false,
+            "menu": false,
+            "paused": false,
+            "raceUI": false,
+            "touch": false,
+            "card": "opening"
+          },
+          {
+            "seconds": 2.1939000000357627,
+            "level": "race-1",
+            "beat": "grid",
+            "loading": false,
+            "menu": false,
+            "paused": false,
+            "raceUI": false,
+            "touch": false,
+            "card": "hidden"
+          },
+          {
+            "seconds": 9.893600000023842,
+            "level": "race-2",
+            "beat": "driftBurst",
+            "loading": false,
+            "menu": false,
+            "paused": false,
+            "raceUI": false,
+            "touch": false,
+            "card": "hidden"
+          },
+          {
+            "seconds": 14.375,
+            "level": "race-2",
+            "beat": "overtake",
+            "loading": false,
+            "menu": false,
+            "paused": false,
+            "raceUI": false,
+            "touch": false,
+            "card": "hidden"
+          },
+          {
+            "seconds": 17.225200000047685,
+            "level": "race-2",
+            "beat": "boostPad",
+            "loading": false,
+            "menu": false,
+            "paused": false,
+            "raceUI": false,
+            "touch": false,
+            "card": "hidden"
+          },
+          {
+            "seconds": 20.092600000023843,
+            "level": "race-3",
+            "beat": "finish",
+            "loading": false,
+            "menu": false,
+            "paused": false,
+            "raceUI": false,
+            "touch": false,
+            "card": "hidden"
+          },
+          {
+            "seconds": 25.7625,
+            "level": "race-3",
+            "beat": "podium",
+            "loading": false,
+            "menu": false,
+            "paused": false,
+            "raceUI": false,
+            "touch": false,
+            "card": "hidden"
+          },
+          {
+            "seconds": 27.274700000047684,
+            "level": "race-3",
+            "beat": "podium",
+            "loading": false,
+            "menu": false,
+            "paused": false,
+            "raceUI": false,
+            "touch": false,
+            "card": "closing"
+          }
+        ]
+      },
+      "bridge": {
+        "seed": 174,
+        "crossing": {
+          "x": -121.51,
+          "z": 33.94,
+          "clearance": 6.5,
+          "upper": {
+            "from": 857.67,
+            "to": 914.34
+          },
+          "lower": {
+            "from": 302.68,
+            "to": 359.35
+          }
+        },
+        "s": 792.7732558239443,
+        "grid": 8,
+        "firstHeat": [
+          15,
+          12,
+          10,
+          8,
+          6,
+          4,
+          2,
+          1
+        ],
+        "from": 795.7474534206644,
+        "to": 914.7953519211599,
+        "seconds": 5
+      },
+      "gameplayRevision": "73f908a8087b"
+    },
+    "portrait": {
+      "fps": 30,
+      "seconds": 30,
+      "containerSeconds": 30,
+      "audioSeconds": 29.92,
+      "width": 540,
+      "height": 960,
+      "codec": "h264",
+      "pixelFormat": "yuvj420p",
+      "colorRange": "pc",
+      "audio": "sound",
+      "frames": 900,
+      "identicalConsecutiveFrames": 6,
+      "identicalShare": 0.006674082313681869,
+      "longestIdenticalRun": 3,
+      "uniqueFrames": 894,
+      "stillSeconds": 0,
+      "longestStillSeconds": 0,
+      "gameMeanDb": -16.5,
+      "renderSeconds": 53.744639750000005,
+      "elapsedOverLength": 1.7914879916666668,
+      "video": "listing/trailer-portrait.mp4",
+      "contactSheet": "listing/trailer-portrait-contact-sheet.png",
+      "sha256": "6b2cb15dceb67f82aea3a7929c2a52a4e75f0643d769cf5a8e2a5061fc13db29",
+      "recorder": {
+        "source": "browser-screencast",
+        "framesReceived": 889,
+        "framesWritten": 900,
+        "receivedFramesPerSecond": 29.6,
+        "recordedDurationSeconds": 30
+      },
+      "director": {
+        "active": true,
+        "completed": true,
+        "shotIndex": 2,
+        "shot": "finish",
+        "level": "race-3",
+        "levels": [
+          "race-1",
+          "race-1",
+          "race-2",
+          "race-2",
+          "race-2",
+          "race-3",
+          "race-3"
+        ],
+        "fallbacks": [],
+        "fingerprint": "sR2s.bR2m.cL3l.bR3l.bR3m.hL6m.hR5l.bR2l",
+        "elapsed": 4.500000000000013,
+        "speed": 20.89201909088314,
+        "phase": "finished",
+        "finished": true,
+        "grid": 8,
+        "beat": "podium",
+        "seen": [
+          "title",
+          "grid",
+          "overtake",
+          "driftStart",
+          "driftTier",
+          "slipstream",
+          "driftBurst",
+          "boostPad",
+          "overtaken",
+          "finish",
+          "podium"
+        ],
+        "cuts": [
+          {
+            "beat": "title",
+            "at": 0,
+            "index": 0,
+            "seconds": 2.3
+          },
+          {
+            "beat": "grid",
+            "at": 0,
+            "index": 0,
+            "seconds": 7.7
+          },
+          {
+            "beat": "driftBurst",
+            "at": 696,
+            "index": 1,
+            "seconds": 4.285714285714286
+          },
+          {
+            "beat": "overtake",
+            "at": 712,
+            "index": 1,
+            "seconds": 2.857142857142857
+          },
+          {
+            "beat": "boostPad",
+            "at": 1523,
+            "index": 1,
+            "seconds": 2.857142857142857
+          },
+          {
+            "beat": "finish",
+            "at": 24264,
+            "index": 2,
+            "seconds": 5.5
+          },
+          {
+            "beat": "podium",
+            "at": 24979,
+            "index": 2,
+            "seconds": 4.5
+          }
+        ],
+        "changes": [
+          {
+            "seconds": 0.00019999998807907106,
+            "level": "race-1",
+            "beat": "title",
+            "loading": false,
+            "menu": false,
+            "paused": false,
+            "raceUI": false,
+            "touch": false,
+            "card": "opening"
+          },
+          {
+            "seconds": 2.2188999999761583,
+            "level": "race-1",
+            "beat": "grid",
+            "loading": false,
+            "menu": false,
+            "paused": false,
+            "raceUI": false,
+            "touch": false,
+            "card": "hidden"
+          },
+          {
+            "seconds": 9.918299999952316,
+            "level": "race-2",
+            "beat": "driftBurst",
+            "loading": false,
+            "menu": false,
+            "paused": false,
+            "raceUI": false,
+            "touch": false,
+            "card": "hidden"
+          },
+          {
+            "seconds": 14.383799999952316,
+            "level": "race-2",
+            "beat": "overtake",
+            "loading": false,
+            "menu": false,
+            "paused": false,
+            "raceUI": false,
+            "touch": false,
+            "card": "hidden"
+          },
+          {
+            "seconds": 17.217299999952317,
+            "level": "race-2",
+            "beat": "boostPad",
+            "loading": false,
+            "menu": false,
+            "paused": false,
+            "raceUI": false,
+            "touch": false,
+            "card": "hidden"
+          },
+          {
+            "seconds": 20.085199999988077,
+            "level": "race-3",
+            "beat": "finish",
+            "loading": false,
+            "menu": false,
+            "paused": false,
+            "raceUI": false,
+            "touch": false,
+            "card": "hidden"
+          },
+          {
+            "seconds": 25.754399999976158,
+            "level": "race-3",
+            "beat": "podium",
+            "loading": false,
+            "menu": false,
+            "paused": false,
+            "raceUI": false,
+            "touch": false,
+            "card": "hidden"
+          },
+          {
+            "seconds": 27.28359999996424,
+            "level": "race-3",
+            "beat": "podium",
+            "loading": false,
+            "menu": false,
+            "paused": false,
+            "raceUI": false,
+            "touch": false,
+            "card": "closing"
+          }
+        ]
+      },
+      "bridge": {
+        "seed": 174,
+        "crossing": {
+          "x": -121.51,
+          "z": 33.94,
+          "clearance": 6.5,
+          "upper": {
+            "from": 857.67,
+            "to": 914.34
+          },
+          "lower": {
+            "from": 302.68,
+            "to": 359.35
+          }
+        },
+        "s": 792.7732558239443,
+        "grid": 8,
+        "firstHeat": [
+          15,
+          12,
+          10,
+          8,
+          6,
+          4,
+          2,
+          1
+        ],
+        "from": 801.5431002143791,
+        "to": 917.8243356901249,
+        "seconds": 5
+      },
+      "gameplayRevision": "73f908a8087b"
+    }
+  },
+  "gameplayRevision": "73f908a8087b",
+  "captureScope": "Local generated seed-173 cup. The preview director runs through the opening, each course, the points podium and closing. The local recorder shows the game’s opening title plate over the grid and inserts a five-second second-course bridge crossing at 15 s with its own game audio.",
+  "totalElapsedOverLength": 1.7935443972166667
+}

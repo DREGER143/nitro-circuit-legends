@@ -1,0 +1,54 @@
+{
+  "repository": "playdrop-ai/playdrop-templates",
+  "revision": "f9d6765140fbaffd479fac24ae061466318f87a5",
+  "records": "items.json",
+  "accounting": {
+    "selectableModels": 129,
+    "newIndependentDesigns": 19,
+    "adaptedSelections": 85,
+    "retainedSelections": 25,
+    "measuredFleetRecords": 68,
+    "regionalFleetRecordsWithBasedOn": 17
+  },
+  "families": [
+    {"pack":"vehicles","module":"src/models/offroad.ts","rows":2,"rule":"Two original PlayDrop MIT constructions, Ridge 27 motocross bike and Mesa 61 sport quad. Tread, ride height and mudguard settings share their respective item ID."},
+    {"pack":"vehicles-kit","modules":["vehicle-car","vehicle-two-wheeler"],"rows":68,"rule":"Stable record ID retained. source.parameters selects class, style and numeric variant. source.basedOn records 13 car chassis adaptations and four bike adaptations."},
+    {"pack":"city-kit","module":"city-car","rows":8,"rule":"One adjustable die-cast body per bodyStyle. The same item retains streetDetail, voxel style, taxi, police, lightbar, extents and axles. These chassis have different skin construction and moving part names from the measured fleet."},
+    {"pack":"city-kit","module":"city-motorbike","rows":3,"rule":"One adjustable frame per kind. Retain fork, wheel pivots, seat, grip, basket, wheelBase and wheelRadius."},
+    {"pack":"city-kit","module":"commuter-carriage","rows":1,"rule":"Extract the single silver rail car and retain its length parameter. Expose both two-axle trucks, use matching 0.78 m coupler contact sockets and section the body at the sliding door bays. Keep the length control across 3–24 m. The carriage on the rail viaduct uses the same source and contributes no extra row."},
+    {"pack":"city-kit","module":"cycle-rack","rows":1,"rule":"Extract one single-speed from the paired street fixture; both parked bikes use the same frame with different paint. Keep its five frame-member connections, rebuild the wheels, fork, grips, saddle, chain and pedals."},
+    {"pack":"sky-kit","module":"aircraft","rows":6,"rule":"Keep the trainer, racer, fighter, heavy and bandit station layouts, wings, hinges, gear and controls. Re-section each skin into eight plates with inset glazing, short spinners and flush wingtip lenses. The additional floatplane uses the trainer airframe, new braced floats and steering water rudders in place of wheeled landing gear."},
+    {"pack":"sky-kit","module":"balloon","rows":1,"rule":"Retain radius, colour controls, banner and burner. Recut the envelope into seamed gores and a diagonal chevron belt and model an open basket."},
+    {"pack":"sky-kit","module":"boat","rows":4,"rule":"Waterline-origin sloop, trawler, freighter and patrol hull. Retain native size, control colours and turret pivot. Fit cambered sails and a glazed coachroof to the sloop, restack the freight load, and give the patrol ship a stepped bridge and P41 markings. Preserve switchable foam."},
+    {"pack":"track-kit","module":"track-boat","rows":3,"rule":"Short V-hulled day sailer, cabin launch and twin-float pedalo. These are independent hull and rig designs from Sky's vessels. The day sailer has a square-head mainsail and a lower headsail. Preserve the boat part and livery."},
+    {"pack":"track-kit","modules":["track-cable-cabin","track-cable-pylon"],"rows":2,"rule":"The standalone gondola and the gondola carrier in the tramway share one builder and one row; rebuild its yoke, cap, waist and glazing. Extract the distinct open double chair without the skiers or support pylons."},
+    {"pack":"racers-kit","modules":["racer-kart","racer-craft"],"rows":8,"rule":"Four kart builders and four anti-gravity hull builders. Preserve body variant IDs, near/far construction, original grip, wheel, brake and exhaust parts or sockets, scheme and injected number/trim mounts."},
+    {"pack":"racers-kit","modules":["race-number","race-trim"],"rows":5,"rule":"Two physical enamel blanks accept all eight fleet-stencil numerals. Three distinct bolt-on forms use the donor width control. A new number, size or finish adds zero catalogue rows."}
+  ],
+  "relabelledRecords": [
+    {"id":"scooter/american/1","donorLabel":"Step-through city scooter","label":"Mint step-through scooter"},
+    {"id":"bicycle/american/1","donorLabel":"Diamond-frame commuter bicycle","label":"Diamond-frame rack commuter"},
+    {"id":"motorbike/middle-east/1","donorLabel":"Small commuter motorcycle","label":"Square-lamp carrier motorcycle"},
+    {"id":"bicycle/european/1","donorLabel":"Upright basket town bicycle","label":"Upright market-basket bicycle"},
+    {"id":"motorbike/tokyo/1","donorLabel":"Small commuter motorcycle","label":"Round-lamp commuter motorcycle"},
+    {"id":"bicycle/tokyo/1","donorLabel":"Upright basket town bicycle","label":"Tool-roll town bicycle"},
+    {"id":"scooter/middle-east/1","donorLabel":"Step-through city scooter","label":"Box-shield city scooter"},
+    {"id":"bicycle/middle-east/1","donorLabel":"Diamond-frame commuter bicycle","label":"Frame-bag commuter bicycle"}
+  ],
+  "selectionAliases": [
+    {"donor":"track-kit/track-cable-cabin","parameters":{},"item":"rail/gondola"},
+    {"donor":"track-kit/track-cable-pylon","parameters":{"carrier":"gondola"},"item":"rail/gondola"},
+    {"donor":"track-kit/track-cable-pylon","parameters":{"carrier":"chair"},"item":"rail/chair"}
+  ],
+  "exclusions": [
+    {"source":"track-kit/track-sky-traffic","reason":"This lane is running lights and trails. It contains no airframe."},
+    {"source":"track-kit/track-cable-pylon / city-kit/rail-viaduct / city-kit/cycle-rack","reason":"Support towers, cables, track, rack base and repeated carrier or bicycle instances belong to assembled environment fixtures."},
+    {"source":"vehicles-kit parked/traffic fleets, shadow hulls and transfer paint grids","reason":"Scene batching, projected shadows and liveries are render representations of the same vehicle."},
+    {"source":"kits and generated template copies","reason":"The maintained source module owns each entry. Repeated vendored modules, colours, detail modes, digits and damage states stay options."}
+  ],
+  "sharedImplementation": [
+    {"local":"src/geometry/modeling.ts","donors":["city-kit/_shared/modeling.ts","sky-kit/_shared/modeling.ts","track-kit/_shared/modeling.ts"],"detail":"Identical geometry, assembly and configuration logic extracted once. Each legacy module keeps its donor metadata."},
+    {"local":"src/heritage/vehicles/_shared/pixel","donors":["vehicles-kit/_shared/pixel","racers-kit/_shared/pixel"],"detail":"Racers and Vehicles resolve shared painter, glyph and wheel algorithms to a single local source tree. See the archived provenance notes."}
+  ],
+  "limits": ["Native pivots and sockets describe visual vehicles. Propulsion, collisions, rider placement, path following and buoyancy belong to the host game.","All 68 fleet records retain their donor IDs, axle positions, seat placements and handling data. The compatibility records include refreshed geometry bounds, glazing, lamp points and counts across all nine states. Default assembled dimensions and triangle counts are in items.json.","The 20 subject motion profiles provide suggested handlingClass, propulsion and cruiseMps values for host integration, including four hauled models. These values are design targets.","The City's legacy voxel mode and stripped streetDetail mode are available through controls. Static hardware may disappear at traffic detail.","The Sky boat wake is off at rest; pass wake:true for the donor underway appearance.","The cable cabins use a suspension-grip origin; the balloon and fixed-wing aircraft use their donor centre origins. Water vehicles use waterline origins. See each entry's origin.","Most measured road bodies retain the donor silhouette. The classic roadster retains stretched bonnet texels. The far rally casting omits the door number at traffic distance.","Full fleet manager, effects, audio, environment infrastructure and avatar assets are outside the subject runtime."]
+}

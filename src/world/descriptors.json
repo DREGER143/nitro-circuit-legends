@@ -1,0 +1,55 @@
+{
+  "environments": [
+    {
+      "id": "circuit",
+      "label": "Raceway park",
+      "time": "day",
+      "summary": "A race circuit in green parkland: grandstands, pit building, armco and tyre walls, red and white kerbs, groves of trees and rolling hills."
+    },
+    {
+      "id": "coast",
+      "label": "Tropical coast",
+      "time": "day",
+      "summary": "A seaside circuit between beach and palms, blue and white kerbs, harbour and headland scenery."
+    },
+    {
+      "id": "canyon",
+      "label": "Desert canyon",
+      "time": "dusk",
+      "summary": "A desert track at golden hour in a basin of terraced red cliffs, mesas and spires, cacti, camps and jersey barriers."
+    },
+    {
+      "id": "neon",
+      "label": "Neon night",
+      "time": "night",
+      "summary": "A night circuit lit in neon: glowing kerbs and barriers, light towers and a city skyline."
+    },
+    {
+      "id": "alpine",
+      "label": "Alpine pass",
+      "time": "day",
+      "summary": "A mountain circuit in the snow: pines and chalets, a frozen lake in the loop, snow-capped peaks all round and a cable car overhead."
+    },
+    {
+      "id": "volcano",
+      "label": "Volcano caldera",
+      "time": "night",
+      "summary": "A night circuit down in a volcano's caldera: black rock, a lava lake and lava rivers lighting the slopes, ash in the air and the crater rim all round."
+    }
+  ],
+  "generator": {
+    "summary": "One cup of 1 to 5 closed tracks from the seed: start straight and grid, eight kinds of corner mixed by the layout, kerbs, barriers, boost pads, item boxes, a CPU racing line and scenery, each checked by a CPU lap.",
+    "maxCount": 1,
+    "params": [
+      {
+        "id": "races",
+        "label": "Tracks in the cup",
+        "type": "number",
+        "min": 1,
+        "max": 5,
+        "step": 1,
+        "default": 1
+      }
+    ]
+  }
+}

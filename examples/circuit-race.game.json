@@ -1,0 +1,33 @@
+{
+  "profile": "circuit-race",
+  "game": {
+    "name": "circuit-race",
+    "title": "Coast Circuit"
+  },
+  "seed": 275,
+  "params": {
+    "carClass": "regular",
+    "environment": "coast",
+    "length": "short",
+    "layout": "flowing",
+    "elevation": "gentle",
+    "laps": 2
+  },
+  "features": {
+    "party": true,
+    "leaderboard": true,
+    "cup": false,
+    "ghost": true
+  },
+  "levels": {
+    "generate": {
+      "params": {
+        "races": 1
+      }
+    }
+  },
+  "skin": {
+    "style": "motorsport",
+    "paletteId": "sunset"
+  }
+}

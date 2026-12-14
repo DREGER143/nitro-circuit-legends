@@ -1,0 +1,349 @@
+/* The replay camera owns the scene. Anchor the timing sheet on its edge. */
+.ru-root .ru-menu:is(.ru-classification,[data-screen=cup]) {
+  --sheet: min(33.33cqw, calc(660 * var(--u)));
+  --sheet-edge: calc(32 * var(--u));
+  --row-type: calc(24 * var(--u));
+  --heading-type: calc(50 * var(--u));
+  --action-type: calc(27 * var(--u));
+  --wash: color-mix(in srgb,var(--hud-shade) 48%,transparent);
+  justify-items:start;
+  padding-inline:calc(var(--sa-l) + var(--sheet-edge)) var(--right);
+  background:linear-gradient(90deg,var(--wash),transparent calc(var(--sheet) + 7cqw));
+}
+.ru-menu:is(.ru-classification,[data-screen=cup]) .ru-stage {
+  width:calc(var(--sheet) - var(--sheet-edge) - var(--sa-l));
+  align-items:stretch;
+  gap:calc(20 * var(--u));
+}
+.ru-menu:is(.ru-classification,[data-screen=cup]) .ru-menu-content {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:calc(14 * var(--u)) .35em;
+}
+.ru-root .ru-menu:is(.ru-classification,[data-screen=cup]) .ru-heading {
+  justify-self:start;
+  font-size:var(--heading-type);
+  white-space:nowrap;
+}
+.ru-root .ru-menu:is(.ru-classification,[data-screen=cup]) .ru-ranking {
+  width:100%;
+  max-width:none;
+  grid-column:1 / -1;
+  gap:calc(5 * var(--u));
+}
+.ru-root .ru-menu:is(.ru-classification,[data-screen=cup]) .ru-row {
+  font-size:var(--row-type);
+  line-height:1.05;
+  min-height:1.62em;
+}
+.ru-root .ru-menu:is(.ru-classification,[data-screen=cup]) .ru-progress {font-size:calc(var(--row-type) * .76)}
+.ru-root .ru-menu:is(.ru-classification,[data-screen=cup]) .ru-actions {
+  gap:calc(12 * var(--u));
+  justify-content:flex-start;
+  flex-wrap:wrap;
+}
+.ru-root .ru-menu:is(.ru-classification,[data-screen=cup]) .ru-btn {font-size:var(--action-type)!important}
+.ru-entrant .ru-car-number {
+  display:inline-grid;place-items:center;flex:none;width:1.65em;height:1.65em;
+  clip-path:circle(49%);background:var(--seat);color:white;
+  font-size:.86em;font-variant-numeric:tabular-nums;line-height:1;
+  -webkit-text-stroke:.12em var(--hud-shade);paint-order:stroke fill;
+}
+.ru-root[data-surface=landscape] .ru-menu:is(.ru-classification,[data-screen=cup]) {
+  --sheet:50cqw;--sheet-edge:calc(14 * var(--u));
+  --row-type:calc(15 * var(--u));--heading-type:calc(28 * var(--u));--action-type:calc(17 * var(--u));
+  padding-top:max(var(--sa-t),calc(var(--rtl-h) + var(--sa-t) + 4 * var(--u)));
+}
+.ru-root[data-surface=portrait] .ru-menu:is(.ru-classification,[data-screen=cup]) {
+  --sheet:100cqw;--sheet-edge:calc(14 * var(--u));
+  --row-type: min(calc(16 * var(--u)),2.12cqh);--heading-type:calc(var(--row-type) * 1.62);--action-type:calc(var(--row-type) * 1.18);
+  align-items:start;padding-inline:calc(var(--sa-l) + var(--sheet-edge)) calc(var(--sa-r) + var(--sheet-edge));
+  background:linear-gradient(180deg,var(--wash) 0 24%,transparent 50%);
+}
+.ru-root[data-surface=portrait] .ru-menu:is(.ru-classification,[data-screen=cup]) .ru-stage {width:100%}
+.ru-root:not([data-surface=desktop]) .ru-menu:is(.ru-classification,[data-screen=cup]) .ru-ranking {gap:calc(3 * var(--u))}
+.ru-root:not([data-surface=desktop]) .ru-menu:is(.ru-classification,[data-screen=cup]) .ru-actions {gap:calc(6 * var(--u))}
+
+.ru-btn .ru-record {font-size:.72em;font-variant-numeric:tabular-nums}
+.ru-root:not([data-surface=desktop]) .ru-btn[data-command=challenge] {
+  display:grid;grid-template-columns:auto auto;gap:0 .28em;text-align:left;
+  font-size:calc(var(--action-type) * .82)!important;padding-block:.12em!important;
+}
+.ru-btn[data-command=challenge] .ru-btn-icon {grid-row:1 / 3}
+.ru-root:not([data-surface=desktop]) .ru-btn .ru-record {grid-column:2;font-size:.72em}
+.ru-root:not([data-surface=desktop]) .ru-menu:is(.ru-classification,[data-screen=cup]) .ru-stage {gap:calc(8 * var(--u))}
+.ru-root:not([data-surface=desktop]) .ru-menu:is(.ru-classification,[data-screen=cup]) .ru-menu-content {gap:calc(7 * var(--u)) .2em}
+
+.ru-menu .ru-result-time {white-space:nowrap}
+.ru-root .ru-menu[data-screen=cup] .ru-ranking .ru-row {
+  grid-template-columns:1.7em minmax(0,1fr) .85em minmax(1.8em,21%) 4.1em 2em;
+}
+.ru-menu:is(.ru-classification,[data-screen=cup]) .ru-progress {
+  flex-direction:column;gap:.17em;justify-self:end;
+}
+.ru-root[data-style=hover] .ru-menu:is(.ru-classification,[data-screen=cup]) .ru-heading {
+  font-size:calc(var(--heading-type) * .9);letter-spacing:.035em;
+}
+
+@container (max-height:640px) {
+  .ru-root[data-surface=portrait] .ru-menu:is(.ru-classification,[data-screen=cup]) {
+    --row-type:min(calc(16 * var(--u)),2cqh);
+    padding-bottom:max(var(--sa-b),var(--margin));
+  }
+}
+@container (max-width:720px) {
+  .ru-root[data-style=hover][data-surface=landscape] .ru-menu[data-screen=cup] .ru-heading {
+    font-size:calc(var(--heading-type) * .79);
+  }
+}
+
+/* Each first-three finisher wears a ribbon. The other five places keep their compact number tiles. */
+.ru-row[data-place="1"] {--medal:#ffd25d}
+.ru-row[data-place="2"] {--medal:#d8e5f3}
+.ru-row[data-place="3"] {--medal:#e8a375}
+.ru-rank {position:relative}
+.ru-rank > .ru-icon {display:none}
+.ru-root .ru-ranking .ru-row:is([data-place="1"],[data-place="2"],[data-place="3"]) .ru-rank {
+  display:grid;place-items:center;align-self:center;justify-self:center;width:1.75em;height:1.85em;
+  border:0;background:none;box-shadow:none;clip-path:none;isolation:isolate;
+}
+.ru-root .ru-row:is([data-place="1"],[data-place="2"],[data-place="3"]) .ru-rank .ru-icon {
+  display:block;position:absolute;inset:0;width:100%;height:100%;color:var(--medal);
+}
+.ru-root .ru-rank .ru-i-medal path {fill:var(--medal);stroke:var(--hud-shade);stroke-width:1.2}
+.ru-root .ru-rank .ru-i-medal .layer-0 {fill:color-mix(in srgb,var(--medal) 65%,var(--hud-shade))}
+.ru-root .ru-row:is([data-place="1"],[data-place="2"],[data-place="3"]) .ru-rank span {
+  position:relative;align-self:center;translate:0 -.29em;color:var(--hud-shade);font-size:.84em;line-height:1;
+  -webkit-text-stroke:0;text-shadow:none;
+}
+.ru-root[data-surface=desktop] .ru-menu:is(.ru-classification,[data-screen=cup]) .ru-row {min-height:1.84em}
+.ru-root[data-surface=desktop] .ru-menu:is(.ru-classification,[data-screen=cup]) .ru-row:is([data-place="1"],[data-place="2"],[data-place="3"]) {
+  min-height:2.18em;border-inline-start:.15em solid var(--medal)
+}
+.ru-root[data-surface=desktop] .ru-menu:is(.ru-classification,[data-screen=cup]) .ru-car-number {font-size:.96em}
+.ru-root[data-style=motorsport] .ru-row,.ru-root[data-style=hover] .ru-row {animation:ru-order-in .33s var(--delay) ease-out backwards}
+@keyframes ru-order-in {from {opacity:0;transform:translateX(-1.1em)}}
+.ru-menu[data-screen=cup] .ru-bar i {animation:ru-point-tally .62s var(--delay) ease-out backwards}
+@keyframes ru-point-tally {from {scale:0 1}}
+.ru-root:not([data-surface=desktop]) .ru-ranking .ru-row:is([data-place="1"],[data-place="2"],[data-place="3"]) .ru-rank {height:1.42em;width:1.42em}
+.ru-root[data-style=arcade] .ru-row[data-place="1"]:not([data-own=true]) {
+  background:linear-gradient(110deg,color-mix(in srgb,var(--hud-gold) 34%,var(--hud-plate)),var(--hud-plate) 62%);
+}
+
+/* The finish order and live cup share an edge of the finishing camera. */
+.ru-root .ru-menu.ru-classification {
+  --sheet:min(38cqw,calc(720 * var(--u)));--row-type:calc(24 * var(--u));
+  --heading-type:calc(34 * var(--u));--place-type:calc(158 * var(--u));
+  --summary-gap:calc(16 * var(--u));--row-h:calc(var(--row-type) * 1.94);
+}
+.ru-root .ru-menu.ru-classification .ru-menu-content {row-gap:var(--summary-gap)}
+.ru-root .ru-menu.ru-classification .ru-heading {
+  font-size:var(--heading-type);margin:0;line-height:1;align-self:center;
+}
+.ru-result-hero {grid-column:1/-1;justify-self:start;display:flex;align-items:center;gap:1em;font-size:var(--row-type);min-width:0}
+.ru-root .ru-result-place {
+  display:flex;align-items:flex-start;gap:.025em;
+  color:var(--hud-ink);font:var(--display);font-size:var(--place-type);line-height:.84;
+}
+.ru-result-place small {padding-top:.18em;font-size:.34em;text-transform:uppercase}
+.ru-result-clocks {display:grid;grid-template-columns:auto auto;gap:.85em;align-items:stretch}
+.ru-result-metric {position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:.18em;
+  padding:.32em .6em .34em;color:var(--hud-ink);background:var(--glass);font-variant-numeric:tabular-nums}
+.ru-result-metric small,.ru-class-title {display:flex;align-items:center;gap:.34em}
+.ru-root .ru-result-metric small {font:var(--small);font-size:.58em;text-transform:uppercase;letter-spacing:.07em}
+.ru-root .ru-result-metric b {font-size:1.18em;line-height:1;white-space:nowrap}
+.ru-result-metric>.ru-i-star {display:none}
+.ru-root .ru-result-metric[data-gold=true]>.ru-i-star {position:absolute;display:block;right:-.36em;top:-.38em;color:var(--hud-gold)}
+.ru-result-metric[data-gold=true] b {color:var(--hud-gold)}
+.ru-result-tables {grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--summary-gap);width:100%;align-items:start}
+.ru-result-tables[data-cup=true] {grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}
+.ru-finish-order,.ru-cup-summary {min-width:0}
+.ru-root .ru-class-title {
+  width:max-content;max-width:100%;margin:0 0 .48em;padding:.24em .54em;
+  background:var(--hud-shade);color:var(--hud-ink);font:var(--small);
+  font-size:calc(var(--row-type) * .75);text-transform:uppercase;letter-spacing:.08em;
+}
+.ru-class-title>.ru-icon {color:var(--hud-accent)}
+.ru-cup-summary .ru-class-title>.ru-icon {color:var(--hud-gold)}
+.ru-root .ru-menu.ru-classification .ru-ranking {padding:0}
+.ru-root[data-surface] .ru-menu.ru-classification .ru-result-tables .ru-ranking .ru-row {
+  grid-template-columns:1.7em minmax(0,1fr) max-content max-content;gap:.32em;
+  min-height:var(--row-h);padding:.03em .48em .03em .13em;
+}
+.ru-root .ru-menu.ru-classification .ru-ranking .ru-row>.ru-result-time {grid-column:3;justify-self:end}
+.ru-root .ru-menu.ru-classification .ru-ranking .ru-row>.ru-points {grid-column:4;font-size:.79em;min-width:1.55em;text-align:right}
+.ru-root .ru-menu.ru-classification .ru-row[data-out=true]>.ru-result-time {color:var(--rim);font-size:.82em}
+.ru-cup-scores {display:grid;gap:calc(5 * var(--u))}
+.ru-cup-line {
+  display:grid;align-items:center;grid-template-columns:1.1em 1.52em minmax(.85em,1fr) auto 1.8em;
+  gap:.2em;min-height:var(--row-h);padding:0 .46em;background:var(--glass);
+  color:var(--hud-ink);font-size:var(--row-type);font-variant-numeric:tabular-nums;
+}
+.ru-cup-line>b:first-child {text-align:center;font-size:.84em}
+.ru-root .ru-cup-line .ru-disc {font-size:.85em;clip-path:circle(49%)}
+.ru-cup-line .ru-score-crown {color:var(--hud-gold);font-size:.85em}
+.ru-cup-line>b:nth-last-child(2) {grid-column:4;text-align:right}
+.ru-cup-line small {text-align:right;font-size:.75em;color:var(--hud-good)}
+.ru-cup-line[data-own=true] {box-shadow:inset .14em 0 var(--seat);background:color-mix(in srgb,var(--hud-accent) 22%,var(--hud-plate))}
+.ru-root[data-style=arcade] .ru-result-place {
+  transform:skewX(-7deg);-webkit-text-stroke:.075em var(--hud-shade);paint-order:stroke fill;
+  filter:drop-shadow(.02em .04em 0 var(--hud-shade));
+}
+.ru-result-place[data-place="1"] {--metal-place:linear-gradient(#fff6b5,#ffcc4a 52%,#ed9c1b)}
+.ru-result-place[data-place="2"] {--metal-place:linear-gradient(#fff,#deebf6 52%,#98acbf)}
+.ru-result-place[data-place="3"] {--metal-place:linear-gradient(#ffe1c2,#f6ab70 52%,#b97143)}
+.ru-root[data-style=arcade] :is(.ru-result-metric,.ru-class-title,.ru-cup-line) {border-radius:.5em;transform:skewX(-4deg)}
+.ru-root[data-style=arcade] .ru-class-title {border-radius:2em}
+.ru-root[data-style=motorsport] .ru-result-place {color:var(--hud-ink);background:var(--broadcast);padding:.02em .13em .06em;clip-path:var(--slant);--slant:polygon(.11em 0,100% 0,calc(100% - .11em) 100%,0 100%);border-bottom:.045em solid var(--flag-red)}
+.ru-root[data-style=motorsport] .ru-result-place .ru-place-num {letter-spacing:-.012em}
+.ru-root[data-style=motorsport] :is(.ru-class-title,.ru-result-metric) {border-inline-start:.22em solid var(--flag-red)}
+.ru-root[data-style=motorsport] .ru-cup-line {border-bottom:1px solid var(--edge)}
+.ru-root[data-style=hover] .ru-result-place {color:var(--hud-ink);-webkit-text-stroke:.015em var(--hud-accent);text-shadow:0 0 .09em var(--hud-accent);background:var(--glass);clip-path:polygon(.10em 0,100% 0,100% calc(100% - .1em),calc(100% - .1em) 100%,0 100%,0 .1em);padding:.09em .15em .04em}
+.ru-root[data-style=hover] :is(.ru-result-metric,.ru-cup-line,.ru-class-title) {border-bottom:1px solid var(--trace);clip-path:var(--shape);--cut:.24em}
+.ru-root[data-style=hover] .ru-result-metric[data-gold=true] {clip-path:none}
+.ru-root[data-surface=portrait] .ru-menu.ru-classification {
+  --row-type:min(3.25cqw,1.95cqh);--place-type:min(20cqw,12cqh);--heading-type:5.6cqw;
+  --summary-gap:1.4cqw;--row-h:calc(var(--row-type) * 1.82);--action-type:max(14px,3.8cqw);
+  align-items:start;background:linear-gradient(180deg,var(--wash),transparent 64%);
+}
+.ru-root[data-surface=landscape] .ru-menu.ru-classification {
+  --sheet:100cqw;--row-type:min(1.94cqw,3.7cqh);--place-type:12.25cqh;
+  --summary-gap:1.35cqh;--row-h:calc(var(--row-type) * 1.73);--action-type:4.2cqh;
+  /* Go inside the host corners horizontally so eight finishers and a photo gap keep their height. */
+  --left:calc(max(var(--sa-l),var(--rtl-w)) + var(--margin));--right:calc(max(var(--sa-r),var(--rtr-w)) + var(--margin));
+  padding:max(var(--sa-t),calc(4 * var(--u))) var(--right) var(--bottom) var(--left);
+  background:linear-gradient(90deg,var(--wash),transparent 42%,transparent 68%,var(--wash));
+}
+.ru-root[data-surface=landscape] .ru-menu.ru-classification .ru-stage {width:100%}
+.ru-root[data-surface=landscape] .ru-result-tables {
+  grid-template-columns:minmax(0,38%) minmax(0,21%);justify-content:space-between;
+}
+.ru-root:not([data-surface=desktop]) .ru-menu.ru-classification .ru-cup-scores {gap:calc(3 * var(--u))}
+.ru-root:not([data-surface=desktop]) .ru-menu.ru-classification .ru-result-hero {gap:.65em}
+.ru-root:not([data-surface=desktop]) .ru-menu.ru-classification .ru-class-title {font-size:calc(var(--row-type) * .8);letter-spacing:.04em}
+
+.ru-root[data-style=arcade] .ru-result-place {
+  padding:.055em .14em .075em .10em;background:var(--glass);
+  border-radius:.12em .32em .11em .2em;border-bottom:.045em solid var(--hud-gold);
+}
+.ru-root[data-surface=portrait] .ru-menu:is(.ru-classification,[data-screen=cup]) {
+  padding-top:max(calc(var(--sa-t) + 2cqh),calc(var(--rtl-h) + 1cqh),calc(var(--rtr-h) + 1cqh));
+}
+.ru-root[data-surface=landscape] .ru-menu[data-screen=cup] {
+  --sheet:34cqw;--row-type:min(1.62cqw,3.35cqh);--heading-type:min(2.65cqw,5.6cqh);
+}
+.ru-root[data-surface=landscape] .ru-menu[data-screen=cup] .ru-stage {width:calc(var(--sheet) - var(--sheet-edge))}
+.ru-root[data-surface=landscape] .ru-menu[data-screen=cup] .ru-ranking .ru-row {
+  grid-template-columns:1.5em minmax(3.4em,1fr) .85em minmax(1em,14%) 3em 1.8em;gap:.2em;
+}
+.ru-root[data-surface=landscape] .ru-menu.ru-classification .ru-actions {
+  position:absolute;right:var(--right);top:var(--top);
+}
+
+/* The race awards points in the finish order. Its companion strip only needs cup totals. */
+.ru-root[data-surface=landscape] .ru-menu.ru-classification :is(.ru-heading,.ru-progress,.ru-cup-line small) {display:none}
+.ru-root[data-surface=landscape] .ru-menu.ru-classification .ru-cup-line {
+  grid-template-columns:1.2em 1.65em 1fr auto;padding-inline:.48em .7em;
+}
+.ru-root[data-surface=landscape] .ru-menu.ru-classification .ru-car-number {font-size:.92em}
+.ru-root[data-surface=landscape] .ru-menu.ru-classification .ru-row>.ru-points {font-size:.92em}
+
+/* The wide camera frames the steps in proportion to view height. In portrait it fits them to width. */
+.ru-menu[data-screen=podium] {
+  --row-type:calc(25 * var(--u));--place-type:calc(142 * var(--u));--caption-type:calc(28 * var(--u));
+  --footer-gap:calc(24 * var(--u));--action-type:calc(32 * var(--u));
+  align-items:end;background:none;
+}
+.ru-menu[data-screen=podium] .ru-stage {gap:var(--footer-gap)}
+.ru-menu[data-screen=podium] .ru-menu-content {display:contents}
+.ru-menu[data-screen=podium] .ru-result-hero {
+  position:absolute;grid-column:auto;top:max(var(--top),calc(var(--rtl-h) + var(--margin)));left:var(--left);
+  display:grid;grid-template-columns:auto auto;align-items:end;gap:.28em .54em;
+}
+.ru-menu[data-screen=podium] .ru-class-title {margin:0;font-size:.76em}
+.ru-menu[data-screen=podium] .ru-result-hero .ru-class-title {grid-column:1/-1}
+.ru-menu[data-screen=podium] .ru-result-clocks {display:block}
+.ru-podium-cup {
+  position:absolute;top:max(var(--top),calc(var(--rtr-h) + var(--margin)));right:var(--right);
+  display:grid;justify-items:end;gap:.33em;font-size:var(--row-type);
+}
+.ru-cup-strip {display:flex;align-items:center;padding:.33em .55em;font-variant-numeric:tabular-nums;--cut:.32em}
+.ru-cup-slot {display:flex;align-items:center;gap:.32em;padding:.05em .5em;line-height:1;white-space:nowrap}
+.ru-cup-slot + .ru-cup-slot {border-inline-start:1px solid var(--edge)}
+.ru-cup-slot small {font:var(--small);font-size:.82em;color:var(--rim)}
+.ru-cup-slot .ru-disc {font-size:.86em}
+.ru-cup-slot b {font-size:.83em}
+.ru-strip-you {color:var(--hud-gold);font-size:.83em}
+.ru-podium {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;justify-items:center;
+  width:min(100%,66cqh);gap:.3em;font-size:var(--caption-type);
+}
+.ru-menu[data-screen=podium] .ru-medal {
+  display:flex;align-items:center;justify-content:center;gap:.35em;max-width:100%;
+  padding:.27em .53em;line-height:1;min-width:0;border-bottom:.12em solid var(--seat);
+}
+.ru-root[data-style=arcade] .ru-medal {background:var(--glass)}
+.ru-medal[data-place="1"] {translate:0 -.58em}
+.ru-medal .ru-medal-rank {display:grid;position:relative;flex:none;place-items:center;color:var(--medal)}
+.ru-root .ru-medal-rank .ru-icon {width:1.63em;height:1.63em;fill:var(--medal)}
+.ru-root .ru-medal-rank .layer-1 {fill:var(--medal);stroke:var(--hud-shade);stroke-width:.8}
+.ru-medal-rank span {position:absolute;top:16%;font-size:.73em;color:var(--hud-shade);-webkit-text-stroke:0;text-shadow:none}
+.ru-medal .ru-driver {color:var(--hud-ink);font-size:.86em}
+.ru-root .ru-menu[data-screen=podium] .ru-btn {font-size:var(--action-type)!important}
+.ru-root[data-surface=desktop] .ru-menu[data-screen=podium] {padding-bottom:max(var(--bottom),3.5cqh);--footer-gap:2cqh}
+.ru-root[data-surface=landscape] .ru-menu[data-screen=podium] {
+  --place-type:12.5cqh;--row-type:min(1.9cqw,3.6cqh);--caption-type:3.7cqh;--action-type:4.5cqh;--footer-gap:2.2cqh;
+}
+.ru-root[data-surface=landscape] .ru-podium {width:min(100%,78cqh)}
+.ru-root[data-surface=portrait] .ru-menu[data-screen=podium] {
+  --place-type:min(21cqw,12cqh);--row-type:4.1cqw;--caption-type:4.15cqw;--action-type:5.2cqw;--footer-gap:17cqh;
+  padding-bottom:max(var(--bottom),6cqh);
+}
+.ru-root[data-surface=portrait] .ru-podium {width:100%;gap:.15em}
+.ru-root[data-surface=portrait] .ru-menu[data-screen=podium] :is(.ru-result-clocks,.ru-podium-cup) {display:none}
+
+.ru-last-race {display:inline-flex;align-items:center;justify-content:center;gap:.25em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ru-last-race .ru-icon {width:.82em;height:.82em;color:var(--rim)}
+.ru-root .ru-menu[data-screen=cup] .ru-bar {
+  position:relative;display:grid;place-items:center;width:100%;height:1.5em;padding-bottom:.12em;
+  background:var(--hud-plate);clip-path:none;overflow:visible
+}
+.ru-root .ru-menu[data-screen=cup] .ru-bar > i {position:absolute;inset:auto 0 0;height:.12em}
+.ru-root .ru-menu[data-screen=cup] .ru-last-race {font-size:.78em;color:var(--hud-ink)}
+.ru-root .ru-menu[data-screen=cup] .ru-ranking .ru-row {
+  grid-template-columns:1.7em minmax(0,1fr) .85em minmax(4.4em,22%) 3.8em 1.8em
+}
+.ru-root[data-surface=landscape] .ru-menu[data-screen=cup] {--sheet:max(38cqw,calc(280 * var(--u)))}
+.ru-root .ru-menu[data-screen=podium] .ru-medal {display:grid;grid-template-columns:auto auto;column-gap:.32em;row-gap:.16em}
+.ru-medal .ru-last-race {grid-column:1/-1;font:var(--small);font-size:.62em;line-height:1.1}
+
+.ru-classification .ru-error {
+  grid-column:1/-1;max-width:100%;min-width:0;justify-self:start;
+  font-size:var(--row-type);border-inline-start:.16em solid var(--hud-gold)
+}
+.ru-classification .ru-error span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ru-classification .ru-error>.ru-icon {flex:none}
+
+/* The pushes' offers (src/pushes.ts). Landscape: in the open band beside the finish order, above the bottom edge,
+   so short phone and embed screens keep every row, every offer and the actions on screen. */
+.ru-root[data-surface=landscape] .ru-menu.ru-classification .ru-offers {
+  position:absolute;left:calc(var(--left) + 40cqw);right:var(--right);bottom:var(--bottom);align-items:flex-end;
+}
+.ru-root[data-surface=landscape] .ru-menu.ru-classification .ru-offer-list {justify-content:flex-end}
+.ru-root[data-surface=landscape] .ru-menu.ru-classification .ru-offer {font-size:min(calc(13 * var(--u)),3.4cqh);min-height:min(40px,13cqh)}
+.ru-root:not([data-surface=landscape]) .ru-menu.ru-classification .ru-offers {align-items:flex-start;align-self:stretch}
+.ru-root:not([data-surface=landscape]) .ru-menu.ru-classification .ru-offer-list {justify-content:flex-start}
+/* Short mouse-driven windows and embeds stack the finish order and actions down the left like a desktop. Give the
+   offers the same open band as touch landscape so none of them falls below the bottom edge. */
+@media (max-height:540px) {
+  .ru-root[data-surface=desktop] .ru-menu.ru-classification .ru-offers {
+    position:absolute;left:calc(var(--left) + 40cqw);right:var(--right);bottom:var(--bottom);align-items:flex-end;gap:calc(5 * var(--u));
+  }
+  .ru-root[data-surface=desktop] .ru-menu.ru-classification .ru-offer-list {justify-content:flex-end;gap:calc(6 * var(--u))}
+  .ru-root[data-surface=desktop] .ru-menu.ru-classification .ru-offer {
+    font-size:clamp(11px,4.2cqh,16px);min-height:min(40px,13cqh);padding:.3em .6em;
+  }
+  .ru-root[data-surface=desktop] .ru-menu.ru-classification .ru-offer small {font-size:max(.74em,9px)}
+  .ru-root[data-surface=desktop] .ru-menu.ru-classification .ru-offer-note {font-size:clamp(10px,3.6cqh,14px)}
+}

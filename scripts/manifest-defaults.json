@@ -1,0 +1,715 @@
+{
+  "protocol": "playdrop-gameplay-template@2",
+  "contractRevision": "2026-11-20",
+  "id": "gameplay_track_racing",
+  "title": "Track Racing Template",
+  "summary": "Race a generated closed circuit or a cup of tracks in karts, regular cars or hovercraft, alone or with friends.",
+  "match": {
+    "genres": [
+      "racing",
+      "driving",
+      "arcade"
+    ],
+    "dimension": "3d",
+    "perspective": "chase camera",
+    "players": [
+      "solo",
+      "local",
+      "online"
+    ],
+    "surfaces": [
+      "desktop",
+      "mobileLandscape",
+      "mobilePortrait"
+    ],
+    "actions": [
+      "steer",
+      "drift",
+      "boost",
+      "overtake",
+      "finish laps"
+    ],
+    "notFor": [
+      "open world driving"
+    ]
+  },
+  "features": [
+    {
+      "id": "party",
+      "label": "Online party",
+      "summary": "Race online in a private party of two to four players.",
+      "default": true
+    },
+    {
+      "id": "localParty",
+      "label": "Split screen",
+      "summary": "Let two to four people race on the same desktop screen.",
+      "default": false
+    },
+    {
+      "id": "rivals",
+      "label": "CPU rivals",
+      "summary": "Fill empty grid seats with computer drivers. Set params.cpuSkill to easy, normal or hard. Set params.grid up to 8 racers including you.",
+      "default": true
+    },
+    {
+      "id": "drift",
+      "label": "Drifting",
+      "summary": "Hold a slide through a corner to charge an exit burst.",
+      "default": true
+    },
+    {
+      "id": "boostPads",
+      "label": "Boost pads",
+      "summary": "Cross a marked strip to accelerate.",
+      "default": true
+    },
+    {
+      "id": "items",
+      "label": "Items",
+      "summary": "Drive through a box to collect an item, then use it during the race.",
+      "default": true
+    },
+    {
+      "id": "nitro",
+      "label": "Nitro",
+      "summary": "Spend boost earned from a drift burst, slipstream or pad.",
+      "default": false
+    },
+    {
+      "id": "cup",
+      "label": "Cup standings",
+      "summary": "Score points across tracks. With the cup off, you race one track. Your saved params.races takes effect when you turn the cup on.",
+      "default": false
+    },
+    {
+      "id": "minimap",
+      "label": "Track map",
+      "summary": "Show the course outline and every racer.",
+      "default": true
+    },
+    {
+      "id": "leaderboard",
+      "label": "Time challenges",
+      "summary": "Save your best time and challenge a friend through PlayDrop.",
+      "default": true
+    },
+    {
+      "id": "elimination",
+      "label": "Knockout laps",
+      "summary": "At the end of every lap but the last, the racer in last place is out, down to two; the final lap is a race to the line.",
+      "default": false
+    },
+    {
+      "id": "ghost",
+      "label": "Best-lap ghost",
+      "summary": "In solo play, race a faded car after saving a lap on this course or opening a challenge that carries one.",
+      "default": false
+    },
+    {
+      "id": "hazards",
+      "label": "Track hazards",
+      "summary": "Add course obstacles that can spin, slow or push a racer.",
+      "default": false
+    },
+    {
+      "id": "music",
+      "label": "Music",
+      "summary": "Play the built-in race score over the engines. The interface style selects the score. Music rises on the final lap.",
+      "default": true
+    },
+    {
+      "id": "assist",
+      "label": "Driving assist",
+      "summary": "Ease steering and throttle near a road edge or barrier. Help fades as a driver times the start, brakes and drifts. It returns when they run off the road or hit a barrier.",
+      "default": true
+    },
+    {
+      "id": "garage",
+      "label": "Garage",
+      "summary": "Choose a vehicle and finish for solo races or an online party seat. In split screen the first player uses the device choice.",
+      "default": false
+    },
+    {
+      "id": "reviewPush",
+      "label": "Review request",
+      "summary": "Ask once per player for a PlayDrop review when the first race they finish shows its results, alone on that screen. Never before or during a race.",
+      "default": true
+    },
+    {
+      "id": "socialPush",
+      "label": "Share and race friends",
+      "summary": "Share result and Race friends (party invite) on the race results, and the friend time Challenge. Off hides them; times still post to the leaderboard.",
+      "default": true
+    },
+    {
+      "id": "monetizationPush",
+      "label": "Ads and shop",
+      "summary": "On the race results: an interstitial between races at most every 2.5 minutes, an optional rewarded turbo start and a 2-credit turbo pack for the next race (unranked). Race again stays free.",
+      "default": true
+    }
+  ],
+  "params": [
+    {
+      "id": "carClass",
+      "label": "Car class",
+      "type": "select",
+      "options": [
+        "kart",
+        "regular",
+        "scifi"
+      ],
+      "default": "kart"
+    },
+    {
+      "id": "playerVehicle",
+      "label": "Player vehicle",
+      "type": "select",
+      "options": [
+        "auto",
+        "classic",
+        "sprint",
+        "buggy",
+        "heavy",
+        "coupe",
+        "hatch",
+        "muscle",
+        "tourer",
+        "fastback",
+        "roadster",
+        "supercar",
+        "rally",
+        "tuner",
+        "twin",
+        "dart",
+        "wedge"
+      ],
+      "default": "auto"
+    },
+    {
+      "id": "camera",
+      "label": "Driving camera",
+      "type": "select",
+      "options": [
+        "chase",
+        "cockpit",
+        "both"
+      ],
+      "default": "chase"
+    },
+    {
+      "id": "environment",
+      "label": "Environment",
+      "type": "select",
+      "options": [
+        "circuit",
+        "coast",
+        "canyon",
+        "neon",
+        "alpine",
+        "volcano"
+      ],
+      "default": "circuit"
+    },
+    {
+      "id": "length",
+      "label": "Track length",
+      "type": "select",
+      "options": [
+        "short",
+        "medium",
+        "long"
+      ],
+      "default": "medium"
+    },
+    {
+      "id": "layout",
+      "label": "Track layout",
+      "type": "select",
+      "options": [
+        "flowing",
+        "technical",
+        "mixed"
+      ],
+      "default": "mixed"
+    },
+    {
+      "id": "elevation",
+      "label": "Track elevation",
+      "type": "select",
+      "options": [
+        "auto",
+        "gentle",
+        "rolling",
+        "wild"
+      ],
+      "default": "auto"
+    },
+    {
+      "id": "laps",
+      "label": "Laps per race",
+      "type": "number",
+      "min": 1,
+      "max": 9,
+      "step": 1,
+      "default": 3,
+      "tunable": true,
+      "unit": ""
+    },
+    {
+      "id": "grid",
+      "label": "Total grid size",
+      "type": "number",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 8,
+      "tunable": true,
+      "unit": "racers"
+    },
+    {
+      "id": "speed",
+      "label": "Race speed",
+      "type": "select",
+      "options": [
+        "relaxed",
+        "fast",
+        "extreme"
+      ],
+      "default": "fast"
+    },
+    {
+      "id": "steering",
+      "label": "Steering response",
+      "type": "select",
+      "options": [
+        "quick",
+        "classic",
+        "sharp"
+      ],
+      "default": "quick"
+    },
+    {
+      "id": "cpuSkill",
+      "label": "CPU skill",
+      "type": "select",
+      "options": [
+        "easy",
+        "normal",
+        "hard"
+      ],
+      "default": "normal",
+      "feature": "rivals"
+    },
+    {
+      "id": "time",
+      "label": "Time of day",
+      "type": "select",
+      "options": [
+        "auto",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "default": "auto"
+    },
+    {
+      "id": "quality",
+      "label": "Scene detail",
+      "type": "select",
+      "options": [
+        "auto",
+        "low",
+        "high"
+      ],
+      "default": "auto"
+    },
+    {
+      "id": "frameRate",
+      "label": "Frame rate",
+      "type": "select",
+      "options": [
+        "auto",
+        "30"
+      ],
+      "default": "auto"
+    },
+    {
+      "id": "races",
+      "label": "Cup tracks (one race when cup is off)",
+      "type": "number",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 1,
+      "feature": "cup",
+      "tunable": true,
+      "unit": ""
+    }
+  ],
+  "profiles": [
+    {
+      "id": "kart-party",
+      "label": "Kart party",
+      "summary": "Karts race for item boxes around the raceway.",
+      "features": {
+        "items": true
+      },
+      "params": {
+        "carClass": "kart",
+        "environment": "circuit"
+      }
+    },
+    {
+      "id": "circuit-race",
+      "label": "Circuit race",
+      "summary": "Regular cars race the coast with manual nitro.",
+      "features": {
+        "items": false,
+        "nitro": true
+      },
+      "params": {
+        "carClass": "regular",
+        "environment": "coast"
+      }
+    },
+    {
+      "id": "hover-league",
+      "label": "Hover league",
+      "summary": "Sci-fi craft chain boost pads through a neon circuit.",
+      "features": {
+        "boostPads": true,
+        "items": false
+      },
+      "params": {
+        "carClass": "scifi",
+        "environment": "neon"
+      }
+    }
+  ],
+  "levels": {
+    "authored": [],
+    "default": [],
+    "generator": {
+      "summary": "Generate one cup of one to five closed tracks. Each race advances the game seed by one.",
+      "maxCount": 1,
+      "params": [
+        {
+          "id": "races",
+          "label": "Tracks in the cup",
+          "type": "number",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 1
+        }
+      ]
+    }
+  },
+  "skin": {
+    "palette": [
+      {
+        "id": "hudPlate",
+        "label": "Interface plates and buttons",
+        "default": "#14213d"
+      },
+      {
+        "id": "hudInk",
+        "label": "Interface lettering and icons",
+        "default": "#ffffff"
+      },
+      {
+        "id": "hudShade",
+        "label": "Interface outlines and shadows",
+        "default": "#0a1128"
+      },
+      {
+        "id": "hudAccent",
+        "label": "Your racer, selection and the speed gauge",
+        "default": "#29b6f6"
+      },
+      {
+        "id": "hudGold",
+        "label": "First place, best laps and the podium",
+        "default": "#ffcc33"
+      },
+      {
+        "id": "hudAlert",
+        "label": "Wrong way, final lap and hits",
+        "default": "#ff4136"
+      },
+      {
+        "id": "hudBoost",
+        "label": "Boost, nitro and drift charge",
+        "default": "#ff8a1f"
+      },
+      {
+        "id": "hudGood",
+        "label": "Ready, places gained and the start",
+        "default": "#4cd964"
+      }
+    ],
+    "styles": {
+      "default": "arcade",
+      "items": [
+        {
+          "id": "arcade",
+          "label": "Arcade",
+          "summary": "Chunky outlined numerals, glossy capsules and toy buttons that bounce."
+        },
+        {
+          "id": "motorsport",
+          "label": "Motorsport",
+          "summary": "Slanted broadcast plates, a timing tower and start lights."
+        },
+        {
+          "id": "hover",
+          "label": "Hover",
+          "summary": "Glowing line instruments, hexagon slots and segmented gauges."
+        }
+      ]
+    },
+    "palettes": {
+      "default": "daylight",
+      "items": [
+        {
+          "id": "daylight",
+          "label": "Daylight",
+          "summary": "Deep navy plates, white lettering, sky blue and sunny gold.",
+          "colors": {
+            "hudPlate": "#14213d",
+            "hudInk": "#ffffff",
+            "hudShade": "#0a1128",
+            "hudAccent": "#29b6f6",
+            "hudGold": "#ffcc33",
+            "hudAlert": "#ff4136",
+            "hudBoost": "#ff8a1f",
+            "hudGood": "#4cd964"
+          }
+        },
+        {
+          "id": "sunset",
+          "label": "Sunset",
+          "summary": "Plum plates, warm cream lettering, orange and pink.",
+          "colors": {
+            "hudPlate": "#2e1435",
+            "hudInk": "#fff3e3",
+            "hudShade": "#170a1c",
+            "hudAccent": "#ff9248",
+            "hudGold": "#ffd56b",
+            "hudAlert": "#ff3f73",
+            "hudBoost": "#ff5fc8",
+            "hudGood": "#a3e36c"
+          }
+        },
+        {
+          "id": "midnight",
+          "label": "Midnight",
+          "summary": "Near-black plates, cyan light, violet boost and a hot pink alert.",
+          "colors": {
+            "hudPlate": "#070b24",
+            "hudInk": "#e6f7ff",
+            "hudShade": "#00030f",
+            "hudAccent": "#2ef2ff",
+            "hudGold": "#ffe45c",
+            "hudAlert": "#ff2d6f",
+            "hudBoost": "#b64dff",
+            "hudGood": "#39ff9f"
+          }
+        }
+      ]
+    },
+    "images": [
+      {
+        "id": "logo",
+        "label": "Title art",
+        "use": "The game's title on the first screen and the lobby, in place of the listing name.",
+        "width": 1024,
+        "height": 512,
+        "transparent": true,
+        "fallback": "The listing name set in the style's display type, or no title when the game has none."
+      }
+    ]
+  },
+  "fidelity": {
+    "levels": [
+      "standard"
+    ],
+    "default": "standard"
+  },
+  "trailer": {
+    "shots": [
+      {
+        "id": "start",
+        "label": "Grid start",
+        "summary": "Launch from the grid with the field.",
+        "seconds": 10
+      },
+      {
+        "id": "corner",
+        "label": "Corner",
+        "summary": "Steer through a bend and accelerate out.",
+        "seconds": 10
+      },
+      {
+        "id": "finish",
+        "label": "Finish",
+        "summary": "Cross the line and reveal the result.",
+        "seconds": 10
+      }
+    ],
+    "default": {
+      "landscape": [
+        "start",
+        "corner",
+        "finish"
+      ],
+      "portrait": [
+        "start",
+        "corner",
+        "finish"
+      ]
+    }
+  },
+  "firstVersion": {
+    "startTaps": 1,
+    "hints": "in-moment"
+  },
+  "guide": {
+    "addContent": "Recipes for bigger changes (car looks, a track picker, drift points, a career): EXTEND.md. Set params.carClass and params.playerVehicle for an existing body. Detail: models in src/packs/vehicles-kit/, bodies in src/cars/classes.json. Set params.environment for scenery, skin.style and skin.paletteId for the HUD. Add tracks in trackgen/, scenery in src/world/ and music in src/audio/music.ts."
+  },
+  "followUps": [
+    {
+      "id": "road-supercar",
+      "title": "Drive a supercar in solo races",
+      "description": "Use road cars for the grid and put you in the mid-engine supercar for solo races.",
+      "prompt": "Put me in the mid-engine supercar when I race solo against other road cars.",
+      "category": "CONTENT",
+      "change": {
+        "params": {
+          "carClass": "regular",
+          "playerVehicle": "supercar"
+        }
+      }
+    },
+    {
+      "id": "choose-a-car",
+      "title": "Choose and customise a road car in the garage",
+      "description": "Pick one of nine road-car bodies and its pattern, wheels and rims on the title screen.",
+      "prompt": "Let me open a garage and pick which road car I race with, and customise its pattern, wheels and rims.",
+      "category": "CONTENT",
+      "change": {
+        "features": {
+          "garage": true
+        },
+        "params": {
+          "carClass": "regular",
+          "playerVehicle": "auto"
+        }
+      }
+    },
+    {
+      "id": "custom-garage",
+      "title": "Customise my vehicle in the garage",
+      "description": "Add Garage to the title screen: turn the vehicle on the stand and pick its body, pattern, wheels and rims, or a hover glow.",
+      "prompt": "Let me customise my car or kart in a garage before racing: body, pattern, wheels and rim colour, saved on my device.",
+      "category": "CONTENT",
+      "change": {
+        "features": {
+          "garage": true
+        }
+      }
+    },
+    {
+      "id": "coastal-circuit",
+      "title": "Build a longer coastal circuit",
+      "description": "Generate a long closed course through the coastal scenery.",
+      "prompt": "Give me a longer circuit by the sea.",
+      "category": "CONTENT",
+      "change": {
+        "params": {
+          "environment": "coast",
+          "length": "long"
+        }
+      }
+    },
+    {
+      "id": "broadcast-hud",
+      "title": "Use a motorsport timing tower",
+      "description": "Show race positions in a timing tower with angled panels. Switch the race music to match when music is on.",
+      "prompt": "Show the running order in a timing tower with angled panels, and match the race music to that look.",
+      "category": "VISUALS",
+      "change": {
+        "skin": {
+          "style": "motorsport"
+        }
+      }
+    },
+    {
+      "id": "harder-rivals",
+      "title": "Make the rivals harder",
+      "description": "Set the computer drivers to hard difficulty.",
+      "prompt": "Make the computer drivers harder to beat.",
+      "category": "MECHANICS",
+      "change": {
+        "features": {
+          "rivals": true
+        },
+        "params": {
+          "cpuSkill": "hard"
+        }
+      }
+    },
+    {
+      "id": "three-course-cup",
+      "title": "Race a three-course championship",
+      "description": "Generate three circuits and award cup points across the three finishes.",
+      "prompt": "Give me a championship with three tracks and points after each race.",
+      "category": "MECHANICS",
+      "change": {
+        "features": {
+          "cup": true
+        },
+        "params": {
+          "races": 3
+        }
+      }
+    },
+    {
+      "id": "cockpit-view",
+      "title": "Drive from the cockpit",
+      "description": "Move the driving view into the player’s vehicle.",
+      "prompt": "Put the camera in the driver’s seat.",
+      "category": "VISUALS",
+      "change": {
+        "params": {
+          "camera": "cockpit"
+        }
+      }
+    },
+    {
+      "id": "manual-nitro",
+      "title": "Spend nitro on the straights",
+      "description": "Charge nitro by drifting, drafting or crossing a boost pad, then trigger it while racing.",
+      "prompt": "Let me save up nitro and use it when I want a boost.",
+      "category": "MECHANICS",
+      "change": {
+        "features": {
+          "nitro": true
+        }
+      }
+    },
+    {
+      "id": "split-screen",
+      "title": "Race friends in split screen",
+      "description": "Offer local split-screen racing for two to four drivers on one desktop.",
+      "prompt": "Let us race each other on the same desktop screen.",
+      "category": "SOCIAL",
+      "change": {
+        "features": {
+          "localParty": true
+        }
+      }
+    }
+  ]
+}

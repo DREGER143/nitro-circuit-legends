@@ -1,0 +1,46 @@
+{
+  "protocol": "playdrop-gameplay-template@2",
+  "kit": "2.4.2",
+  "template": "gameplay_track_racing",
+  "features": [
+    "rivals",
+    "drift",
+    "boostPads",
+    "nitro",
+    "minimap",
+    "leaderboard",
+    "music",
+    "assist",
+    "reviewPush",
+    "socialPush",
+    "monetizationPush"
+  ],
+  "levels": {
+    "pick": [],
+    "generate": {
+      "count": 1,
+      "params": {
+        "races": 1
+      }
+    }
+  },
+  "images": {
+    "hero": "fallback",
+    "logo": "fallback",
+    "billboard": "fallback"
+  },
+  "warnings": [],
+  "entry": "dist/index.html",
+  "generatedDirectoryId": "16777232:1987297665",
+  "trailer": {
+    "state": "deferred",
+    "reason": "paused: films are not being made"
+  },
+  "seed": 102574503,
+  "style": "motorsport",
+  "paletteId": "daylight",
+  "fidelity": "standard",
+  "carClass": "regular",
+  "environment": "circuit",
+  "elevation": "auto"
+}

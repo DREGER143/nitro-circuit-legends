@@ -1,0 +1,6 @@
+{
+  "id": "vehicles-kit",
+  "packSha256": "fabcda3c69e26d7bea9ec0c5e79e8ed8a1ca742ea60b104d09dc28db99d95774",
+  "source": "Reviewed 2026-12-07 for Track Racing 0.18.0 against the Vehicles 0.2.1 pin: node scripts/shaders.mjs --trace (22 cases, Chrome 158.0.8127.108, evidence/shaders/origins.json) saw 30 distinct WGSL texts, all in the city set. The two moving-parts texts excepted at f422c005 (rigid skinned 14-slot lit/paint batches from _shared/rigid-batches.ts and _shared/handle-surfaces.ts, regular class) are no longer produced, so no vehicle shader is excepted.",
+  "hashes": []
+}

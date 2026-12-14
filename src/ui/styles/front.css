@@ -1,0 +1,178 @@
+/* The title owns the whole view until the driver enters the grid. */
+.ru-hero {overflow:clip;pointer-events:none}
+.ru-hero-image {animation:ru-hero-push 24s ease-in-out infinite alternate}
+@keyframes ru-hero-push {to {transform:scale(1.065)}}
+.ru-root .ru-menu[data-screen=title] {
+  overflow:clip;isolation:isolate;
+  background:radial-gradient(ellipse at 50% 45%,transparent 15%,color-mix(in srgb,var(--hud-shade) 24%,transparent) 58%,color-mix(in srgb,var(--hud-shade) 78%,transparent));
+}
+.ru-root .ru-menu[data-screen=title] .ru-stage {position:relative;transform:none;translate:none;gap:3.1cqh}
+.ru-join-hint {display:flex;align-items:center;justify-content:center}
+.ru-join-hint,.ru-front-error {font:var(--small);font-size:calc(26 * var(--u));gap:.5em;padding:.26em .65em}
+.ru-root[data-style=arcade] .ru-menu[data-screen=title]::before {
+  content:"";position:absolute;z-index:-1;width:max(150cqw,150cqh);aspect-ratio:1;left:50%;top:42%;
+  translate:-50% -50%;background:repeating-conic-gradient(from 16deg,transparent 0deg 12deg,color-mix(in srgb,var(--hud-gold) 12%,transparent) 13deg 20deg);
+  mask-image:radial-gradient(closest-side,black 12%,transparent 72%);animation:ru-rays 110s linear infinite;
+}
+@keyframes ru-rays {to {rotate:1turn}}
+.ru-root[data-style=arcade] .ru-menu[data-screen=title] .ru-crest {
+  width:fit-content;max-width:84%;padding:calc(64 * var(--u)) calc(68 * var(--u)) calc(50 * var(--u));
+  transform:rotate(-3deg);margin-bottom:1.2cqh;
+}
+.ru-root[data-style=arcade] .ru-crest:before {
+  content:"";position:absolute;z-index:-1;inset:9% 0 6%;
+  transform:skewX(-12deg);border-radius:1.8cqmin .8cqmin 2.4cqmin .9cqmin;
+  border:.5cqmin solid var(--hud-ink);
+  background:linear-gradient(160deg,color-mix(in srgb,var(--hud-accent) 44%,var(--hud-plate)),var(--hud-plate) 44% 68%,color-mix(in srgb,var(--hud-accent) 24%,var(--hud-plate)));
+  box-shadow:0 0 0 .55cqmin var(--hud-shade),inset 0 0 0 .5cqmin var(--hud-accent),0 1.3cqmin 0 var(--hud-shade);
+}
+.ru-root[data-style=arcade] .ru-menu[data-screen=title] h1.ru-title {transform:skewX(-7deg);font-size:min(calc(146 * var(--u)),calc(140cqw / var(--word-length)));line-height:.96}
+.ru-root[data-style=arcade] .ru-crest:after {
+  position:absolute;bottom:0;width:78%;height:2.5cqmin;transform:skewX(-20deg);
+  background:repeating-conic-gradient(var(--hud-ink) 0 25%,var(--hud-shade) 0 50%) 0 0/2.5cqmin 2.5cqmin;
+  border-block:.28cqmin solid var(--hud-gold);
+}
+.ru-root[data-style=arcade] .ru-crest .ru-wings {top:-10%;z-index:1;filter:drop-shadow(0 .04em 0 var(--hud-shade))}
+.ru-root[data-style=arcade] .ru-crest:has(h1[hidden]) {min-width:23cqmin;min-height:13cqmin}
+.ru-root[data-style=motorsport] .ru-menu[data-screen=title] {justify-items:start;padding-inline-start:max(var(--sa-l),6cqw)}
+.ru-root[data-style=motorsport] .ru-menu[data-screen=title]:before {
+  content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+  background:linear-gradient(101deg,var(--hud-shade) 0%,color-mix(in srgb,var(--hud-plate) 94%,transparent) 38%,var(--hud-plate) 54%,var(--flag-red) 54% 55.3%,var(--hud-ink) 55.3% 55.5%,transparent 55.5% 56.7%,var(--hud-accent) 56.7% 57%,transparent 57%);
+}
+.ru-root[data-style=motorsport] .ru-menu[data-screen=title] .ru-stage {width:43cqw;align-items:flex-start;gap:3.3cqh}
+.ru-root[data-style=motorsport] .ru-menu[data-screen=title] .ru-menu-content {align-items:flex-start}
+.ru-root[data-style=motorsport] .ru-menu[data-screen=title] .ru-crest {max-width:100%;justify-items:start}
+.ru-root[data-style=motorsport] .ru-menu[data-screen=title] h1.ru-title {
+  font-size:min(7.5cqw,calc(79cqw / var(--word-length)));text-align:left;line-height:.87;
+  border:0;background:none;clip-path:none;padding:.08em .08em .08em 0;
+}
+.ru-root[data-style=motorsport] .ru-menu[data-screen=title] .ru-actions {flex-direction:column;align-items:flex-start;gap:.7cqh}
+.ru-root[data-style=motorsport] .ru-menu[data-screen=title] .ru-btn {justify-content:flex-start}
+.ru-root[data-style=motorsport] .ru-crest:has(h1[hidden]) .ru-wings {width:18cqmin;height:3cqmin}
+.ru-root[data-style=hover] .ru-menu[data-screen=title] .ru-crest {
+  position:relative;overflow:clip;min-width:31cqmin;padding:.22em .47em;
+  border-block:1px solid var(--hud-accent);
+  background:repeating-linear-gradient(0deg,transparent 0 3px,color-mix(in srgb,var(--hud-accent) 12%,transparent) 3px 4px),radial-gradient(ellipse,color-mix(in srgb,var(--hud-accent) 18%,var(--hud-shade)),var(--hud-shade));
+  clip-path:polygon(8% 0,100% 0,100% 72%,92% 100%,0 100%,0 28%);
+}
+.ru-root[data-style=hover] .ru-crest:after {
+  content:"";position:absolute;pointer-events:none;inset:0;background:linear-gradient(transparent 38%,color-mix(in srgb,var(--hud-accent) 40%,transparent) 49%,transparent 54%);
+  animation:ru-scan 5s linear infinite;mix-blend-mode:screen;
+}
+@keyframes ru-scan {0%,15% {translate:0 -100%} 75%,100% {translate:0 100%}}
+.ru-root[data-style=hover] .ru-crest .ru-wings {height:auto;margin:0;font-size:9cqmin}
+.ru-root[data-style=hover] .ru-crest:has(h1[hidden]) .ru-wings {font-size:12cqmin}
+.ru-root[data-surface=portrait][data-style=motorsport] .ru-menu[data-screen=title]:before {
+  background:linear-gradient(101deg,color-mix(in srgb,var(--hud-shade) 88%,transparent) 0 40%,color-mix(in srgb,var(--hud-plate) 76%,transparent) 64%,var(--flag-red) 64% 66%,transparent 66%);
+}
+.ru-root[data-surface=portrait][data-style=motorsport] .ru-menu[data-screen=title] .ru-stage {width:77cqw}
+.ru-root[data-surface=portrait][data-style=motorsport] .ru-menu[data-screen=title] h1.ru-title {font-size:min(15cqw,calc(142cqw / var(--word-length)))}
+.ru-root[data-surface=portrait][data-style=arcade] .ru-menu[data-screen=title] .ru-crest {max-width:94%;padding:11cqw 4cqw 8cqw}
+.ru-root[data-surface=portrait][data-style=arcade] .ru-menu[data-screen=title] h1.ru-title {font-size:min(16cqw,calc(150cqw / var(--word-length)))}
+.ru-root[data-surface=landscape][data-style=arcade] .ru-menu[data-screen=title] .ru-crest {padding:6cqh 6cqw 5cqh}
+.ru-root[data-surface=landscape][data-style=arcade] .ru-menu[data-screen=title] h1.ru-title {font-size:min(16cqh,calc(125cqw / var(--word-length)))}
+
+.ru-root[data-style=hover] .ru-menu[data-screen=title] .ru-crest:has(h1[hidden]) {
+  min-width:min(48cqw,48cqmin);padding:1.5cqmin 3cqmin;
+  border-block:.25cqmin solid var(--hud-accent);
+  background:repeating-linear-gradient(0deg,transparent 0 3px,color-mix(in srgb,var(--hud-accent) 14%,transparent) 3px 4px),
+    radial-gradient(ellipse,color-mix(in srgb,var(--hud-accent) 25%,var(--hud-plate)),color-mix(in srgb,var(--hud-shade) 88%,transparent) 70%);
+}
+.ru-root[data-style=hover] .ru-crest:has(h1[hidden]) .ru-wings {
+  min-height:18cqmin;font-size:15cqmin;
+  background:radial-gradient(circle,transparent 36%,var(--hud-accent) 36.5%,transparent 37.5% 41%,color-mix(in srgb,var(--hud-accent) 54%,transparent) 41.3%,transparent 42%) center/auto 100% no-repeat;
+}
+.ru-root[data-style=hover] .ru-crest:has(h1[hidden]) .ru-i-wing {filter:drop-shadow(0 0 .035em var(--hud-accent)) drop-shadow(0 .05em .09em var(--hud-shade))}
+.ru-root[data-style=hover] .ru-crest:has(h1[hidden]):before {inset:10% 5%;background-size:14% 2px,2px 28%,14% 2px,2px 28%}
+.ru-empty-emblem {display:grid;place-items:center;color:var(--hud-gold);font-size:10cqmin}
+.ru-root[data-style=arcade] .ru-empty-emblem {filter:drop-shadow(0 .07em var(--hud-shade))}
+.ru-root[data-style=motorsport] .ru-empty-emblem {width:1.65em;background:var(--broadcast);clip-path:var(--slant);padding:.08em;color:var(--hud-ink)}
+.ru-root[data-style=hover] .ru-empty-emblem {display:none}
+
+/* The grid orbits behind this lockup. Leave the gantry and the centre of the straight clear. */
+.ru-root[data-backdrop=scene] .ru-menu[data-screen=title] {
+  background:radial-gradient(ellipse at 65% 46%,transparent 27%,color-mix(in srgb,var(--hud-shade) 15%,transparent) 64%,color-mix(in srgb,var(--hud-shade) 76%,transparent));
+}
+.ru-root[data-backdrop=scene] .ru-menu[data-screen=title]::before {content:none}
+.ru-root[data-backdrop=scene][data-surface=desktop] .ru-menu[data-screen=title] {
+  justify-items:start;padding-inline-start:max(var(--sa-l),5cqw);
+}
+.ru-root[data-backdrop=scene][data-surface=desktop] .ru-menu[data-screen=title] .ru-stage {
+  width:fit-content;max-width:46cqw;gap:3cqh;transform:none;translate:none;
+}
+
+.ru-root[data-style=arcade] .ru-empty-emblem {font-size:8cqmin;position:relative;line-height:1}
+.ru-root[data-style=arcade] .ru-menu[data-screen=title] .ru-crest:has(.ru-empty-emblem) {padding:3cqmin 5.5cqmin 2.7cqmin}
+.ru-root[data-style=arcade] .ru-crest:has(.ru-empty-emblem) .ru-wings {top:20%;gap:5.5cqmin;font-size:5.8cqmin}
+.ru-root[data-style=motorsport] .ru-empty-emblem {font-size:7.4cqmin;line-height:1.1}
+
+/* Let the grid camera keep its sightline between the lockup and the starting lights. */
+.ru-root[data-surface=landscape][data-backdrop=scene] .ru-menu[data-screen=title] {justify-items:start}
+.ru-root[data-surface=landscape][data-backdrop=scene] .ru-menu[data-screen=title] .ru-stage {
+  width:29cqw;max-width:100%;gap:2.2cqh;
+}
+.ru-root[data-surface=landscape][data-backdrop=scene] .ru-menu[data-screen=title] .ru-actions {
+  flex-direction:column;align-items:flex-start;gap:1.5cqh;
+}
+.ru-root[data-surface=portrait][data-backdrop=scene] .ru-menu[data-screen=title] {align-items:start;padding-top:max(10cqh,var(--sa-t),var(--rtl-h),var(--rtr-h))}
+.ru-root[data-surface=portrait] .ru-menu[data-screen=lobby] {align-items:start;padding-top:max(13cqh,var(--sa-t),var(--rtl-h),var(--rtr-h))}
+.ru-root[data-surface=portrait] .ru-menu[data-screen=lobby] .ru-roster {width:100%;max-width:100%}
+.ru-root[data-style=arcade] .ru-menu .ru-heading {
+  padding:.11em .36em .13em .24em;border-left:.12em solid var(--hud-gold);border-radius:.12em .58em .12em .22em;
+  background:linear-gradient(102deg,var(--hud-plate),var(--glass));
+}
+
+.ru-root:not([data-surface=portrait]) .ru-menu[data-screen=lobby] {justify-items:start}
+.ru-root[data-surface=desktop] .ru-menu[data-screen=lobby] .ru-stage {width:38cqw}
+.ru-root[data-surface=landscape] .ru-menu[data-screen=lobby] .ru-stage {width:36cqw}
+.ru-root .ru-menu[data-screen=lobby] .ru-roster {max-width:100%}
+.ru-root[data-style=arcade] .ru-roster {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:.18em;
+  font-size:calc(36 * var(--u));width:100%;
+}
+.ru-root[data-style=arcade] .ru-seat {
+  min-width:0;align-content:center;min-height:1.95em;margin:0 .15em;
+  background:linear-gradient(0deg,var(--glass),transparent 90%);
+}
+.ru-root[data-style=arcade] .ru-seat::before {
+  content:"";position:absolute;inset:50% 0 0;border:.055em solid var(--seat);border-top:0;transform:skewX(-7deg);
+}
+.ru-root[data-surface=landscape] .ru-menu[data-screen=lobby] .ru-heading {font-size:calc(28 * var(--u))}
+.ru-root[data-surface=landscape][data-style=motorsport] .ru-roster {grid-template-columns:repeat(2,minmax(0,1fr))}
+.ru-root[data-surface=landscape][data-style=motorsport] .ru-seat {font-size:calc(26 * var(--u))}
+
+/* Size the lettering to the space left beside the starting grid. Long titles wrap inside the sign. */
+.ru-root[data-backdrop=scene][data-surface=desktop] .ru-menu[data-screen=title] .ru-stage {width:43cqw}
+.ru-root .ru-menu[data-screen=title] .ru-title {min-width:0;max-width:100%;overflow-wrap:anywhere}
+.ru-root[data-style=arcade][data-backdrop=scene] .ru-menu[data-screen=title] .ru-crest {
+  max-width:100%;padding:calc(45 * var(--u)) calc(49 * var(--u)) calc(42 * var(--u))
+}
+.ru-root[data-backdrop=scene][data-surface=desktop] .ru-menu[data-screen=title] h1.ru-title {
+  font-size:min(calc(142 * var(--u)),calc(57cqw / var(--word-length)))
+}
+.ru-root[data-backdrop=scene][data-surface=landscape] .ru-menu[data-screen=title] h1.ru-title {
+  font-size:min(13cqh,calc(55cqw / var(--word-length)))
+}
+.ru-root[data-style=arcade][data-backdrop=scene][data-surface=landscape] .ru-menu[data-screen=title] .ru-crest {
+  padding:4.7cqh 2cqw 4cqh
+}
+.ru-root[data-style=arcade][data-surface=landscape] .ru-crest .ru-wings {font-size:7cqh}
+.ru-root[data-style=arcade][data-backdrop=scene][data-surface=portrait] .ru-menu[data-screen=title] .ru-crest {
+  padding:7cqw 4.4cqw 6cqw
+}
+
+.ru-root[data-backdrop=scene][data-surface=landscape] .ru-menu[data-screen=title] .ru-stage {width:38cqw;gap:1.6cqh}
+.ru-root[data-backdrop=scene][data-surface=landscape] .ru-menu[data-screen=title] .ru-actions {
+  flex-direction:row;flex-wrap:wrap;justify-content:flex-start;gap:1cqh
+}
+.ru-root[data-style=hover][data-surface=landscape] .ru-menu[data-screen=title] .ru-crest {
+  max-width:100%;min-width:0;padding:1.6cqh 2.2cqw
+}
+.ru-root[data-style=hover][data-surface=landscape] .ru-crest .ru-wings {font-size:5.6cqh}
+.ru-root[data-style=hover][data-surface=landscape] .ru-menu[data-screen=title] h1.ru-title {
+  font-size:min(11cqh,calc(52cqw / var(--word-length)));line-height:1.04
+}
+.ru-root[data-surface=desktop] .ru-menu[data-screen=title] .ru-actions {flex-wrap:wrap}
+.ru-root .ru-menu[data-screen=title] .ru-btn {flex-shrink:0}
+.ru-root[data-surface=landscape] .ru-menu[data-screen=title] .ru-btn {min-height:44px;font-size:clamp(15px,5.1cqh,25px)!important}
+.ru-root[data-surface=landscape] .ru-menu[data-screen=title] .ru-btn[data-command=localParty] {font-size:clamp(13px,3.8cqh,20px)!important}

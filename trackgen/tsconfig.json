@@ -1,0 +1,6 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "noUnusedLocals": true },
+  "include": ["./**/*.ts", "../src/world/**/*.ts", "../src/seams/track.ts", "../src/seams/ids.ts"],
+  "exclude": ["../node_modules"]
+}

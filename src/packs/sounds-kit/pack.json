@@ -1,0 +1,28 @@
+{
+  "protocol": "playdrop-procedural-pack@1",
+  "id": "sounds-kit",
+  "version": "0.1.0",
+  "source": "packs/sounds-kit/src/assets",
+  "sha256": "878131b99fecc0ae6b00c49ecee1506c8c7e229368598b67943e975e7fbb7d05",
+  "files": [
+    "_shared/bed.ts",
+    "_shared/burst.ts",
+    "_shared/buses.ts",
+    "_shared/cues.ts",
+    "_shared/district.ts",
+    "_shared/engine.ts",
+    "_shared/events.ts",
+    "_shared/feet.ts",
+    "_shared/interface.ts",
+    "_shared/items.ts",
+    "_shared/mixer.ts",
+    "_shared/nodes.ts",
+    "_shared/render.ts",
+    "_shared/selection.ts",
+    "_shared/types.ts",
+    "_shared/vehicle-events.ts",
+    "_shared/vehicle.ts",
+    "_shared/voice.ts",
+    "city-sound.ts"
+  ]
+}

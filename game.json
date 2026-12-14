@@ -1,0 +1,24 @@
+{
+  "game": {
+    "name": "nitro-circuit-legends",
+    "title": "Nitro Circuit Legends",
+    "description": "Race a generated circuit in a supercar, drift through corners, unleash nitro and set a time for friends to beat."
+  },
+  "skin": {
+    "style": "motorsport",
+    "paletteId": "daylight"
+  },
+  "params": {
+    "time": "day",
+    "carClass": "regular",
+    "environment": "circuit",
+    "playerVehicle": "supercar"
+  },
+  "profile": "circuit-race",
+  "features": {
+    "nitro": true,
+    "party": false,
+    "leaderboard": true
+  },
+  "template": "gameplay_track_racing"
+}

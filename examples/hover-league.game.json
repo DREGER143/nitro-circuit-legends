@@ -1,0 +1,32 @@
+{
+  "profile": "hover-league",
+  "game": {
+    "name": "hover-league",
+    "title": "Night League"
+  },
+  "seed": 9038,
+  "params": {
+    "carClass": "scifi",
+    "environment": "neon",
+    "length": "long",
+    "layout": "technical",
+    "elevation": "rolling",
+    "laps": 1
+  },
+  "features": {
+    "cup": true,
+    "localParty": true,
+    "hazards": true
+  },
+  "levels": {
+    "generate": {
+      "params": {
+        "races": 2
+      }
+    }
+  },
+  "skin": {
+    "style": "hover",
+    "paletteId": "midnight"
+  }
+}

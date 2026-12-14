@@ -1,0 +1,46 @@
+{
+  "$comment": "Cars stream's fragment of template.json: the three car classes and their variants, generic kinds. Metres, car space: +Z forward, +Y up, +X driver's left, origin on the ground under the middle of the wheelbase. Measured from the built models by scripts/measure-cars.ts.",
+  "classes": {
+    "kart": {
+      "label": "Kart",
+      "description": "Small open karts with the driver sitting high: quick to turn, long slides, light in a bump.",
+      "grip": "wheel",
+      "chase": {"height": 2.1, "distance": 4.6, "lookAhead": 3},
+      "variants": {
+        "classic": {"label": "Open kart", "length": 2.05, "width": 1.506, "height": 0.803, "wheelbase": 1.24, "track": 1.16, "wheelRadius": 0.2, "seat": [0, 0.3, -0.28], "hands": [0.17, 0.66, 0.26], "exhaust": [0.424, 0.617, -0.955], "spark": [0.58, 0.014, -0.62]},
+        "sprint": {"label": "Low nose kart", "length": 2.25, "width": 1.466, "height": 0.716, "wheelbase": 1.34, "track": 1.12, "wheelRadius": 0.19, "seat": [0, 0.27, -0.32], "hands": [0.17, 0.62, 0.24], "exhaust": [0.17, 0.337, -1.04], "spark": [0.56, 0.014, -0.67]},
+        "buggy": {"label": "Caged buggy", "length": 2.157, "width": 1.638, "height": 1.712, "wheelbase": 1.3, "track": 1.22, "wheelRadius": 0.27, "seat": [0, 0.4, -0.26], "hands": [0.17, 0.76, 0.28], "exhaust": [0.17, 0.467, -0.99], "spark": [0.61, 0.014, -0.65]},
+        "heavy": {"label": "Bumper kart", "length": 2.2, "width": 1.7, "height": 0.703, "wheelbase": 1.3, "track": 1.24, "wheelRadius": 0.23, "seat": [0, 0.33, -0.3], "hands": [0.17, 0.69, 0.26], "exhaust": [0.579, 0.566, -0.935], "spark": [0.62, 0.014, -0.65]}
+      }
+    },
+    "regular": {
+      "label": "Car",
+      "description": "The city's cars in race trim: heavier, more grip, the highest top speed on a straight.",
+      "grip": "wheel",
+      "chase": {"height": 2.7, "distance": 6.8, "lookAhead": 4},
+      "variants": {
+        "coupe": {"label": "Sports coupe", "vehicle": "sports/american/1", "length": 4.52, "width": 2.066, "height": 1.364, "wheelbase": 2.64, "track": 1.792, "wheelRadius": 0.323, "seat": [0.477, 0.27, -0.1], "hands": [0.145, 0.661, 0.38], "exhaust": [-0.609, 0.165, -2.26], "spark": [0.896, 0.014, -1.32]},
+        "hatch": {"label": "Hot hatch", "vehicle": "sports/european/4", "length": 3.985, "width": 1.84, "height": 1.708, "wheelbase": 2.48, "track": 1.608, "wheelRadius": 0.312, "seat": [0.432, 0.32, 0.11], "hands": [0.145, 0.711, 0.59], "exhaust": [-0.552, 0.19, -1.98], "spark": [0.804, 0.014, -1.24]},
+        "muscle": {"label": "Muscle car", "vehicle": "muscle/american/1", "length": 5.14, "width": 2.086, "height": 1.432, "wheelbase": 3.002, "track": 1.808, "wheelRadius": 0.388, "seat": [0.482, 0.34, -0.3], "hands": [0.145, 0.731, 0.18], "exhaust": [-0.615, 0.24, -2.57], "spark": [0.904, 0.014, -1.501]},
+        "tourer": {"label": "Grand tourer", "vehicle": "sports/european/2", "length": 4.79, "width": 1.916, "height": 1.35, "wheelbase": 2.72, "track": 1.682, "wheelRadius": 0.326, "seat": [0.442, 0.27, -0.58], "hands": [0.145, 0.661, -0.1], "exhaust": [-0.564, 0.18, -2.395], "spark": [0.841, 0.014, -1.36]},
+        "fastback": {"label": "Pony fastback", "vehicle": "sports/american/2", "length": 4.744, "width": 1.956, "height": 1.38, "wheelbase": 2.78, "track": 1.707, "wheelRadius": 0.341, "seat": [0.451, 0.28, -0.36], "hands": [0.145, 0.671, 0.12], "exhaust": [-0.576, 0.185, -2.36], "spark": [0.853, 0.014, -1.39]},
+        "roadster": {"label": "Classic roadster", "vehicle": "sports/american/3", "length": 4.15, "width": 1.8, "height": 1.22, "wheelbase": 2.45, "track": 1.52, "wheelRadius": 0.307, "seat": [0.423, 0.26, -0.22], "hands": [0.145, 0.651, 0.26], "exhaust": [-0.54, 0.17, -2.075], "spark": [0.76, 0.014, -1.225]},
+        "supercar": {"label": "Mid-engine supercar", "vehicle": "sports/european/3", "length": 4.56, "width": 2.036, "height": 1.3, "wheelbase": 2.71, "track": 1.767, "wheelRadius": 0.331, "seat": [0.47, 0.23, 0.12], "hands": [0.145, 0.621, 0.6], "exhaust": [-0.6, 0.165, -2.28], "spark": [0.884, 0.014, -1.355]},
+        "rally": {"label": "Rally car", "vehicle": "sports/european/5", "length": 4.18, "width": 1.946, "height": 1.605, "wheelbase": 2.48, "track": 1.707, "wheelRadius": 0.346, "seat": [0.449, 0.35, -0.11], "hands": [0.145, 0.741, 0.37], "exhaust": [-0.573, 0.245, -2.09], "spark": [0.853, 0.014, -1.24]},
+        "tuner": {"label": "Tuner coupe", "vehicle": "sports/tokyo/2", "length": 4.607, "width": 1.996, "height": 1.36, "wheelbase": 2.64, "track": 1.742, "wheelRadius": 0.326, "seat": [-0.461, 0.27, -0.17], "hands": [0.145, 0.661, 0.31], "exhaust": [-0.588, 0.17, -2.27], "spark": [0.871, 0.014, -1.32]}
+      }
+    },
+    "scifi": {
+      "label": "Hover craft",
+      "description": "Open-cockpit anti-gravity craft: no tyres, a float over the track, the most top speed and the least grip.",
+      "grip": "stick",
+      "chase": {"height": 2.6, "distance": 6.2, "lookAhead": 4.5},
+      "variants": {
+        "twin": {"label": "Twin boom craft", "length": 4.36, "width": 2.9, "height": 0.985, "hoverHeight": 0.42, "seat": [0, 0.67, -0.3], "hands": [0.24, 0.97, 0.17], "exhaust": [1.02, 0.84, -2.18], "spark": [1.02, 0.42, -1.8]},
+        "dart": {"label": "Dart craft", "length": 4.72, "width": 2.5, "height": 0.976, "hoverHeight": 0.38, "seat": [0, 0.62, -0.63], "hands": [0.22, 0.92, -0.14], "exhaust": [0, 0.812, -2.36], "spark": [0.32, 0.38, -1.66]},
+        "wedge": {"label": "Four-pod wedge craft", "length": 4.04, "width": 2.883, "height": 0.851, "hoverHeight": 0.4, "seat": [0, 0.66, -0.18], "hands": [0.24, 0.96, 0.27], "exhaust": [0.91, 0.75, -2.02], "spark": [0.91, 0.4, -1.7]},
+        "heavy": {"label": "Armoured craft", "length": 3.941, "width": 2.9, "height": 0.79, "hoverHeight": 0.44, "seat": [0, 0.73, -0.24], "hands": [0.26, 1.03, 0.24], "exhaust": [0.965, 0.96, -1.89], "spark": [0.965, 0.44, -1.49]}
+      }
+    }
+  }
+}

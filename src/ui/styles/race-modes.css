@@ -1,0 +1,207 @@
+.ru-cutoff {
+  display:inline-flex;align-items:center;gap:.14em;margin-inline-start:.14em;padding:.12em .26em;
+  font-size:.35em;line-height:1;color:var(--hud-alert);background:var(--hud-shade);
+}
+.ru-pane:is([data-surface=split],[data-surface=landscape]) .ru-position:has(.ru-flick:not([hidden])) {margin-inline-end:.28em}
+.ru-cutoff-track {width:1.48em;height:.25em;background:var(--edge);overflow:clip}
+.ru-cutoff-track i {display:block;width:100%;height:100%;background:var(--hud-alert);transform-origin:left;scale:calc(var(--left-per-mille,1000) / 1000) 1}
+.ru-root .ru-position[data-danger=true] .ru-place-num {
+  color:var(--hud-alert);--metal-place:linear-gradient(color-mix(in srgb,var(--hud-alert) 60%,white),var(--hud-alert) 54%);
+}
+.ru-tower-row:has(.ru-cutoff:not([hidden])) {grid-template-columns:1.6em auto 1fr auto}
+.ru-tower-row .ru-cutoff {grid-column:2;grid-row:1;font-size:.74em;margin:0}
+.ru-tower-row:has(.ru-cutoff:not([hidden])) > span:not(.ru-cutoff) {grid-column:3;grid-row:1}
+.ru-root .ru-tower-row:has(.ru-cutoff:not([hidden])) > b {color:var(--hud-alert)}
+.ru-root .ru-tower-row[data-out=true] {background:var(--hud-shade);filter:grayscale(1);color:var(--rim);opacity:.83}
+.ru-tower-numeral {display:inline-block}
+.ru-tower-row[data-out=true] small {text-transform:uppercase}
+.ru-root .ru-clock .ru-ghost-gap {
+  display:flex;align-items:center;gap:.18em;border-left:1px solid var(--edge);padding-inline-start:.4em;
+  font-size:.83em;line-height:1;font-variant-numeric:tabular-nums;
+}
+.ru-ghost-gap[data-sign=ahead] {color:color-mix(in srgb,var(--hud-good) 80%,var(--hud-ink))}
+.ru-ghost-gap[data-sign=behind] {color:color-mix(in srgb,var(--hud-alert) 76%,var(--hud-ink))}
+.ru-root .ru-ghost-gap .ru-icon {color:inherit}
+.ru-news,.ru-knockout,.ru-watching {display:flex;align-items:center;gap:.33em}
+.ru-news {position:relative;padding:.23em .54em;font-size:calc(var(--clock) * .93 * var(--u));line-height:1}
+.ru-news .ru-i-knockout {color:var(--hud-alert)}
+.ru-news:has(.ru-i-star) {color:var(--hud-gold)}
+.ru-disc {
+  display:inline-grid;place-items:center;flex:none;width:1.58em;height:1.58em;border-radius:50%;
+  clip-path:circle(49%);background:var(--seat);color:white!important;font-variant-numeric:tabular-nums;
+  -webkit-text-stroke:.13em var(--hud-shade);paint-order:stroke fill;line-height:1;
+}
+.ru-root .ru-knockout {
+  position:absolute;top:min(32%,calc(var(--moment-y) + 1cqh));left:50%;translate:-50% -50%;
+  padding:.12em .43em .16em;white-space:nowrap;color:var(--hud-ink);background:var(--hud-shade);
+  border-block:.085em solid var(--hud-alert);font-size:min(calc(var(--banner) * .80 * var(--u)),8cqw);
+  text-transform:uppercase;animation:ru-stamp-in .18s ease-out;
+}
+.ru-knockout .ru-icon {color:var(--hud-alert)}
+.ru-root .ru-pane .ru-watching[data-eliminated=true] {
+  position:absolute;bottom:auto;top:var(--top);left:50%;translate:-50% 0;
+  max-width:76%;font-size:calc(var(--clock) * .90 * var(--u));line-height:1.1;
+}
+.ru-watching b {min-width:0;overflow:clip;text-overflow:ellipsis}
+.ru-root .ru-pane[data-surface=split] .ru-watching[data-eliminated=true] {top:calc(var(--top) + 12cqh)}
+.ru-root[data-style=arcade] .ru-cutoff {border-radius:1em;box-shadow:0 .06em var(--hud-plate),inset 0 0 0 .06em var(--edge)}
+.ru-root[data-style=arcade] .ru-knockout {rotate:-4deg;border-radius:.24em;box-shadow:0 .08em var(--hud-shade)}
+.ru-root[data-style=motorsport] .ru-knockout {border:0;border-inline-start:.19em solid var(--hud-alert);transform:skewX(-7deg)}
+.ru-root[data-style=hover] .ru-cutoff {clip-path:var(--shape);--cut:.16em}
+.ru-root[data-style=hover] .ru-knockout {clip-path:var(--shape);letter-spacing:.06em;--cut:.28em}
+@keyframes ru-stamp-in {from{scale:1.2;opacity:.25}}
+@media (prefers-reduced-motion:reduce) {.ru-root .ru-knockout {animation:none}}
+
+/* A late arrival watches from the spectator feed. Its lower third stays clear of the driving line. */
+.ru-root .ru-pane .ru-watching[data-eliminated=false] {
+  position:absolute;top:auto;bottom:var(--bottom);left:var(--left);width:max-content;
+  font-size:clamp(16px,calc(32 * var(--u)),36px);padding:.2em .82em .27em .3em;gap:.42em;line-height:1
+}
+.ru-watch-badge {display:grid;place-items:center}
+.ru-watching[data-eliminated=false] .ru-watch-badge {
+  width:1.54em;height:1.54em;background:var(--hud-accent);color:var(--hud-shade);border-radius:50%
+}
+.ru-watch-caption {display:grid;gap:.1em}
+.ru-watch-caption small {font:var(--small);font-size:.58em;line-height:1.1;letter-spacing:.025em}
+.ru-root[data-style=arcade] .ru-watch-badge .layer-1 {fill:var(--hud-shade)}
+.ru-root[data-style=motorsport] .ru-watching[data-eliminated=false] {padding-inline:.5em .88em;border-bottom:.08em solid var(--flag-red)}
+.ru-root[data-style=motorsport] .ru-watch-badge {clip-path:var(--slant)}
+.ru-root[data-style=hover] .ru-watching[data-eliminated=false] {--film:var(--hud-plate);--cut:.34em}
+.ru-root[data-style=hover] .ru-watch-badge {clip-path:var(--hex)}
+.ru-root .ru-pane:is([data-surface=portrait],[data-surface=landscape]) .ru-watching[data-eliminated=false] {
+  font-size:clamp(14px,3.9cqmin,20px)
+}
+.ru-pane:not([data-surface=desktop]) .ru-watch-caption small {font-size:.71em}
+.ru-root .ru-pane[data-surface=portrait] .ru-watching[data-eliminated=false] {
+  display:grid;grid-template-columns:auto auto;justify-items:center;gap:.05em .28em;padding:.23em .62em .3em
+}
+.ru-pane[data-surface=portrait] .ru-watching[data-eliminated=false] .ru-watch-badge {width:1.22em;height:1.22em}
+.ru-pane[data-surface=portrait] .ru-watching[data-eliminated=false] .ru-watch-caption {display:contents}
+.ru-pane[data-surface=portrait] .ru-watch-caption small {grid-column:1/-1}
+
+/* A separate instruction plate hangs from the starting lights. */
+.ru-root .ru-count .ru-launch {
+  position:absolute;left:50%;bottom:calc(100% + .55em);translate:-50% 0;
+  display:grid;grid-template-columns:auto auto auto;align-items:center;justify-items:center;gap:.08em .34em;
+  width:max-content;padding:.24em .7em .32em;font:var(--display);font-size:max(13px,calc(var(--prompt) * var(--u)));
+  line-height:1.05;white-space:nowrap;color:var(--hud-ink);background:var(--hud-plate);-webkit-text-stroke:0;text-shadow:none
+}
+.ru-launch[data-ready=true] > b {color:var(--hud-good)}
+@media (prefers-reduced-motion:no-preference) {
+  .ru-launch[data-ready=true] .ru-binding {animation:ru-launch-now .38s ease-in-out infinite alternate}
+  @keyframes ru-launch-now {to {scale:1.14;filter:drop-shadow(0 0 .13em var(--hud-gold))}}
+}
+
+.ru-root .ru-pane .ru-teach:is([data-lesson=drift],[data-lesson=glide]) {
+  display:grid;grid-template-columns:auto auto auto;align-items:center;justify-items:center;
+  gap:.18em .28em;width:max-content;max-width:94%;padding:.33em .58em;
+  font-size:max(12px,calc(var(--prompt) * .93 * var(--u)));line-height:1.05;animation:none
+}
+.ru-pane:is([data-surface=landscape],[data-surface=split]) .ru-teach:is([data-lesson=drift],[data-lesson=glide]) {
+  left:auto;right:var(--right);translate:0 0
+}
+.ru-pane[data-surface=landscape] .ru-teach:is([data-lesson=drift],[data-lesson=glide]) {
+  top:max(28%,calc(var(--top) + var(--dial) * var(--u) + .45em))
+}
+.ru-pane[data-surface=portrait] .ru-teach {
+  left:auto;right:var(--right);translate:0 0;
+  top:calc(var(--top) + var(--right-h) + (var(--map) + var(--dial)) * var(--u) + .45em)
+}
+.ru-pane[data-device=touch] .ru-teach:is([data-lesson=drift],[data-lesson=glide]) .ru-binding {
+  min-width:1.5em;width:1.5em;height:1.5em;border-radius:50%;border:1px solid var(--hud-ink);background:var(--hud-plate)
+}
+.ru-pane[data-device=touch] .ru-teach:is([data-lesson=drift],[data-lesson=glide]) .ru-binding i {inset:12%;color:var(--hud-ink)}
+.ru-pane[data-device=touch] .ru-teach:is([data-lesson=drift],[data-lesson=glide]) > .ru-binding {background:var(--hud-gold)}
+.ru-pane[data-device=touch] .ru-teach:is([data-lesson=drift],[data-lesson=glide]) > .ru-binding i {color:var(--hud-shade)}
+
+/* One item, then the number boards of the cars it caught. */
+.ru-root .ru-hits {
+  position:absolute;left:calc(50% + var(--slot) * .58 * var(--u));top:calc(var(--top) + var(--slot) * .25 * var(--u));
+  display:flex;flex-direction:column;align-items:flex-start;gap:.18em;max-width:26cqw;
+  font-size:max(12px,calc(var(--prompt) * var(--u)));line-height:1
+}
+.ru-hit-batch {
+  display:flex;align-items:center;gap:.32em;max-width:100%;padding:.15em .34em .16em .22em;background:var(--hud-plate)
+}
+.ru-hit-item {display:grid;place-items:center;font-size:1.28em;color:var(--hud-gold)}
+.ru-pane[data-style=arcade] .ru-hit-item {
+  width:1.12em;height:1.12em;border:.05em solid var(--hud-ink);border-radius:50%;
+  background:radial-gradient(at 30% 22%,var(--hud-ink),var(--hud-accent) 77%)
+}
+.ru-pane[data-style=arcade] .ru-hit-item svg {width:82%;height:82%}
+.ru-hit-victims {display:flex;align-items:center;flex-wrap:wrap;gap:.16em}
+.ru-hit-victim {min-width:1.7em;max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+.ru-pane:not([data-surface=desktop]) .ru-hits {
+  left:50%;translate:-50% 0;top:calc(var(--top) + var(--slot) * 1.08 * var(--u));max-width:59cqw
+}
+.ru-hit-victim[data-kind=player],.ru-hit-victim[data-kind=remote] {border-bottom:.14em solid var(--seat);padding:.13em .3em}
+
+/* Match the painted race number on the car across the instruments and classification. */
+.ru-root :is(.ru-pane,.ru-menu) [data-plate=true] {
+  display:inline-grid;place-items:center;justify-self:start;flex:none;min-width:1.74em;width:auto;height:1.25em;
+  padding:.02em .2em .04em;border:.07em solid color-mix(in srgb,var(--seat) 46%,white);
+  border-radius:.23em;clip-path:none;background:var(--seat);color:white;
+  font-variant-numeric:tabular-nums;font-style:italic;font-weight:bold;line-height:1;
+  -webkit-text-stroke:.12em var(--hud-shade);paint-order:stroke fill;text-shadow:none
+}
+.ru-root [data-plate=true].ru-grid-reserve::after {content:none}
+.ru-root .ru-grid-reserves {align-items:center;justify-content:flex-start;flex-wrap:wrap;row-gap:.28em;padding-block:.27em}
+.ru-root .ru-grid-reserves .ru-grid-reserve[data-plate=true] {flex:1}
+.ru-root .ru-cup-line .ru-disc[data-person=true] {
+  display:block;min-width:0;width:auto;height:auto;clip-path:none;border-radius:.17em;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap;grid-column:2/4;line-height:1.25;padding-inline:.15em
+}
+.ru-cup-line:has([data-person=true]) .ru-score-crown {grid-column:3;grid-row:1;justify-self:end}
+.ru-cup-line:has([data-person=true])>.ru-disc {grid-row:1}
+.ru-strip-you {max-width:6.5em;overflow:clip;text-overflow:ellipsis;line-height:1.4}
+
+.ru-root .ru-stats > .ru-cutoff,.ru-root .ru-pane > .ru-cutoff {
+  order:4;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.16em .36em;
+  width:max-content;max-width:78cqw;margin:0;padding:.28em .58em;
+  font-size:max(13px,calc(var(--clock) * .96 * var(--u)));border-radius:.24em;border-inline-start:.16em solid var(--hud-alert)
+}
+.ru-root .ru-cut-words {grid-column:1/-1;color:var(--hud-ink);font:var(--small);font-size:.84em}
+.ru-cutoff:has(.ru-cut-words:not([hidden])) .ru-cutoff-track {width:100%;height:.22em}
+.ru-root .ru-pane > .ru-cutoff {position:absolute;left:50%;top:22%;translate:-50% 0}
+
+.ru-pane[data-style=motorsport] .ru-count:not([data-step="GO!"]) .ru-count-text {
+  position:absolute;display:block;top:50%;left:100%;translate:0 -50%;background:var(--hud-shade);
+  color:var(--hud-ink);font-size:.66em;padding:.15em .22em;border-right:.1em solid var(--signal)
+}
+.ru-pane[data-style=motorsport][data-surface=portrait] .ru-count .ru-launch {bottom:auto;top:calc(100% + .3em)}
+
+/* The screen shares one connection notice, including when each driver has a separate camera. */
+.ru-race-notice {
+  position:absolute;z-index:2;left:50%;bottom:calc(var(--sa-b) + 1cqh);translate:-50% 0;
+  width:max-content;max-width:calc(100% - var(--sa-l) - var(--sa-r) - 12px);
+}
+.ru-race-notice .ru-error {
+  font-size:clamp(12px,min(3.65cqw,2cqh),22px);padding:.27em .68em;gap:.4em;
+}
+.ru-race-notice .ru-icon {color:var(--hud-gold)}
+.ru-race-notice span {min-width:0;overflow:hidden;text-overflow:ellipsis}
+
+/* On phones and shared screens the first HUD row leaves a lane above its instruments.
+   Keep thumb controls in place while a message arrives or clears. */
+.ru-root {--notice-inset:var(--sa-t);--notice-band:32px}
+.ru-root[data-surface=desktop] {--notice-band:44px}
+.ru-race-notice[data-dock=top] {
+  top:calc(var(--notice-inset) + 2px);bottom:auto;translate:none;margin-inline:auto;
+  left:max(6px,var(--sa-l),var(--rtl-w));right:max(6px,var(--sa-r),var(--rtr-w));
+  max-width:calc(100% - max(6px,var(--sa-l),var(--rtl-w)) - max(6px,var(--sa-r),var(--rtr-w)));
+}
+.ru-root[data-surface=portrait] {--notice-inset:max(var(--sa-t),var(--rtl-h),var(--rtr-h))}
+.ru-root[data-surface=portrait] .ru-race-notice[data-dock=top] {
+  left:max(6px,var(--sa-l));right:max(6px,var(--sa-r));
+  max-width:calc(100% - max(6px,var(--sa-l)) - max(6px,var(--sa-r)));
+}
+.ru-root:has(>.ru-race-notice[data-dock=top]) .ru-pane:not([data-corner^=bottom]) {
+  --top:calc(var(--notice-inset) + var(--notice-band) + var(--margin));
+}
+.ru-root[data-surface=portrait]:has(>.ru-race-notice) .ru-pane:not([data-corner^=bottom]) :is(.ru-stats,.ru-pause,.ru-map,.ru-gauge) {
+  --left-h:0px;--right-h:0px;
+}
+.ru-root[data-surface=portrait]:has(>.ru-race-notice) .ru-pane[data-surface=split][data-corner^=top] {
+  --moment-y:max(28%,min(46%,calc(var(--top) + 100 * var(--u))));
+  --teach-y:max(31%,min(46%,calc(var(--top) + 100 * var(--u))));
+}

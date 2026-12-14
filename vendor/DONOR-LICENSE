@@ -1,0 +1,44 @@
+MIT License
+
+Copyright (c) 2026 Speedy Punk contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+===============================================================================
+SCOPE OF THIS LICENCE — read docs/ASSETS.md before you publish a fork
+===============================================================================
+
+The MIT grant above covers the CODE in this repository: everything under src/,
+tests/, server/, build.mjs, index.html and the documentation.
+
+Every visual and audible asset in the shipped game is GENERATED IN CODE and is
+therefore covered by the same grant. There are no model files, no textures, no
+audio files and no fonts in the game — the city, the eight cars, the letterforms
+on the signage and every engine note are procedural. See docs/ASSETS.md.
+
+The directory reference/ is NOT covered and is NOT redistributable. It holds
+third-party press screenshots used locally for colour calibration. It is
+gitignored and must not be republished. See docs/ASSETS.md.
+
+Third-party dependencies keep their own licences:
+  three           MIT   (https://github.com/mrdoob/three.js)
+  @dimforge/rapier3d-compat  Apache-2.0  (https://rapier.rs)
+  esbuild         MIT
+  ws              MIT
+  playwright      Apache-2.0  (dev only, not bundled)

@@ -1,0 +1,133 @@
+{
+  "protocol": "playdrop-gameplay-template@2",
+  "template": "gameplay_track_racing",
+  "game": {
+    "name": "nitro-circuit-legends",
+    "title": "Nitro Circuit Legends",
+    "description": "Race a generated circuit in a supercar, drift through corners, unleash nitro and set a time for friends to beat."
+  },
+  "profile": "circuit-race",
+  "features": {
+    "party": false,
+    "localParty": false,
+    "rivals": true,
+    "drift": true,
+    "boostPads": true,
+    "items": false,
+    "nitro": true,
+    "cup": false,
+    "minimap": true,
+    "leaderboard": true,
+    "elimination": false,
+    "ghost": false,
+    "hazards": false,
+    "music": true,
+    "assist": true,
+    "garage": false,
+    "reviewPush": true,
+    "socialPush": true,
+    "monetizationPush": true
+  },
+  "params": {
+    "carClass": "regular",
+    "playerVehicle": "supercar",
+    "camera": "chase",
+    "environment": "circuit",
+    "length": "medium",
+    "layout": "mixed",
+    "elevation": "auto",
+    "laps": 3,
+    "grid": 8,
+    "speed": "fast",
+    "steering": "quick",
+    "cpuSkill": "normal",
+    "time": "day",
+    "quality": "auto",
+    "frameRate": "auto",
+    "races": 1
+  },
+  "levels": {
+    "pick": [],
+    "generate": {
+      "count": 1,
+      "params": {
+        "races": 1
+      }
+    }
+  },
+  "skin": {
+    "palette": {},
+    "style": "motorsport",
+    "images": {
+      "hero": null,
+      "logo": null,
+      "billboard": null
+    },
+    "paletteId": "daylight",
+    "effectivePalette": {
+      "hudPlate": "#14213d",
+      "hudInk": "#ffffff",
+      "hudShade": "#0a1128",
+      "hudAccent": "#29b6f6",
+      "hudGold": "#ffcc33",
+      "hudAlert": "#ff4136",
+      "hudBoost": "#ff8a1f",
+      "hudGood": "#4cd964"
+    }
+  },
+  "content": null,
+  "seed": 102574503,
+  "fidelity": "standard",
+  "trailer": {
+    "seed": 1,
+    "shots": {
+      "landscape": [
+        {
+          "level": null,
+          "id": "start",
+          "label": "Grid start",
+          "summary": "Launch from the grid with the field.",
+          "seconds": 10
+        },
+        {
+          "level": null,
+          "id": "corner",
+          "label": "Corner",
+          "summary": "Steer through a bend and accelerate out.",
+          "seconds": 10
+        },
+        {
+          "level": null,
+          "id": "finish",
+          "label": "Finish",
+          "summary": "Cross the line and reveal the result.",
+          "seconds": 10
+        }
+      ],
+      "portrait": [
+        {
+          "level": null,
+          "id": "start",
+          "label": "Grid start",
+          "summary": "Launch from the grid with the field.",
+          "seconds": 10
+        },
+        {
+          "level": null,
+          "id": "corner",
+          "label": "Corner",
+          "summary": "Steer through a bend and accelerate out.",
+          "seconds": 10
+        },
+        {
+          "level": null,
+          "id": "finish",
+          "label": "Finish",
+          "summary": "Cross the line and reveal the result.",
+          "seconds": 10
+        }
+      ]
+    },
+    "seconds": null
+  }
+}

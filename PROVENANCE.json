@@ -1,0 +1,491 @@
+{
+  "schemaVersion": 2,
+  "template": "gameplay_track_racing",
+  "version": "0.12.0",
+  "sources": {
+    "Sparkdrift GP": {
+      "repository": "https://github.com/playdrop-ai/playdrop-original-karting",
+      "revision": "93c755c677182f7ba95a3e196b11ba873d1d6de5",
+      "source": [
+        "src/game/kart.js (TUNE and DRAFT)",
+        "src/game/item-defs.js",
+        "src/game/items.js"
+      ],
+      "destination": [
+        "src/sim/handling.ts (KART)",
+        "src/sim/car.ts",
+        "src/sim/race.ts (slipstream)",
+        "src/sim/items.ts",
+        "src/fx/"
+      ],
+      "kind": "Handling values and behavior references. Racing implements the simulation, items and geometry.",
+      "kartValues": {
+        "reverseMps": 8,
+        "launchMps2": 19,
+        "accelerationKnee": 0.55,
+        "accelerationTail": 0.09,
+        "reverseAccelMps2": 11,
+        "brakeMps2": 32,
+        "coastMps2": 2.6,
+        "coastSpeedFactor": 0.06,
+        "overspeedBleedPerSec": 2,
+        "yawLowAndTopRadPerSec": [
+          2.5,
+          1.15
+        ],
+        "turnFullMps": 5,
+        "pivot": 0.6,
+        "yawLagSec": 0.05,
+        "steerRampAndReturnPerSec": [
+          12,
+          16
+        ],
+        "gripPerSec": 14,
+        "gripKeep": 0.6,
+        "driftStartAndKeepFractions": [
+          0.4,
+          0.25
+        ],
+        "driftArcInOutRadPerSec": [
+          1.1,
+          0.92,
+          0.62
+        ],
+        "driftGripPerSec": 7,
+        "driftExitSec": 0.08,
+        "driftKickMps": 2.4,
+        "driftSlipRad": 0.46,
+        "chargeInOut": [
+          0.45,
+          -0.5
+        ],
+        "straightDriftPay": 0.25,
+        "turnForFullPayRad": 0.5,
+        "boostAccelMps2": 45,
+        "kerbRoadCap": 0.85,
+        "roughRoadCap": 0.5,
+        "roughBleedPerSec": 2.5
+      },
+      "draftValues": {
+        "nearFarM": [
+          2.4,
+          16
+        ],
+        "wakeHalfWidthM": 1.25,
+        "spread": 0.1,
+        "headingDot": 0.9,
+        "speedFraction": 0.55,
+        "fillSec": 1.5,
+        "graceSec": 0.35,
+        "drainSec": 0.9,
+        "autoSlingSec": 1.6,
+        "slingSec": 1,
+        "slingKick": 0.05
+      },
+      "retuned": {
+        "roadCapMps": {
+          "source": 27,
+          "racing": 25
+        },
+        "driftThresholdsSec": {
+          "source": [
+            0.65,
+            1.4,
+            2.35
+          ],
+          "racing": [
+            0.4,
+            0.95,
+            1.7
+          ]
+        },
+        "burstSec": {
+          "source": [
+            0.55,
+            1,
+            1.5
+          ],
+          "racing": [
+            0.85,
+            1.35,
+            1.9
+          ]
+        }
+      },
+      "behavior": "Hop into a drift, steer to build charge and release for a corner exit. A full wake meter pays a slingshot. Position-weighted boxes favor protection at the front and catch-up items at the back. Shared-screen racing, place/lap HUD and podium are flow references.",
+      "excluded": [
+        "donor engine and track files",
+        "named racers, models, soundtrack and artwork",
+        "spark currency, full item roster and crash/recovery minigames"
+      ]
+    },
+    "Blast Racers": {
+      "repository": "https://github.com/playdrop-ai/playdrop-original-scifi-racer",
+      "revision": "60ecff059612b50804c6f6be32a51720e31cdc54",
+      "source": [
+        "src/physics/constants.ts",
+        "docs/feel/",
+        "src/ui/fonts/barlow-condensed-black-italic-latin.woff2"
+      ],
+      "destination": [
+        "src/sim/handling.ts (SCIFI)",
+        "src/sim/car.ts",
+        "src/cars/",
+        "src/ui/fonts/BarlowCondensed-BlackItalic.woff2"
+      ],
+      "sharedValues": {
+        "physicsHz": 120,
+        "overspeedBleedPerSec": 1.4,
+        "driftModInOutRadPerSec": [
+          0.6,
+          0.42
+        ],
+        "driftExitSec": 0.1,
+        "driftKickMps": 2.6,
+        "driftThresholdsSec": [
+          0.6,
+          1.3,
+          2.2
+        ]
+      },
+      "retuned": {
+        "baseDriftRadPerSec": {
+          "source": 0.72,
+          "racing": 0.85
+        },
+        "topSpeedFractionAddedOnRelease": {
+          "source": [
+            0.06,
+            0.11,
+            0.17
+          ],
+          "racing": [
+            0.04,
+            0.07,
+            0.1
+          ]
+        },
+        "racingCapMps": 42,
+        "racingLaunchMps2": 22,
+        "racingBrakeMps2": 26
+      },
+      "behavior": "Grip fades at speed. Air braking tightens a turn. The craft carries speed through slides and glances off a wall. Racing provides its own track-space glide, procedural hulls, thrusters and boost audio.",
+      "asset": "One Barlow Condensed Black Italic WOFF2, SIL Open Font License 1.1, src/ui/fonts/Barlow-OFL.txt.",
+      "excluded": [
+        "donor physics engine and repulsor solver",
+        "heat, overcharge and hull damage",
+        "craft models, level files, soundtrack, economy and progression"
+      ]
+    },
+    "Walk and Drive City Template": {
+      "repository": "https://github.com/playdrop-ai/playdrop-templates",
+      "referenceCheckout": "0b6dcaaa8176c4d481a50fc2e4e61230dd6514ca",
+      "shaderReference": "0f3b43c1355e82d699b84b6801ea0387f5548eac",
+      "sourceRoot": "apps/templates/gameplay_walk_drive_city",
+      "source": [
+        "src/net/party.ts",
+        "src/net/protocol.ts",
+        "src/net/codec.ts",
+        "server/relay.ts",
+        "scripts/bake-avatars.ts",
+        "scripts/perf.mjs",
+        "scripts/shaders.mjs",
+        "src/city/shader-uniforms.ts",
+        "src/ui/fonts/",
+        "avatar assets"
+      ],
+      "destination": [
+        "src/net/",
+        "server/",
+        "scripts/bake-avatars.ts",
+        "assets/avatar/",
+        "art/avatar/",
+        "src/frame/shader-uniforms.ts",
+        "scripts/perf.mjs",
+        "scripts/shaders.mjs",
+        "src/ui/fonts/",
+        "src/cars/classes.json"
+      ],
+      "network": "Private party admission, clock calibration, presence, authority election and independently decodable DEFLATE frames. The race uses 2–4 people, 15 sends/s, 6000 bytes per frame. Racing defines its own car, CPU, item and result payloads.",
+      "art": "Eight editable outfits and PNGs, 29-bone official avatar, compiled into the racing cache. Two garment colors change on one baked outfit. Nine regular car bodies come from vehicles-kit. Four karts and four hovercraft come from racers-kit. Both packs carry the Voxel Vice pixel surfaces. Racing sets the seat finishes and driver poses. Five font files are listed in src/ui/fonts/SOURCES.md.",
+      "measurements": "City uniform ordering and exact WGSL hashing. City reference has 74 full hashes. Desktop and phone ceilings are 600000 and 300000 triangles. Phone testing uses 4x CPU throttle. Compare collected heap after five restarts with max(1 MiB, 5%).",
+      "excluded": [
+        "city road graph and open-world simulation",
+        "traffic, pedestrians, police, jobs, deliveries and city economy",
+        "city HUD, save state and room entity schema"
+      ]
+    },
+    "fflate": {
+      "repository": "https://github.com/101arrowz/fflate",
+      "version": "0.8.3",
+      "source": [
+        "fflate (npm)"
+      ],
+      "destination": [
+        "src/net/codec.ts",
+        "dist/js/"
+      ],
+      "kind": "DEFLATE compression and decompression for race frames.",
+      "license": "MIT, Copyright (c) 2026 Arjun Barrett. See vendor/FFLATE-LICENSE."
+    }
+  },
+  "licenses": [
+    "vendor/DONOR-LICENSE",
+    "vendor/SPHERE-KIT-LICENSE",
+    "vendor/THREE-LICENSE",
+    "vendor/FFLATE-LICENSE",
+    "src/ui/fonts/SOURCES.md",
+    "art/avatar/CITY-PROVENANCE.md"
+  ],
+  "historicalStreetRacing": {
+    "schemaVersion": 1,
+    "donor": {
+      "repository": "https://github.com/playdrop-ai/playdrop-original-prompt-pursuit",
+      "sourceRevision": "c411998c221396ba931e25754ec35ebd1fc65e21",
+      "packageVersion": "1.0.0",
+      "license": "MIT",
+      "licenseFile": "vendor/DONOR-LICENSE",
+      "sourceFiles": [
+        {
+          "path": "src/physics/input-adapter.ts",
+          "use": "Adapted actual finite input merge into core/command.ts; removed nitro and reused caller-owned output to avoid allocations."
+        },
+        {
+          "path": "src/systems/physics.js",
+          "use": "Adapted lockRadius speed authority and latBudget speed-dependent tyre budget into core/vehicle.ts, plus planar brake/lateral ellipse and settling reserve. No Rapier, suspension, separate CPU steering rack, load transfer or full donor tyre solver copied. Runtime parity must be judged separately."
+        },
+        {
+          "path": "src/systems/camera.js",
+          "use": "Adapted smoothK exponential damping, wrapped heading and behind-heading chase composition (lines 354-355, 1025-1069) into src/world.ts."
+        },
+        {
+          "path": "src/physics/recovery.ts",
+          "use": "Recovery state-reset and road-aligned placement pattern, adapted to nearest on-road projection behind the car, bounded by validated gates; never awards progress."
+        },
+        {
+          "path": "src/physics/gamepad.js",
+          "use": "Inspected deadzones, standard triggers, direction convention and disconnect clearing; purpose-built mapper in src/input.ts."
+        },
+        {
+          "path": "src/ai/core/actuation.ts",
+          "use": "Substantive direct planar adaptation of steeringIntent and speedIntent into core/driver.ts. Same cross/dot angular error, yaw damping, PI integral clamp/decay, throttle/brake equations; mutable caller-owned output removes per-step objects. Called for every production rival."
+        },
+        {
+          "path": "src/ai/core/prediction.ts",
+          "use": "Adapted closestApproach2D relative-velocity projection/horizon/clearance into driver.closestApproach; production per-step near-car conflict guard."
+        },
+        {
+          "path": "src/ai/cpu-driver.js",
+          "use": "Adapted updateRaceMission planning/actuation split, skill replan cadence, launch lane, lateral slew, distance-anchored line error, off-road lane abandonment, speed caps and ordinary Command actuation. Removed missions/nitro/damage/adaptive-rating ladder."
+        },
+        {
+          "path": "src/ai/trajectory-planner.js",
+          "use": "Adapted plan lane commitment (1.7+0.7*(1-skill)), incomplete-manoeuvre hold and separate emergencySpeed guard. Three candidate lanes with swept alongside occupancy replace city trajectory lattice; no hidden boost or AI-only rack."
+        },
+        {
+          "path": "src/ai/track-model.js",
+          "use": "Adapted hinted nearestIndex local search/fallback into Track.project; bounded curve speedLimit braking-horizon propagation into Driver.plan. Uses existing sampled road and binary sample lookup, max31 curvature samples per plan."
+        },
+        {
+          "path": "src/systems/track.js",
+          "use": "Adapted distTotal/byRacePosition earned-distance and final-time ordering into Entrant.locate/rankField. Existing stricter directed swept gates retained, no donor coarse-bin gap filling."
+        },
+        {
+          "path": "src/systems/rivals.js",
+          "use": "Adapted common reference tune and player-last staggered grid policy into Race/placeGrid; omitted fleet/car catalogue and adaptive ladder."
+        },
+        {
+          "path": "src/physics/collision-damage.ts",
+          "use": "Adapted car impact scrub governor min(7.5m/s,24% speed) into field.collideField. Equal-mass capsule collision solver is template-specific; not a Rapier extraction or donor damage simulation."
+        },
+        {
+          "path": "src/ai/core/recovery.ts",
+          "use": "Inspected wrong-way/lost-road recovery perception. The smaller driver stall/wrong-heading request and paid local field reset are template implementation, not a verbatim donor recovery transplant."
+        }
+      ]
+    },
+    "conventions": {
+      "repository": "https://github.com/playdrop-ai/playdrop-templates",
+      "sourceRevision": "c956ee7a585366eefb93c7a4c2ba366ec3dcbda9",
+      "files": [
+        "apps/templates/scaffolding_three_js/build.mjs",
+        "apps/templates/gameplay_first_person/src/host.ts",
+        "apps/templates/gameplay_first_person/src/webgpu-policy.ts"
+      ],
+      "use": "Adapted inline build, copied SDK lifecycle adapter and pinned r183 fallback-disable integration seam. No changes to originals."
+    },
+    "dependencies": {
+      "three": {
+        "version": "0.183.2",
+        "license": "MIT",
+        "source": "https://github.com/mrdoob/three.js/tree/r183",
+        "notice": "vendor/THREE-LICENSE"
+      },
+      "playdropSdkTypes": {
+        "version": "0.34.1",
+        "build": 1,
+        "source": "https://assets.playdrop.ai/sdk/playdrop-sdk-types-0.34.1.tgz",
+        "vendored": "vendor/playdrop-sdk-types-0.34.1.tgz",
+        "sha256": "0800b6cc94596b4fc3d80febe86f338f19922036d07e7da68418685287dca569",
+        "use": "Development declarations; runtime uses the official PlayDrop SDK loader.",
+        "previousProvenance": {
+          "version": "0.19.75",
+          "source": "vendored repository scaffolding_three_js/vendor/playdrop-sdk-types.tgz",
+          "use": "Development declarations; live SDK loads only inside PlayDrop host."
+        }
+      }
+    },
+    "exclusions": "No reference assets, car artwork, city art, weather, postprocessing, helicopter/tank fleet, campaign or full Rapier vehicle solver included. Donor MIT scope/third-party exclusions retained verbatim. Earlier extraction pin and circuit history remain above.",
+    "implementationMap": "SOURCE-MAP.md",
+    "ownerFeedbackExtraction": {
+      "sourceRevision": "42568a56388587af8b7d7db3649d7e041e014d58",
+      "repository": "https://github.com/playdrop-ai/playdrop-original-prompt-pursuit",
+      "license": "MIT",
+      "licenseFile": "vendor/DONOR-LICENSE",
+      "slices": [
+        {
+          "source": "src/ai/core/street-network.ts",
+          "retained": "core/donor/street-network.ts",
+          "adaptation": "Actual immutable graph, intersection splitting, projection and waypoint search; local Vector3Like type replaces app contract.",
+          "callsites": [
+            "CityTrack.navigator.setStreets",
+            "UrbanRace.drive police nextWaypoint",
+            "Hud.urban junction guidance"
+          ]
+        },
+        {
+          "source": "src/world/roads.js:61-137 filletPath",
+          "retained": "core/donor/routes.ts",
+          "adaptation": "Actual fillet fitting, circular arcs and line sampling, types added; no Three/world/art imports.",
+          "callsites": [
+            "LaneTrack.constructor",
+            "civilianRoute",
+            "UrbanRace.addCivilian"
+          ]
+        },
+        {
+          "source": "src/police/chase-director.ts",
+          "retained": "core/donor/chase-director.ts",
+          "adaptation": "Pure policy retained. Runtime uses pressureRate. The earlier bustSpeedEligible helper remains historical source but 0.8.0 capture is template-owned physical low-speed pinning; no moving no-input capture.",
+          "callsites": [
+            "UrbanRace.updateChase -> ChaseDirector.pressureRate"
+          ]
+        },
+        {
+          "source": "src/systems/cops.js:2970-3035,3150-3170; src/police/unit-lifecycle.ts",
+          "retained": "core/urban.ts",
+          "adaptation": "Adapted off-circuit waypoint driving and mutually exclusive stuck/reverse recovery. Template owns fixed station spawns, perception and escape state; no near-player teleport or full donor lifecycle parity.",
+          "callsites": [
+            "UrbanRace.drive",
+            "UrbanRace.addPolice",
+            "UrbanRace.updateChase"
+          ]
+        },
+        {
+          "source": "src/systems/traffic.js:1665-1700,2563-2665",
+          "retained": "core/urban.ts",
+          "adaptation": "Adapted physical lane headway, speed-dependent pure pursuit, corner/stop braking and shared pedal actuation. Template uses small persistent route pools and synchronized signals rather than donor streaming.",
+          "callsites": [
+            "UrbanRace.addCivilian",
+            "UrbanRace.drive",
+            "UrbanRace.step -> Vehicle.step/collideField"
+          ]
+        },
+        {
+          "source": "src/systems/physics.js:188-209,2026-2059,2286-2304,applyARB",
+          "retained": "core/suspension.ts; core/vehicle.ts",
+          "adaptation": "Mass-normalized four spring supports and asymmetric dampers reduced to flat-road heave/pitch/roll, modest load grip; boost drain/recharge/punch/torque/ceiling adapted into actual force step. Not a Rapier/controller transplant or donor dynamics parity.",
+          "callsites": [
+            "Vehicle.step -> Suspension.step/gripScale",
+            "Vehicle.step boost driveScale/top"
+          ]
+        },
+        {
+          "source": "src/physics/collision-damage.ts",
+          "retained": "core/donor/collision-damage.ts",
+          "adaptation": "Actual damageAtDirection/chargeZones/aggregateDamageZones/damageSpeedMultiplier retained; unrelated collision booking and repair implementation omitted. Template contact cooldown and quiet repair are explicit adapters.",
+          "callsites": [
+            "Vehicle.hit",
+            "Vehicle.step",
+            "collideField -> Vehicle.hit"
+          ]
+        },
+        {
+          "source": "src/systems/vehicles.js:1034-1067,2083,2425-2540",
+          "retained": "src/world.ts; src/marks.ts",
+          "adaptation": "Adapted signed front-wheel transform, brake/handbrake lamp response, velocity-aligned distance-spaced contact marks and bounded lifetime pool. Simple primitives, no donor cosmetic pipeline.",
+          "callsites": [
+            "main.frame -> World.feedback",
+            "World.feedback -> TireMarks.update"
+          ]
+        },
+        {
+          "source": "src/data/cars.json,routes.json,city.json; src/data/authoring.js",
+          "retained": "examples/city-scenarios.ts; core/city.ts; core/validate.ts",
+          "adaptation": "Inspected authoring separation and units. New template-owned compact scenario/car/grid/gate contracts and validation, not copied donor city/art or a data-parity claim. Actual road fillet code extraction is mapped separately.",
+          "callsites": [
+            "main.configure",
+            "validateCity",
+            "validateMotion"
+          ]
+        }
+      ]
+    },
+    "arcadeRescue": {
+      "repository": "https://github.com/playdrop-ai/playdrop-templates",
+      "sourceRevision": "a066e81a4787d112bb4eb683662571cd2c8bcbfc",
+      "sourcePath": "apps/demos/starter-kit-racing",
+      "sourceVehicleBlob": "9f4fa7f65974bece5da98a59f8366f4d24acd750",
+      "firstPartyHistory": {
+        "repository": "https://github.com/playdrop-ai/playdrop-samples",
+        "initialImport": "cd928ada4b254bc66b6a1f168d9b075f61d94002",
+        "preservedIntoTemplates": "bb15d7f257338eef4f21b6164b93e9dd5afdcc0c"
+      },
+      "upstream": {
+        "repository": "https://github.com/KenneyNL/Starter-Kit-Racing",
+        "revision": "e1466d962af8fd2ccede0d047c94f8f7d57058fb",
+        "license": "MIT",
+        "notice": "vendor/SPHERE-KIT-LICENSE"
+      },
+      "proof": "physics.ts:createVehicleBody constructs Rapier dynamic ball; vehicle.ts:applyControls rotates heading independently of torque-driven body; sync follows actual body position/ground normal",
+      "extraction": [
+        {
+          "source": "src/runtime/vehicle.ts:544-549",
+          "retained": "core/donor/arcade-steering.ts",
+          "callsites": [
+            "Vehicle.step -> arcadeHeadingRate"
+          ],
+          "adaptations": "signed speed/pedal direction, low-speed steering authority, target angular velocity and filtered heading; normalized speed replaced with metres/second; exponential instead of dt*4 interpolation; configurable response. Physical momentum/capsule contact and progressive slip catch remain template-owned."
+        }
+      ],
+      "notClaimed": "No sphere/Rapier integration, terrain, donor dynamics parity, art, models, sound, editor, ghost or multiplayer extraction. Reference ordinary run fell beyond terrain; retained as failed evidence. Flat-road suspension remains the earlier attributed Prompt Pursuit reduction.",
+      "verifiedSamplesPointer": {
+        "repository": "https://github.com/playdrop-ai/playdrop-samples",
+        "sourceRevision": "365df7e3a9cf04460d84c0f56020a3359e31ee28",
+        "verified": "physics.ts, vehicle.ts, source/main.tscn and progress.md byte-identical to the preserved copy genuinely played in Practice Solo; active-player continuation replay also recorded",
+        "vehicleBlob": "9f4fa7f65974bece5da98a59f8366f4d24acd750",
+        "sphereScene": "source/main.tscn:63 SphereShape3D; :116 RigidBody3D; :130 sphere shape binding",
+        "limits": "progress.md documents sphere wall stick investigation and ground-height/collider alignment fixes; original run terrain-edge fall retained. CPUPreviewRaceController exists but active-player Practice Solo was used for comparison."
+      }
+    },
+    "october9Recovery": {
+      "authoredChanges": [
+        "Bounded lateral momentum redirection for circuit slides and catches",
+        "Same-course data-only Grip override; Course tune preserves creator data",
+        "Launch/turn cues, slide recharge feedback, farther Slide camera",
+        "Embed preserved sphere-kit MIT license in standalone output"
+      ],
+      "solverDecision": "Fresh candidate and active-player sphere reference comparison retained template flat-road contacts and suspension with extracted independent heading. No sphere dynamics parity claim.",
+      "evidence": "Task-local normal-speed before/reference/after recordings, original dirty snapshot and source/build hashes; owner acceptance remains separate."
+    },
+    "v2InternalReuse": {
+      "repository": "https://github.com/playdrop-ai/playdrop-templates",
+      "sourceRevision": "fa61e057",
+      "sourceFiles": [
+        "apps/templates/gameplay_quiz/src/leaderboard.js",
+        "apps/templates/gameplay_quiz/tests/leaderboard.test.mjs"
+      ],
+      "use": "Adapted the existing first-party SDK leaderboard lifecycle and auth-race tests for time-ranked racing series."
+    }
+  }
+}

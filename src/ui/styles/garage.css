@@ -1,0 +1,73 @@
+.ru-root .ru-garage {
+  --rg-rule:color-mix(in srgb,var(--hud-ink) 27%,transparent);
+  padding:max(var(--sa-t),var(--rtl-h),var(--rtr-h),4cqh) max(var(--sa-r),5cqw) max(var(--sa-b),5cqh) max(var(--sa-l),5cqw);
+  grid-template: auto minmax(0,1fr) / minmax(0,1.75fr) minmax(0,1fr);
+  gap:2cqh 4cqw;justify-items:stretch;align-items:stretch;
+  background:linear-gradient(150deg,color-mix(in srgb,var(--hud-accent) 12%,transparent),transparent 40%),
+    linear-gradient(0deg,color-mix(in srgb,var(--hud-shade) 80%,transparent),transparent 30%);
+}
+.rg-header {grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--rg-rule);padding-bottom:1.8cqh}
+.ru-root .rg-header .ru-heading {margin:0;font-size:clamp(30px,6cqmin,76px)}
+.ru-root .rg-header .rg-back {min-height:44px;font-size:clamp(18px,2.6cqmin,32px);gap:.35em}
+.rg-showroom {display:grid;grid-template-rows:minmax(0,1fr) auto auto;min-height:0}
+.ru-root .rg-stand {display:grid;align-items:end;justify-items:center;padding:0 0 1.4cqh;border:0;background:transparent;cursor:grab;touch-action:none}
+.ru-root .rg-stand:active {cursor:grabbing}
+.ru-root[data-navigation=true] .rg-stand:focus {outline:0}
+.ru-root[data-navigation=true] .rg-stand:focus+.rg-turn-hint {outline:2px solid var(--hud-accent);outline-offset:2px}
+.rg-turn-hint {justify-self:center;margin:1cqh 0 1.8cqh;white-space:pre}
+.rg-turn-hint .rg-drag,.ru-root[data-device=touch] .rg-turn-hint .rg-keys {display:none}
+.ru-root[data-device=touch] .rg-turn-hint .rg-drag {display:inline}
+.rg-turn-hint,.rg-label,.rg-paint {font:var(--small)}
+.rg-turn-hint {font-size:clamp(13px,1.7cqmin,23px);color:var(--hud-ink);padding:.35em .85em;border:1px solid var(--rg-rule);border-radius:2em;background:var(--hud-shade)}
+.rg-panel {align-self:center;padding:clamp(15px,2.5cqmin,32px);border-top:4px solid var(--hud-accent);background:var(--hud-plate);color:var(--hud-ink)}
+.rg-paint {display:flex;align-items:center;gap:.65em;font-size:clamp(16px,2.2cqmin,28px);padding-bottom:.65em}
+.ru-root .rg-number {display:grid;place-items:center;min-width:2em;padding:.17em .26em;color:white;border:2px solid white;font:var(--display);font-size:1.1em;transform:skew(-7deg)}
+.rg-row {padding-block:clamp(7px,1.35cqh,18px);border-top:1px solid var(--rg-rule)}
+.rg-label {text-transform:uppercase;letter-spacing:.13em;font-size:clamp(12px,1.55cqmin,20px);color:var(--hud-ink)}
+.rg-controls {display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.4em;margin-top:.45em}
+.ru-root .rg-step {display:grid;place-items:center;width:clamp(44px,5.5cqmin,64px);height:clamp(44px,5.5cqmin,64px);border:1px solid var(--rg-rule);color:var(--hud-accent);background:var(--hud-shade);font-size:clamp(18px,2.5cqmin,32px)}
+.ru-root .rg-step .ru-icon {width:.85em;height:.85em}
+.ru-root .rg-value {display:flex;justify-content:center;align-items:center;gap:.35em;font:var(--display);font-size:clamp(20px,3.3cqmin,43px);line-height:1.05;text-align:center}
+.rg-swatch:before {content:"";width:.67em;height:.67em;flex:none;background:var(--sample);border:1px solid currentColor;border-radius:50%}
+.rg-showroom .rg-row {padding-inline:2%;border-top:2px solid var(--rg-rule)}
+.rg-showroom .rg-label {text-align:center;color:var(--hud-gold)}
+.ru-root .rg-showroom .rg-value {font-size:clamp(25px,5.5cqmin,76px)}
+.ru-root[data-style=arcade] .rg-panel,.ru-root[data-style=arcade] .rg-step {border-radius:.65em;box-shadow:0 .23em 0 var(--hud-shade)}
+.ru-root[data-style=hover] .rg-panel {border-block:2px solid var(--hud-accent)}
+@media (orientation:portrait) {
+  .ru-root .ru-garage {grid-template:auto minmax(0,1fr) auto / minmax(0,1fr);gap:1.3cqh;padding-inline:5cqw;padding-bottom:max(2.6cqh,var(--sa-b))}
+  .rg-panel {align-self:stretch;padding:12px 16px}
+  .rg-panel .rg-row {display:grid;grid-template-columns:24% minmax(0,1fr);align-items:center;padding:5px 0}
+  .rg-panel .rg-controls {margin:0}
+  .rg-paint {padding-bottom:8px}
+}
+@media (orientation:landscape) and (max-height:480px) {
+  .ru-root .ru-garage {padding-block:max(8px,var(--sa-t)) max(8px,var(--sa-b));gap:1cqh 3cqw}
+  .rg-header {padding-bottom:4px}
+  .rg-panel {padding:8px 12px}
+  .rg-panel .rg-row {padding:3px 0}
+  .rg-controls {margin-top:2px}
+  .rg-paint {padding-bottom:4px}
+}
+/* Keep every garage choice on screen on any device. The panel never grows past its grid cell. It scrolls there
+   as a last resort, and long names wrap beside the arrows instead of running under them. */
+.rg-panel {min-height:0;max-height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.ru-root .rg-value {min-width:0;overflow-wrap:break-word}
+.ru-root .ru-garage .rg-header {min-width:0;gap:2cqw}
+/* Short landscape screens such as phones with browser bars, folding phones and small embeds. */
+@media (orientation:landscape) and (max-height:340px) {
+  .ru-root .ru-garage {grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);padding-block:max(6px,var(--sa-t),var(--rtl-h),var(--rtr-h)) max(6px,var(--sa-b));gap:6px 3cqw}
+  .rg-header {padding-bottom:3px}
+  .ru-root .rg-header .ru-heading {font-size:clamp(20px,9cqh,30px)}
+  .ru-root .rg-header .rg-back {min-height:40px;font-size:clamp(15px,5.5cqh,20px)}
+  .rg-panel {align-self:center;padding:6px 10px}
+  .rg-paint {font-size:14px;padding-bottom:3px}
+  .rg-panel .rg-row {display:grid;grid-template-columns:minmax(0,25%) minmax(0,1fr);align-items:center;gap:4px;padding:3px 0}
+  .rg-panel .rg-label {font-size:11px;letter-spacing:.06em}
+  .rg-panel .rg-controls {margin:0}
+  .ru-root .rg-step {width:40px;height:40px;font-size:18px}
+  .ru-root .rg-value {font-size:clamp(13px,min(6.2cqh,3cqw),20px)}
+  .ru-root .rg-showroom .rg-value {font-size:clamp(17px,8cqh,25px)}
+  .rg-showroom .rg-row {padding-block:4px}
+  .rg-turn-hint {margin:2px 0 4px;font-size:12px}
+}

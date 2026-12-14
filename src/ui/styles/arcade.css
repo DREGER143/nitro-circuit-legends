@@ -1,0 +1,368 @@
+[data-style=arcade].ru-root {--display:400 1em/1 "Lilita One";--small:800 1em/1.12 Nunito;--check:repeating-conic-gradient(var(--hud-shade) 0 25%,var(--hud-ink) 0 50%) 0 0/.52em .52em}
+.ru-root[data-style=arcade] .ru-icon {fill:currentColor;stroke:var(--hud-shade);stroke-width:1.25;stroke-linejoin:round;stroke-linecap:round}
+.ru-root[data-style=arcade] .layer-1 {fill:var(--hud-accent)}
+.ru-root[data-style=arcade] :is(.ru-i-checker,.ru-i-clock,.ru-i-controller,.ru-i-alert,.ru-i-brake) .layer-1 {fill:var(--hud-shade);stroke-width:.4}
+.ru-root[data-style=arcade] :is(.ru-i-rocket,.ru-i-shield,.ru-i-mine,.ru-i-burst,.ru-i-shockwave,.ru-i-flame) {stroke-width:1.35;filter:drop-shadow(0 .035em 0 var(--hud-shade))}
+.ru-root[data-style=arcade] .ru-i-rocket {fill:var(--hud-ink)}.ru-root[data-style=arcade] .ru-i-rocket .layer-1 {fill:var(--hud-alert)}
+.ru-root[data-style=arcade] .ru-i-rocket .layer-2 {fill:var(--hud-gold)}.ru-root[data-style=arcade] .ru-i-rocket .layer-3 {fill:var(--hud-accent)}
+.ru-root[data-style=arcade] .ru-i-mine {fill:var(--hud-plate)}.ru-root[data-style=arcade] .ru-i-mine .layer-1 {fill:var(--hud-alert)}
+.ru-root[data-style=arcade] .ru-i-shield {fill:var(--hud-accent)}.ru-root[data-style=arcade] .ru-i-shield .layer-1 {fill:var(--hud-ink)}
+.ru-root[data-style=arcade] :is(.ru-i-burst,.ru-i-flame) {fill:var(--hud-boost)}.ru-root[data-style=arcade] :is(.ru-i-burst,.ru-i-flame) .layer-1 {fill:var(--hud-gold)}
+.ru-root[data-style=arcade] .ru-i-shockwave {fill:var(--hud-accent)}.ru-root[data-style=arcade] .ru-i-shockwave .layer-2 {fill:var(--hud-gold)}
+.ru-root[data-style=arcade] .ru-i-drift .layer-1 {fill:currentColor}
+.ru-root[data-style=arcade] :is(.ru-position,.ru-title,.ru-heading,.ru-count,.ru-readout b,.ru-banner b,.ru-finish-place,.ru-seat-face,.ru-medal-rank) {
+  -webkit-text-stroke:.085em var(--hud-shade);paint-order:stroke fill;text-shadow:0 .065em 0 var(--hud-shade)}
+.ru-root[data-style=arcade] .ru-position {transform:skewX(-6deg);filter:drop-shadow(0 .03em 0 var(--hud-shade))}
+.ru-root[data-style=arcade] :is(.ru-place-num,.ru-title) {--metal:linear-gradient(var(--hud-ink) 23%,var(--rim) 87%);text-shadow:none}
+:is(.ru-position,.ru-medal,.ru-finish-place)[data-place="1"] {--metal-place:linear-gradient(#fff5b2 10%,#ffe570 42%,#ffbd24 46%,#e99513);--medal:#ffcc44}
+:is(.ru-position,.ru-medal,.ru-finish-place)[data-place="2"] {--metal-place:linear-gradient(#fff 8%,#e4eeff 43%,#c2d4e9 48%,#889bad);--medal:#d0d9e8}
+:is(.ru-position,.ru-medal,.ru-finish-place)[data-place="3"] {--metal-place:linear-gradient(#ffecd5 11%,#ffc48b 44%,#f4a55d 48%,#cb7641);--medal:#efac80}
+.ru-root[data-style=arcade] .ru-position .ru-place-num {-webkit-text-stroke:.075em var(--hud-shade);filter:drop-shadow(.027em .045em 0 var(--hud-shade))}
+.ru-root[data-style=arcade] .ru-suffix small {background:var(--glass);color:var(--rim);padding:.04em .21em;border-radius:.3em;-webkit-text-stroke:0;text-shadow:none}
+.ru-root[data-style=arcade] .ru-plate {background:linear-gradient(165deg,color-mix(in srgb,var(--hud-ink) 13%,var(--hud-plate)),var(--glass) 70%);
+  border:calc(2 * var(--u)) solid var(--hud-shade);border-radius:3em;box-shadow:inset 0 0 0 calc(2.5 * var(--u)) var(--edge),0 calc(4 * var(--u)) 0 var(--hud-shade)}
+.ru-root[data-style=arcade] :is(.ru-laps,.ru-clock,.ru-split) {transform:skewX(-6deg)}
+.ru-root[data-style=arcade] .ru-lap-chip {background:var(--hud-accent);color:var(--hud-shade);border-radius:1em;box-shadow:inset 0 .07em 0 #fff7}
+.ru-root[data-style=arcade] .ru-laps[data-final=true] .ru-lap-chip {background:var(--hud-alert);color:var(--hud-ink)}
+.ru-root[data-style=arcade] .ru-slot {border-radius:50%;border:calc(var(--slot) * .045 * var(--u)) solid var(--hud-ink);
+  background:radial-gradient(ellipse at 32% 15%,var(--rim),var(--hud-accent) 26%,color-mix(in srgb,var(--hud-accent) 50%,var(--hud-plate)) 62%,var(--hud-plate) 88%);
+  box-shadow:inset 0 0 0 calc(2 * var(--u)) var(--hud-plate),inset 0 calc(-7 * var(--u)) 0 #0004,0 0 0 calc(3 * var(--u)) var(--hud-shade),0 calc(7 * var(--u)) 0 var(--hud-shade)}
+.ru-root[data-style=arcade] .ru-slot:after {content:"";position:absolute;top:7%;left:14%;width:33%;height:12%;rotate:-24deg;border-radius:70%;background:linear-gradient(white,#fff5)}
+.ru-root[data-style=arcade] .ru-gauge-body {border-radius:50%;background:radial-gradient(ellipse at 42% 26%,color-mix(in srgb,var(--hud-accent) 26%,var(--hud-plate)),var(--hud-plate) 65%);border:calc(var(--dial) * .019 * var(--u)) solid var(--hud-ink);
+  box-shadow:0 0 0 calc(3 * var(--u)) var(--hud-shade),inset 0 0 0 calc(4 * var(--u)) var(--edge),0 calc(6 * var(--u)) 0 var(--hud-shade)}
+.ru-root[data-style=arcade] .ru-readout {transform:skewX(-6deg)}
+.ru-pane[data-style=arcade] .ru-map {filter:drop-shadow(0 1px 1px var(--hud-shade))}
+.ru-root[data-style=arcade] .ru-readout small {font-variant:small-caps;color:var(--rim)}
+.ru-root[data-style=arcade] .ru-gauge[data-boost=true] .ru-gauge-body {border-color:var(--hud-boost);filter:drop-shadow(0 0 calc(8 * var(--u)) var(--hud-boost))}
+.ru-root[data-style=arcade] .ru-count {border-radius:50%;background:radial-gradient(at 38% 20%,color-mix(in srgb,var(--signal) 60%,white),var(--signal) 49%,color-mix(in srgb,var(--signal) 65%,var(--hud-shade)));
+  border:.045em solid var(--hud-ink);box-shadow:0 0 0 .04em var(--hud-shade),0 .09em 0 var(--hud-shade);transform:skewX(-5deg)}
+.ru-root[data-style=arcade] .ru-banner {transform:rotate(-3deg);filter:drop-shadow(0 .055em 0 var(--hud-shade));animation:ru-ribbon .35s cubic-bezier(.2,1.5,.4,1)}
+@keyframes ru-ribbon {from {scale:.65;rotate:-8deg}}
+.ru-root[data-style=arcade] .ru-banner[data-finish=true] {color:var(--hud-shade)}
+.ru-root[data-style=arcade] .ru-banner[data-finish=true] b {-webkit-text-stroke:.07em var(--hud-ink);text-shadow:none}
+.ru-root[data-style=arcade] .ru-finish-place {color:var(--hud-gold);transform:skewX(-6deg)}
+.ru-root[data-style=arcade] .ru-wrong {animation:ru-sign 1.2s ease-in-out infinite alternate}
+@keyframes ru-sign {to {scale:1.045}}
+.ru-root[data-style=arcade] .ru-btn {border-radius:.49em .58em .51em .55em;
+  background:linear-gradient(174deg,color-mix(in srgb,var(--face) 72%,white),var(--face) 40%,var(--face) 65%,color-mix(in srgb,var(--face) 84%,black));
+  box-shadow:inset 0 0 0 .07em color-mix(in srgb,var(--face) 68%,white),0 .14em 0 color-mix(in srgb,var(--face) 40%,var(--hud-shade)),0 .20em 0 var(--hud-shade);
+  transform:skewX(-6deg);transition:translate .09s}
+.ru-root[data-style=arcade] .ru-btn:active {box-shadow:inset 0 .05em 0 var(--edge),0 .06em 0 var(--hud-shade)}
+.ru-root[data-style=arcade] .ru-ring {background:radial-gradient(at 30% 20%,color-mix(in srgb,var(--hud-ink) 24%,var(--hud-plate)),var(--glass) 70%);outline:calc(2 * var(--u)) solid var(--hud-shade)}
+.ru-root[data-style=arcade] .ru-drift .ru-ring {background:radial-gradient(at 35% 20%,var(--hud-gold),var(--hud-boost) 75%);color:var(--hud-ink)}
+.ru-root[data-style=arcade] .ru-brake .ru-ring {color:var(--hud-alert)}
+.ru-root[data-style=arcade] .ru-steer .ru-knob {background:var(--glass);border:.05em solid var(--edge);border-radius:50%}
+.ru-root[data-style=arcade] .ru-menu[data-screen=title] .ru-stage {transform:translateY(-5cqh)}
+.ru-root[data-style=arcade] h1.ru-title {text-shadow:none;--metal:linear-gradient(var(--hud-ink) 19%,color-mix(in srgb,white 55%,var(--hud-gold)) 37%,var(--hud-gold) 54%,var(--hud-boost) 86%);
+  transform:skewX(-9deg) rotate(-3deg);filter:drop-shadow(0 .065em 0 var(--hud-shade)) drop-shadow(.026em .026em 0 var(--hud-accent));
+  background:var(--metal);background-clip:text;-webkit-text-fill-color:transparent;
+  -webkit-text-stroke:.105em var(--hud-shade);padding:.05em .12em;line-height:1}
+.ru-root[data-style=arcade] .ru-crest:after {content:"";width:72%;height:.35em;font-size:calc(42 * var(--u));transform:rotate(-3deg) skewX(-28deg);
+  background:linear-gradient(90deg,transparent 0 2%,var(--hud-ink) 2% 5%,transparent 5% 7%,var(--hud-accent) 7% 90%,transparent 90% 92%,var(--hud-ink) 92% 96%,transparent 96%);filter:drop-shadow(0 .09em 0 var(--hud-shade))}
+.ru-root[data-style=arcade] .ru-heading {transform:skewX(-6deg) rotate(-2deg)}
+.ru-root[data-style=arcade] .ru-heading:after {content:"";width:.48em;height:.63em;transform:skewX(-15deg);background:repeating-linear-gradient(90deg,var(--hud-gold) 0 22%,transparent 22% 35%);filter:drop-shadow(0 .05em 0 var(--hud-shade))}
+.ru-root[data-style=arcade] .ru-row[data-place="1"] .ru-rank {color:var(--hud-shade);background:linear-gradient(#ffec91,#e6aa32)}
+.ru-root[data-style=arcade] .ru-row[data-place="2"] .ru-rank {color:var(--hud-shade);background:linear-gradient(#eef7ff,#adbdcf)}
+.ru-root[data-style=arcade] .ru-row[data-place="3"] .ru-rank {color:var(--hud-shade);background:linear-gradient(#ffd3a6,#d58f56)}
+.ru-root[data-style=arcade] .ru-medal {border-radius:.4em;transform:skewX(-5deg);box-shadow:0 .11em 0 var(--hud-shade)}
+.ru-root[data-style=arcade] .ru-medal-rank {color:var(--medal);font-size:1.18em}
+.ru-root[data-style=arcade] .ru-seat[data-own=true] .ru-seat-face {outline:.07em solid var(--hud-accent)}
+.ru-root[data-style=arcade] {--slot-ease:cubic-bezier(.22,1.42,.5,1)}
+
+.ru-root[data-style=arcade] .ru-banner[data-finish=true]:before,.ru-root[data-style=arcade] .ru-banner[data-finish=true]:after {content:"";position:absolute;left:4%;top:43%;width:8%;height:43%;background:var(--check);background-size:.23em .23em;z-index:1;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,45% 48%)}
+.ru-root[data-style=arcade] .ru-banner[data-finish=true]:after {left:auto;right:4%;scale:-1 1}
+.ru-root[data-style=arcade] .ru-slot[data-rolling=true] .ru-slot-window {background:linear-gradient(90deg,var(--hud-plate),var(--hud-accent) 32%,var(--hud-accent) 68%,var(--hud-plate));border-radius:23%;outline:calc(2 * var(--u)) solid var(--hud-plate)}
+.ru-root[data-style=arcade] .ru-slot[data-rolling=true] .ru-slot-window:after {content:"";position:absolute;inset:0;background:linear-gradient(var(--hud-plate),transparent 25% 76%,var(--hud-plate));opacity:.7}
+.ru-root[data-style=arcade] .ru-control.ru-item .ru-ring {background:radial-gradient(at 30% 18%,color-mix(in srgb,var(--hud-accent) 58%,var(--hud-plate)),var(--glass) 76%)}
+.ru-root[data-style=arcade] .ru-control.ru-brake .ru-ring {border-color:color-mix(in srgb,var(--hud-alert) 60%,var(--hud-ink))}
+.ru-root[data-style=arcade] .ru-control.ru-nitro .ru-ring {border-color:color-mix(in srgb,var(--hud-boost) 58%,var(--hud-ink))}
+.ru-root[data-style=arcade] .ru-tag {background:color-mix(in srgb,var(--seat) 38%,var(--hud-plate))}
+.ru-root[data-style=arcade] .ru-reel {animation-timing-function:cubic-bezier(.38,.17,.62,.85)}
+
+/* Paint lettering above its keyline so the heavy outline never consumes the gold face. */
+.ru-root[data-style=arcade] .ru-place-num {position:relative;background:none;-webkit-text-fill-color:var(--hud-shade)}
+.ru-root[data-style=arcade] .ru-place-num:after {content:attr(data-face);position:absolute;inset:0;padding:inherit;color:var(--hud-ink);
+  background-image:var(--metal-place,var(--metal));background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:0;text-shadow:none}
+
+.ru-root[data-style=arcade] .ru-banner .ru-i-checker {fill:var(--hud-ink)}
+
+/* The readout has its own phone sizes while the dial furniture follows its diameter. */
+.ru-pane[data-style="arcade"][data-surface="portrait"] { --dial: 72; --count-size: 120; }
+.ru-pane[data-style="arcade"][data-surface="portrait"] .ru-count { top: 38%; }
+.ru-pane[data-style="arcade"][data-surface="landscape"] .ru-count { top: 38%; }
+.ru-pane[data-style="arcade"][data-surface="landscape"] { --dial: 64; --count-size: 70; }
+.ru-pane[data-style="arcade"]:is([data-surface="landscape"],[data-surface="portrait"]) .ru-readout b { font-size: calc(22 * var(--u)); }
+.ru-pane[data-style="arcade"]:is([data-surface="landscape"],[data-surface="portrait"]) .ru-readout small { font-size: calc(8 * var(--u)); }
+.ru-root[data-style="arcade"] .ru-i-brake .layer-1 { fill: currentColor; stroke-width: 1.2; }
+.ru-root[data-style="arcade"] .ru-i-brake .layer-2 { fill: var(--hud-shade); stroke: none; }
+.ru-root[data-style="arcade"] .ru-count {
+  width: calc(var(--count-size, 168) * var(--u));
+  height: auto;
+  aspect-ratio: 1;
+  font-size: calc(var(--count-size, 168) * 0.74 * var(--u));
+}
+.ru-root[data-style="arcade"] .ru-count[data-step="2"] {
+  --signal: color-mix(in srgb, var(--hud-gold) 57%, var(--hud-alert));
+}
+.ru-root[data-style="arcade"] .ru-count[data-step="GO!"] {
+  font-size: calc(var(--count-size, 168) * 0.48 * var(--u));
+  isolation: isolate;
+}
+.ru-pane[data-style="arcade"][data-surface="desktop"] .ru-count[data-step="GO!"] { --count-size:145; top:40%; }
+.ru-root[data-style="arcade"] .ru-count[data-step="GO!"]:before {
+  content: "";
+  position: absolute;
+  inset: -16%;
+  z-index: -1;
+  background: var(--hud-good);
+  clip-path: polygon(
+    50% 0,
+    57% 16%,
+    75% 5%,
+    76% 24%,
+    95% 24%,
+    85% 42%,
+    100% 50%,
+    84% 57%,
+    95% 76%,
+    75% 75%,
+    75% 95%,
+    57% 84%,
+    50% 100%,
+    42% 84%,
+    24% 95%,
+    24% 75%,
+    5% 76%,
+    16% 57%,
+    0 50%,
+    15% 42%,
+    5% 24%,
+    25% 25%,
+    25% 5%,
+    42% 16%
+  );
+}
+.ru-root[data-style="arcade"] .ru-banner[data-finish="true"] {
+  width: min(86cqw, calc(760 * var(--u)));
+  height: 1.55em;
+  display: grid;
+  place-items: center;
+  padding: 0 0 0.16em;
+  animation: ru-finish-slam 0.3s cubic-bezier(0.16, 0.72, 0.28, 1.12);
+}
+.ru-root[data-style="arcade"] .ru-banner[data-finish="true"] > span { font-size: 1.03em; }
+.ru-root[data-style="arcade"] .ru-banner[data-finish="true"]:before,
+.ru-root[data-style="arcade"] .ru-banner[data-finish="true"]:after {
+  width: 13%;
+  height: 55%;
+  top: 36%;
+  background-size: 0.33em 0.33em;
+}
+@keyframes ru-finish-slam {
+  from {
+    scale: 1.7;
+    rotate: -8deg;
+    opacity: 0;
+  }
+}
+.ru-root[data-style="arcade"] .ru-finish-place {
+  --metal: linear-gradient(var(--hud-ink), var(--rim));
+  background: none;
+  border: none;
+  box-shadow: none;
+  font-size: calc(150 * var(--u));
+  margin-top: calc(166 * var(--u));
+  padding: 0;
+  gap: 0;
+}
+.ru-root[data-style="arcade"] .ru-finish-place > .ru-icon { display: none; }
+.ru-root[data-style="arcade"] .ru-finish-place small { color: var(--hud-ink); }
+@keyframes ru-glimmer {
+  to {
+    scale: 0.65;
+    opacity: 0.62;
+  }
+}
+.ru-pane[data-style="arcade"]:is([data-surface="landscape"],[data-surface="portrait"]) .ru-banner[data-finish="true"] {
+  width: 86cqw;
+  top: var(--moment-y);
+}
+.ru-pane[data-style="arcade"]:is([data-surface="landscape"],[data-surface="portrait"]) .ru-finish-place {
+  top: var(--moment-y);
+  font-size: calc(72 * var(--u));
+  margin-top: calc(67 * var(--u));
+}
+.ru-root[data-style="arcade"] .ru-teach {
+  font-size: calc(1.35 * var(--prompt) * var(--u));
+  animation: ru-bob 1.2s ease-in-out infinite;
+}
+@keyframes ru-bob {
+  50% {
+    transform: translateY(-2px);
+  }
+}
+.ru-root[data-style="arcade"][data-surface="portrait"] .ru-menu[data-screen="title"] .ru-actions {
+  align-items: center;
+  gap: calc(15 * var(--u));
+}
+.ru-root[data-style="arcade"][data-surface="portrait"] .ru-menu[data-screen="title"] .ru-btn { min-width: 5em; }
+.ru-root[data-style="arcade"] .ru-own-seat,
+.ru-root[data-style="arcade"] .ru-seat-cpu { border-radius: 1em; }
+.ru-root[data-style="arcade"] .ru-seat[data-empty="true"] .ru-seat-face {
+  border: 0.15em solid var(--hud-shade);
+  background: radial-gradient(circle, var(--hud-plate) 55%, var(--seat) 57% 69%, transparent 71%),
+    repeating-conic-gradient(var(--hud-shade) 0 12deg, var(--edge) 12deg 18deg);
+  box-shadow:
+    inset 0 0 0 0.055em var(--seat),
+    0 0.1em 0 var(--hud-shade);
+}
+.ru-root[data-style="arcade"] .ru-ranking { gap: calc(11 * var(--u)); padding-inline: 0.42em; }
+.ru-root[data-style="arcade"] .ru-row {
+  position: relative;
+  transform: skewX(-4deg);
+  border-radius: 2em;
+  min-height: 1.6em;
+  padding: 0.08em 0.68em 0.08em 0.12em;
+  background: linear-gradient(174deg, var(--edge) -90%, var(--hud-plate) 68%);
+  grid-template-columns: 1.25em minmax(0, 1fr) 0.85em 4.2em 4.5em 2em;
+  box-shadow:
+    inset 0 0.07em 0 var(--edge),
+    0 0.09em 0 var(--hud-shade);
+  animation: ru-row-arrive 0.29s ease-out var(--delay) backwards;
+}
+@keyframes ru-row-arrive {
+  from {
+    opacity: 0;
+    transform: translateX(1.5em) skewX(-4deg);
+  }
+}
+.ru-root[data-style="arcade"] .ru-row[data-own="true"] {
+  z-index: 1;
+  outline: 0.1em solid var(--hud-accent);
+  translate: -0.15em -0.06em;
+  background: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--hud-accent) 48%, var(--hud-plate)),
+    var(--hud-plate)
+  );
+}
+.ru-root[data-style="arcade"] .ru-row .ru-rank {
+  width: 1.63em;
+  aspect-ratio: 1;
+  align-self: center;
+  justify-self: end;
+  border-radius: 50%;
+  border: 0.07em solid var(--hud-shade);
+  box-shadow:
+    inset 0 0 0 0.08em #fff6,
+    0 0.095em 0 var(--hud-shade);
+  background-color: var(--hud-plate);
+}
+.ru-root[data-style="arcade"] .ru-row .ru-car-number:not([data-plate=true]) {
+  display: grid;
+  place-items: center;
+  width: 1.54em;
+  height: 1.54em;
+  flex: none;
+  border: 0.09em solid var(--seat);
+  border-radius: 50%;
+  background: linear-gradient(150deg, var(--seat), color-mix(in srgb, var(--seat) 68%, var(--hud-shade)));
+  color: white;
+  text-shadow: 0 0.09em var(--hud-shade);
+  -webkit-text-stroke: 0.1em var(--hud-shade);
+  paint-order: stroke fill;
+  font-size: 0.72em;
+}
+.ru-root[data-style="arcade"] .ru-row .ru-driver {
+  font-family: "Lilita One";
+  font-size: 1em;
+  font-weight: 400;
+}
+.ru-root[data-style="arcade"] :is(.ru-best, .ru-result-time) {
+  font-family: Nunito;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.ru-root[data-style="arcade"] .ru-menu[data-screen="cup"] .ru-row {
+  grid-template-columns: 1.25em minmax(0, 1fr) 0.85em 26% 3.6em 2em;
+}
+.ru-root[data-style="arcade"]:not([data-surface="desktop"]) .ru-ranking { gap: calc(6 * var(--u)); }
+.ru-root[data-style="arcade"][data-surface="portrait"] .ru-row { gap: 0.18em; font-size: calc(16 * var(--u)); }
+
+.ru-root[data-style="arcade"] .ru-finish-place[data-place="1"]:before,
+.ru-root[data-style="arcade"] .ru-finish-place[data-place="1"]:after {
+  content: "";
+  position: absolute;
+  top: 5%;
+  right: 111%;
+  width: 0.32em;
+  height: 0.43em;
+  clip-path: polygon(50% 0, 61% 36%, 100% 50%, 61% 61%, 50% 100%, 39% 62%, 0 50%, 39% 36%);
+  background: linear-gradient(130deg, white, var(--hud-gold) 48%, var(--hud-boost));
+  animation: ru-glimmer 1s ease-in-out infinite alternate;
+}
+.ru-root[data-style="arcade"] .ru-finish-place[data-place="1"]:after {
+  left: 109%;
+  right: auto;
+  top: 52%;
+  width: 0.24em;
+  height: 0.31em;
+  animation-delay: -0.5s;
+}
+.ru-root[data-style="arcade"][data-surface="landscape"]
+  .ru-menu:is([data-screen="results"], [data-screen="cup"])
+  .ru-menu-content { gap: calc(4 * var(--u)); }
+.ru-root[data-style="arcade"][data-surface="landscape"]
+  .ru-menu:is([data-screen="results"], [data-screen="cup"])
+  .ru-stage { gap: calc(7 * var(--u)); }
+.ru-root[data-style="arcade"][data-surface="landscape"] .ru-ranking { gap: calc(3 * var(--u)); }
+.ru-root[data-style="arcade"][data-surface="landscape"] .ru-row {
+  font-size: calc(16 * var(--u));
+  padding-block: 0;
+}
+.ru-pane[data-style="arcade"][data-surface="portrait"]:has(.ru-finish-place:not([hidden])) { --moment-y: 37%; }
+.ru-pane[data-style="arcade"][data-surface="portrait"] .ru-finish-place { margin-top: calc(78 * var(--u)); }
+.ru-pane[data-style="arcade"][data-surface="landscape"]:has(.ru-finish-place:not([hidden])) {
+  --moment-y: 25%;
+  --banner: 32;
+}
+.ru-pane[data-style="arcade"][data-surface="landscape"] .ru-banner[data-finish="true"] { transform: none; }
+.ru-pane[data-style="arcade"][data-surface="landscape"] .ru-finish-place {
+  font-size: calc(60 * var(--u));
+  margin-top: calc(57 * var(--u));
+}
+.ru-pane[data-style="arcade"][data-surface="landscape"]:has(.ru-finish-place:not([hidden])) .ru-map {
+  --map: 58;
+  left: auto;
+  right: calc(var(--right) + var(--right-w));
+  top: var(--top);
+}
+.ru-root[data-style="arcade"]
+  .ru-binding:has(:is([data-glyph="pad"], [data-glyph="stick"], [data-glyph="shoulder"])) {
+  height: 1.38em;
+  min-width: 1.38em;
+  border-radius: 50%;
+  border: 0.07em solid var(--hud-ink);
+  background: radial-gradient(at 35% 24%, var(--rim), var(--hud-accent) 70%);
+  box-shadow: 0 0.1em 0 var(--hud-shade);
+}
+.ru-root[data-style="arcade"] .ru-binding :is([data-glyph="pad"], [data-glyph="stick"], [data-glyph="shoulder"]) {
+  display: none;
+}
+.ru-root[data-style="arcade"] .ru-binding:has([data-glyph="shoulder"]) {
+  min-width:1.76em;height:1.24em;border-radius:.56em .56em .24em .24em;
+}
+.ru-root[data-style="arcade"] .ru-binding:has([data-glyph="stick"]) {
+  box-shadow:inset 0 0 0 .09em var(--hud-shade),inset 0 0 0 .14em var(--hud-ink),0 .1em 0 var(--hud-shade);
+}
+.ru-root[data-style=arcade] .ru-reel {height:67%;top:16.5%}
+.ru-root[data-style=arcade] .ru-slot[data-rolling=true]:before {
+  content:"";position:absolute;inset:-5%;border-radius:50%;pointer-events:none;
+  background:repeating-conic-gradient(var(--hud-gold) 0 27deg,var(--hud-shade) 27deg 45deg);
+  mask:radial-gradient(closest-side,transparent 87%,black 89%);animation:ru-pickup-ring 1.2s linear infinite;
+}
+@keyframes ru-pickup-ring {to {rotate:1turn}}
+.ru-root[data-style=arcade] .ru-slot[data-rolling=true]:after {
+  content:"";position:absolute;inset:43% 2%;width:auto;height:auto;rotate:none;border-radius:0;background:var(--hud-gold);pointer-events:none;
+  clip-path:polygon(0 0,10% 50%,90% 50%,100% 0,100% 100%,90% 50%,10% 50%,0 100%);
+}

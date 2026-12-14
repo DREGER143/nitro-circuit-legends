@@ -1,0 +1,29 @@
+{
+  "template": "gameplay_track_racing",
+  "version": "0.15.4",
+  "previousTemplate": "gameplay_street_racing",
+  "previousConfigVersion": "0.10.2",
+  "changes": [
+    "0.15.4 Made games now carry EXTEND.md: short recipes for car looks, a track picker, drift points and a career. A new follow-up opens the garage without changing the car class.",
+    "0.15.3 The game can now unpack drivers on older browsers and draw in standard color on WebGL 2 devices that need it.",
+    "0.15.0 Tap the grid, press Play or hold W to race. Driving hints appear at bends, usable pickups and charged boosts. Cups are optional. Every example opens on the grid with party and time challenges available.",
+    "0.14.0 adds a garage, off by default. A named playerVehicle locks the body and leaves finishes free. Each class uses one race body. Party drivers bring their finish. The authority supplies one official finish list. On handover, drivers and spectators adopt its results and cup points together. Knockouts and remaining-driver deadlines carry over. Spectators see no personal placing. The winning pickup sets box respawn. Physics 4 keeps rounded corners inside the walls. Computer drivers leave room to drift, land and rejoin. New boards and best laps use physics 4. Older ghosts still replay.",
+    "0.13.1 opens the view over the dashboard through a slim windscreen frame in all nine cars. The hovercraft cockpit sits higher over the hull.",
+    "0.13.0 adds the cockpit camera. Set camera to chase, cockpit or both. With both, each local driver can switch and save their view on this device.",
+    "0.12.0 adds four karts, nine cars and four hovercraft with seat paint and numbers. Set playerVehicle to a body name or auto. Solo rivals rotate on a new race. The player keeps one body through a cup, and Restart keeps the grid. An eight-seat solo grid shows all nine regular bodies across successive starts.",
+    "Build a single closed-track race or a seeded cup of up to five tracks. The saved seed-173 kart cup opens with a side ramp, then crosses a truss bridge on each of the next two courses.",
+    "Choose kart, regular or sci-fi handling and one of six environments. Alpine adds a mountain pass and volcano adds a caldera.",
+    "Choose class-based, gentle, rolling or wild elevation. Generated tracks keep their CPU racing lines and pass a CPU lap check.",
+    "Sixteen switches include a driving guide that fades with skill. Knockout laps, best-lap ghosts and course hazards start off. Music and assist start on.",
+    "Courses can include full-width jumps, optional side ramps, drop-offs and long hovercraft glides. Low detail selects a lighter desktop budget. The surveyed wild medium and long mixed/flowing courses reached the 30% crossing floor in each class and environment. Allow 2–5 seconds to generate a wild track and up to 20 seconds for difficult seeds.",
+    "Item rows are spaced at about 12 seconds of driving. CPU items spare a hit player for 40 seconds and a hit CPU rival for 45 seconds.",
+    "Choose a style and palette, an opening picture, a start-line logo and an image for trackside boards.",
+    "An online room fits the grid, up to four people. The round announcement fixes the racers. Late arrivals watch, and a new seat owner starts with zero cup points. Pages judge friends’ progress by the send times of their car poses. One pickup wins each contested box.",
+    "In a round with two or more human starters, a 40-second clock runs from the first human finish. Another runs while every unfinished human driver is away. Away cars stop, fade and drop out of collisions and targeting. After three seconds reconnecting, a dropped page races locally and offers Rejoin party or Retry.",
+    "Two 30-second local listing films show the seed-173 cup, the second-course truss and the podium ranked on points from all three races.",
+    "When leaderboards are enabled, each course gets a time board and the first board accepts challenges. The runtime uses a build-time listing name and ships the fflate MIT notice.",
+    "Translate legacy Grand Prix configs. Direct street traffic, delivery and pursuit requests to the city template."
+  ],
+  "evidence": "VALIDATION.md",
+  "delivery": "DELIVERY.json"
+}

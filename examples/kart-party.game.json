@@ -1,0 +1,34 @@
+{
+  "profile": "kart-party",
+  "game": {
+    "name": "kart-party",
+    "title": "Alpine Cup"
+  },
+  "seed": 4101,
+  "params": {
+    "carClass": "kart",
+    "environment": "alpine",
+    "length": "medium",
+    "layout": "mixed",
+    "elevation": "wild",
+    "laps": 3
+  },
+  "features": {
+    "cup": true,
+    "elimination": true
+  },
+  "levels": {
+    "generate": {
+      "params": {
+        "races": 3
+      }
+    }
+  },
+  "skin": {
+    "style": "arcade",
+    "paletteId": "daylight",
+    "images": {
+      "logo": "skins/violet-mark.svg"
+    }
+  }
+}
