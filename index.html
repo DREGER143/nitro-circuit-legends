@@ -20,10 +20,23 @@
         -webkit-touch-callout: none;
         -webkit-tap-highlight-color: transparent;
       }
-      #viewport {
+
+      #game-frame {
         position: fixed;
+        width: min(100vw, 177.7778vh);
+        height: min(100vh, 56.25vw);
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        overflow: hidden;
+        background: #0a1128;
+      }
+
+      #viewport {
+        position: absolute;
         inset: 0;
       }
+
       #viewport > canvas {
         position: absolute;
         inset: 0;
@@ -31,10 +44,29 @@
         height: 100%;
         display: block;
       }
+
+      #race-ui {
+        position: absolute;
+        inset: 0;
+      }
+    
+      #rotate-overlay { display:none; position:fixed; inset:0; z-index:99999; background:#0a1128; color:white; align-items:center; justify-content:center; flex-direction:column; text-align:center; font-family:Arial,sans-serif; padding:24px; box-sizing:border-box; }
+      #rotate-overlay .phone { font-size:64px; margin-bottom:20px; }
+      #rotate-overlay h2 { font-size:25px; margin:0 0 12px; }
+      #rotate-overlay p { font-size:16px; color:#b9c5df; margin:0; }
+      @media (orientation:portrait) { #game-frame { display:none; } #rotate-overlay { display:flex; } }
     </style>
   </head>
   <body>
-    <div id="viewport"></div>
+    <div id="game-frame">
+      <div id="viewport"></div>
+    </div>
+        <div id="rotate-overlay">
+      <div class="phone">↻</div>
+      <h2>Please Rotate Your Phone</h2>
+      <p>Turn your phone sideways to play Nitro Circuit Legends.</p>
+      <p>अपना फोन घुमाएँ और गेम खेलें।</p>
+    </div>
     <!-- APP_SCRIPT -->
   </body>
 </html>
