@@ -55,6 +55,15 @@
       #rotate-overlay h2 { font-size:25px; margin:0 0 12px; }
       #rotate-overlay p { font-size:16px; color:#b9c5df; margin:0; }
       @media (orientation:portrait) { #game-frame { display:none; } #rotate-overlay { display:flex; } }
+    
+      #dreger-loading { position:fixed; inset:0; z-index:99998; display:flex; flex-direction:column; align-items:center; justify-content:center; background:radial-gradient(circle at center,#172b50 0%,#0a1128 65%); color:white; font-family:Arial,sans-serif; text-align:center; }
+      #dreger-loading .brand { position:absolute; top:12%; font-size:clamp(34px,8vw,58px); font-weight:900; letter-spacing:8px; color:#fff; text-shadow:0 0 22px #168cff; }
+      #dreger-loading .game-name { font-size:clamp(22px,5vw,36px); font-weight:800; letter-spacing:2px; }
+      #dreger-loading .loading-label { margin-top:42px; font-size:15px; letter-spacing:4px; color:#a9c9ef; }
+      #dreger-loading .percent { margin-top:12px; font-size:38px; font-weight:800; color:#39c7ff; }
+      #dreger-loading .bar { width:min(72%,360px); height:7px; margin-top:15px; background:#263b5b; border-radius:8px; overflow:hidden; }
+      #dreger-loading .fill { width:0%; height:100%; background:linear-gradient(90deg,#168cff,#42e8ff); transition:width .2s; }
+      @media (orientation:portrait) { #dreger-loading { display:none; } }
     </style>
   </head>
   <body>
@@ -67,6 +76,7 @@
       <p>Turn your phone sideways to play Nitro Circuit Legends.</p>
       <p>अपना फोन घुमाएँ और गेम खेलें।</p>
     </div>
+        <div id="dreger-loading"><div class="brand">DREGER</div><div class="game-name">NITRO CIRCUIT LEGENDS</div><div class="loading-label">LOADING</div><div class="percent" id="dreger-percent">1%</div><div class="bar"><div class="fill" id="dreger-fill"></div></div></div>
     <!-- APP_SCRIPT -->
   </body>
 </html>

@@ -125,8 +125,22 @@ async function loadTracks(count: number): Promise<Track[]> {
   return tracks;
 }
 
+const loadingScreen = document.getElementById("dreger-loading");
+const loadingPercent = document.getElementById("dreger-percent");
+const loadingFill = document.getElementById("dreger-fill");
+function setGameLoading(value: number) {
+  const progress = Math.max(1, Math.min(100, Math.round(value)));
+  if (loadingPercent) loadingPercent.textContent = `${progress}%`;
+  if (loadingFill) loadingFill.style.width = `${progress}%`;
+  if (progress === 100 && loadingScreen) {
+    setTimeout(() => loadingScreen.remove(), 450);
+  }
+}
+setGameLoading(1);
+
 void (async () => {
   const sdk: PlaydropSDK | null = await prepareHost().catch(() => null);
+  setGameLoading(10);
   const cfg = settings();
   let hostPaused = false;
   const pageAudio = getPageAudio();
@@ -154,6 +168,7 @@ void (async () => {
   let frame: Frame;
   try {
     frame = await Frame.create(container, cfg.quality);
+    setGameLoading(35);
   } catch (e) {
     document.body.insertAdjacentHTML('beforeend', `<p style="position:fixed;inset:40% 0;text-align:center;color:#fff;font:600 20px system-ui">This browser cannot draw the race.</p>`);
     throw e;
@@ -164,6 +179,7 @@ void (async () => {
   const createVehicleLoader = () => new PackLoader(materials, vehicleModules);
   const packs = new PackLoader(materials, { ...vehicleModules, ...trackKit });
   const tracks = await loadTracks(whole((raw as unknown as Config).levels?.generate?.params?.races, 1, 5, 3));
+  setGameLoading(50);
   const queries = tracks.map(t => trackFromQuery(t, createTrackQuery(t)));
   const outlines: MinimapOutline[] = tracks.map(t => minimapOutline(t));
   let trackIndex = 0;
@@ -171,8 +187,8 @@ void (async () => {
   let cupRace = 0;
   const uiRoot = document.createElement('div');
   uiRoot.id = 'race-ui';
-  uiRoot.style.cssText = 'position:fixed;inset:0;';
-  document.body.append(uiRoot);
+  uiRoot.style.cssText = 'position:absolute;inset:0;';
+  document.getElementById('game-frame')?.append(uiRoot);
   for (const id of ['hud', 'menu', 'rotate']) document.getElementById(id)?.remove();
   // The game's name: the host's, else the config's, else the listing's own (catalogue.json), never an invented one.
   const listed = typeof __LISTING_NAME__ === 'string' ? text(__LISTING_NAME__) : '';
@@ -216,6 +232,7 @@ void (async () => {
   /** Split screen draws each view at the phone tier's detail. */
   let worldBudget = frame.budget;
   let world: TrackWorld = buildWorld(tracks[0], { scene, materials, packs, budget: worldBudget });
+  setGameLoading(65);
   world.setFeatures(cfg.switches);
   /**
    * The frame guard (frame/guard.ts): on a device that cannot draw the full budget in time it lowers the buffer, then
@@ -248,6 +265,7 @@ void (async () => {
   const me = sdk?.me;
   const myAvatar = text(me?.selectedProfileAssetRef, 256) || undefined;
   let avatars = await loadDriverAvatars(sdk, [{ seat: 0, avatar: myAvatar ?? null }]);
+  setGameLoading(80);
   /** The racers, their effects and the podium, at a tier: split screen draws each view at the phone tier's detail. */
   const makeViews = (t: 'desktop' | 'mobile') => {
     const c = createCarView({ parent: scene, materials, loader: packs, createVehicleLoader, avatars, tier: t });
@@ -1167,6 +1185,7 @@ void (async () => {
     }
     fx.beforeRender(frame.camera(0), 0);
     await warmUpScene(frame.renderer, scene, frame.camera(0)).catch(() => undefined);
+    setGameLoading(95);
     for (const s of staged) s.o.visible = s.visible;
     party?.loaded();
   }
@@ -1349,6 +1368,7 @@ void (async () => {
     host.rendered();
     if (!rendered) {
       rendered = true;
+      setGameLoading(100);
       sdk?.host?.setLoadingState?.({ status: 'ready' });
     }
   };
